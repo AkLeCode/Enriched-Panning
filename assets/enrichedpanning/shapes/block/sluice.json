@@ -1,0 +1,219 @@
+{
+	"editor": {
+		"allAngles": false,
+		"entityTextureMode": false
+	},
+	"textureWidth": 32,
+	"textureHeight": 32,
+	"textureSizes": {
+	},
+	"textures": {
+		"leadsolder": "block/metal/ingot/leadsolder",
+		"metal": "block/metal/ingot/leadsolder",
+		"floor": "block/wood/chest/floor",
+		"sides": "block/wood/chest/sides",
+		"wood": "block/wood/chest/sides"
+	},
+	"elements": [
+		{
+			"name": "base_plank",
+			"from": [ 0.0, 0.0, -4.0 ],
+			"to": [ 16.0, 1.5, 20.0 ],
+			"rotationOrigin": [ -1.0, 0.0, -5.0 ],
+			"faces": {
+				"north": { "texture": "#sides", "uv": [ 1.0, 0.0, 17.0, 1.0 ], "windMode": [-1,-1,-1,-1] },
+				"east": { "texture": "#sides", "uv": [ 1.0, 1.0, 25.0, 2.0 ] },
+				"south": { "texture": "#wood", "uv": [ 2.0, 2.0, 18.0, 3.0 ], "windMode": [-1,-1,-1,-1] },
+				"west": { "texture": "#sides", "uv": [ 3.0, 4.0, 27.0, 5.0 ] },
+				"up": { "texture": "#sides", "uv": [ 6.0, 4.0, 22.0, 28.0 ], "windMode": [-1,-1,-1,-1] },
+				"down": { "texture": "#sides", "uv": [ 0.0, 0.0, 16.0, 24.0 ] }
+			}
+		},
+		{
+			"name": "rail_left",
+			"from": [ 0.0, 1.5, 0.0 ],
+			"to": [ 1.0, 14.0, 20.0 ],
+			"rotationOrigin": [ -1.0, 0.0, -1.0 ],
+			"faces": {
+				"north": { "texture": "#wood", "uv": [ 1.0, 2.0, 2.0, 14.0 ] },
+				"east": { "texture": "#wood", "uv": [ 1.0, 2.0, 21.0, 14.0 ] },
+				"south": { "texture": "#wood", "uv": [ 1.0, 2.0, 2.0, 14.0 ] },
+				"west": { "texture": "#wood", "uv": [ 1.0, 2.0, 21.0, 14.0 ] },
+				"up": { "texture": "#wood", "uv": [ 1.0, 1.0, 2.0, 21.0 ] },
+				"down": { "texture": "#wood", "uv": [ 1.0, 1.0, 2.0, 21.0 ] }
+			}
+		},
+		{
+			"name": "rail_right_seg1",
+			"from": [ 15.0, 1.5, 0.0 ],
+			"to": [ 16.0, 14.0, 6.5 ],
+			"rotationOrigin": [ 1.0, 0.0, -1.0 ],
+			"faces": {
+				"north": { "texture": "#wood", "uv": [ 14.0, 2.0, 15.0, 14.0 ] },
+				"east": { "texture": "#wood", "uv": [ 1.0, 2.0, 7.0, 14.0 ] },
+				"south": { "texture": "#wood", "uv": [ 14.0, 2.0, 15.0, 14.0 ] },
+				"west": { "texture": "#wood", "uv": [ 1.0, 2.0, 7.0, 14.0 ] },
+				"up": { "texture": "#wood", "uv": [ 14.0, 1.0, 15.0, 7.0 ] },
+				"down": { "texture": "#wood", "uv": [ 14.0, 1.0, 15.0, 7.0 ] }
+			}
+		},
+		{
+			"name": "rail_right_seg2",
+			"from": [ 15.0, 1.5, 7.5 ],
+			"to": [ 16.0, 14.0, 9.5 ],
+			"rotationOrigin": [ 1.0, 0.0, 1.0 ],
+			"faces": {
+				"north": { "texture": "#wood", "uv": [ 14.0, 2.0, 15.0, 14.0 ] },
+				"east": { "texture": "#wood", "uv": [ 7.0, 2.0, 9.0, 14.0 ] },
+				"south": { "texture": "#wood", "uv": [ 14.0, 2.0, 15.0, 14.0 ] },
+				"west": { "texture": "#wood", "uv": [ 7.0, 2.0, 9.0, 14.0 ] },
+				"up": { "texture": "#wood", "uv": [ 14.0, 7.0, 15.0, 9.0 ] },
+				"down": { "texture": "#wood", "uv": [ 14.0, 7.0, 15.0, 9.0 ] }
+			}
+		},
+		{
+			"name": "rail_right_seg3",
+			"from": [ 15.0, 1.5, 10.5 ],
+			"to": [ 16.0, 14.0, 12.5 ],
+			"rotationOrigin": [ 1.0, 0.0, 1.0 ],
+			"faces": {
+				"north": { "texture": "#wood", "uv": [ 14.0, 2.0, 15.0, 14.0 ] },
+				"east": { "texture": "#wood", "uv": [ 10.0, 2.0, 12.0, 14.0 ] },
+				"south": { "texture": "#wood", "uv": [ 14.0, 2.0, 15.0, 14.0 ] },
+				"west": { "texture": "#wood", "uv": [ 10.0, 2.0, 12.0, 14.0 ] },
+				"up": { "texture": "#wood", "uv": [ 14.0, 10.0, 15.0, 12.0 ] },
+				"down": { "texture": "#wood", "uv": [ 14.0, 10.0, 15.0, 12.0 ] }
+			}
+		},
+		{
+			"name": "rail_right_seg4",
+			"from": [ 15.0, 1.5, 13.25 ],
+			"to": [ 16.0, 14.0, 20.0 ],
+			"rotationOrigin": [ 1.0, 0.0, 1.0 ],
+			"faces": {
+				"north": { "texture": "#wood", "uv": [ 14.0, 2.0, 15.0, 14.0 ] },
+				"east": { "texture": "#wood", "uv": [ 13.0, 2.0, 19.0, 14.0 ] },
+				"south": { "texture": "#wood", "uv": [ 14.0, 2.0, 15.0, 14.0 ] },
+				"west": { "texture": "#wood", "uv": [ 13.0, 2.0, 19.0, 14.0 ] },
+				"up": { "texture": "#wood", "uv": [ 14.0, 13.0, 15.0, 19.0 ] },
+				"down": { "texture": "#wood", "uv": [ 14.0, 13.0, 15.0, 19.0 ] }
+			}
+		},
+		{
+			"name": "mesh_screen",
+			"from": [ 1.0, 9.0, 1.0 ],
+			"to": [ 15.0, 9.5, 6.0 ],
+			"rotationOrigin": [ 7.0, 9.0, 1.0 ],
+			"rotationX": -25.0,
+			"faces": {
+				"north": { "texture": "#leadsolder", "uv": [ 2.0, 3.0, 16.0, 4.0 ], "windMode": [-1,-1,-1,-1], "reflectiveMode": 2 },
+				"east": { "texture": "#leadsolder", "uv": [ 1.0, 3.0, 6.0, 4.0 ], "windMode": [-1,-1,-1,-1], "reflectiveMode": 2 },
+				"south": { "texture": "#leadsolder", "uv": [ 2.0, 3.0, 16.0, 4.0 ], "windMode": [-1,-1,-1,-1], "reflectiveMode": 2 },
+				"west": { "texture": "#leadsolder", "uv": [ 1.0, 3.0, 6.0, 4.0 ], "windMode": [-1,-1,-1,-1], "reflectiveMode": 2 },
+				"up": { "texture": "#leadsolder", "uv": [ 2.0, 1.0, 16.0, 6.0 ], "windMode": [-1,-1,-1,-1], "reflectiveMode": 2 },
+				"down": { "texture": "#leadsolder", "uv": [ 2.0, 1.0, 16.0, 6.0 ], "windMode": [-1,-1,-1,-1], "reflectiveMode": 2 }
+			}
+		},
+		{
+			"name": "riffle_1",
+			"from": [ 0.75, 1.5, 5.7 ],
+			"to": [ 15.75, 2.2, 6.2 ],
+			"rotationOrigin": [ 7.0, 1.5, 6.0 ],
+			"rotationY": -15.0,
+			"faces": {
+				"north": { "texture": "#metal", "uv": [ 2.0, 2.0, 17.0, 3.0 ] },
+				"east": { "texture": "#metal", "uv": [ 6.0, 2.0, 7.0, 3.0 ] },
+				"south": { "texture": "#metal", "uv": [ 2.0, 2.0, 17.0, 3.0 ] },
+				"west": { "texture": "#metal", "uv": [ 6.0, 2.0, 7.0, 3.0 ] },
+				"up": { "texture": "#metal", "uv": [ 2.0, 6.0, 17.0, 7.0 ] },
+				"down": { "texture": "#metal", "uv": [ 2.0, 6.0, 17.0, 7.0 ] }
+			}
+		},
+		{
+			"name": "riffle_2",
+			"from": [ 0.7, 1.5, 8.7 ],
+			"to": [ 15.7, 2.2, 9.2 ],
+			"rotationOrigin": [ 7.0, 1.5, 9.0 ],
+			"rotationY": -15.0,
+			"faces": {
+				"north": { "texture": "#metal", "uv": [ 2.0, 2.0, 17.0, 3.0 ] },
+				"east": { "texture": "#metal", "uv": [ 9.0, 2.0, 10.0, 3.0 ] },
+				"south": { "texture": "#metal", "uv": [ 2.0, 2.0, 17.0, 3.0 ] },
+				"west": { "texture": "#metal", "uv": [ 9.0, 2.0, 10.0, 3.0 ] },
+				"up": { "texture": "#metal", "uv": [ 2.0, 9.0, 17.0, 10.0 ] },
+				"down": { "texture": "#metal", "uv": [ 2.0, 9.0, 17.0, 10.0 ] }
+			}
+		},
+		{
+			"name": "riffle_3",
+			"from": [ 0.7, 1.5, 11.7 ],
+			"to": [ 15.7, 2.2, 12.2 ],
+			"rotationOrigin": [ 7.0, 1.5, 12.0 ],
+			"rotationY": -15.0,
+			"faces": {
+				"north": { "texture": "#metal", "uv": [ 2.0, 2.0, 17.0, 3.0 ] },
+				"east": { "texture": "#metal", "uv": [ 12.0, 2.0, 13.0, 3.0 ] },
+				"south": { "texture": "#metal", "uv": [ 2.0, 2.0, 17.0, 3.0 ] },
+				"west": { "texture": "#metal", "uv": [ 12.0, 2.0, 13.0, 3.0 ] },
+				"up": { "texture": "#metal", "uv": [ 2.0, 12.0, 17.0, 13.0 ] },
+				"down": { "texture": "#metal", "uv": [ 2.0, 12.0, 17.0, 13.0 ] }
+			}
+		},
+		{
+			"name": "collector_chest_base",
+			"from": [ 16.0, 0.0, 3.5 ],
+			"to": [ 19.5, 11.0, 14.0 ],
+			"rotationOrigin": [ 1.0, 0.0, -2.0 ],
+			"faces": {
+				"north": { "texture": "#wood", "uv": [ 28.0, 19.0, 31.0, 30.0 ] },
+				"east": { "texture": "#wood", "uv": [ 11.0, 21.0, 21.0, 32.0 ] },
+				"south": { "texture": "#wood", "uv": [ 1.0, 19.0, 4.0, 30.0 ] },
+				"west": { "texture": "#wood", "uv": [ 11.0, 21.0, 21.0, 32.0 ] },
+				"up": { "texture": "#wood", "uv": [ 27.0, 10.0, 30.0, 20.0 ] },
+				"down": { "texture": "#floor", "uv": [ 29.0, 7.0, 32.0, 17.0 ] }
+			}
+		},
+		{
+			"name": "collector_chest_lid",
+			"from": [ 16.1, 11.0, 3.25 ],
+			"to": [ 19.7, 12.2, 14.25 ],
+			"rotationOrigin": [ 16.1, 11.0, 4.1 ],
+			"faces": {
+				"north": { "texture": "#floor", "uv": [ 15.0, 3.0, 18.0, 4.0 ] },
+				"east": { "texture": "#floor", "uv": [ 14.0, 2.0, 25.0, 3.0 ] },
+				"south": { "texture": "#floor", "uv": [ 15.0, 2.0, 18.0, 3.0 ] },
+				"west": { "texture": "#floor", "uv": [ 13.0, 1.0, 24.0, 2.0 ] },
+				"up": { "texture": "#floor", "uv": [ 27.0, 6.0, 30.0, 17.0 ] },
+				"down": { "texture": "#wood", "uv": [ 14.0, 6.0, 17.0, 17.0 ] }
+			}
+		}
+	],
+	"animations": [
+		{
+			"name": "chestopen",
+			"code": "chestopen",
+			"quantityframes": 22,
+			"keyframes": [
+				{
+					"frame": 0,
+					"elements": {
+						"collector_chest_lid": {
+							"offsetX": 0, "offsetY": 0, "offsetZ": 0,
+							"rotationX": 0, "rotationY": 0, "rotationZ": 0,
+							"stretchX": 1, "stretchY": 1, "stretchZ": 1
+						}
+					}
+				},
+				{
+					"frame": 21,
+					"elements": {
+						"collector_chest_lid": {
+							"offsetX": 0, "offsetY": 0, "offsetZ": 0,
+							"rotationX": -100, "rotationY": 0, "rotationZ": 0,
+							"stretchX": 1, "stretchY": 1, "stretchZ": 1
+						}
+					}
+				}
+			]
+		}
+	]}

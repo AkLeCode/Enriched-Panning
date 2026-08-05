@@ -1,0 +1,7 @@
+{
+	"block-sluice-*": "Sluice",
+	"blockdesc-sluice-*": "A river-mode sluice. Feed it sand or gravel, place it where flowing water passes through it, and collect the washed loot from its chest.",
+	"blockhelp-sluice-feed": "Feed sand/gravel",
+	"blockhelp-sluice-retrieve": "Retrieve stored material",
+	"blockhelp-sluice-open": "Open collector chest"
+}

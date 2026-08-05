@@ -1,0 +1,11 @@
+{
+	"type": "code",
+	"modid": "enrichedpanning",
+	"name": "Enriched Panning",
+	"version": "0.1.14",
+	"description": "Diversifies panning loot based on the geological category of the panned sand/gravel (igneous vs sedimentary), and adds a river-mode sluice.",
+	"authors": [],
+	"dependencies": {
+		"game": "1.22.5"
+	}
+}

@@ -1,0 +1,7 @@
+{
+	"block-sluice-*": "Sluice d'orpaillage",
+	"blockdesc-sluice-*": "Un sluice en mode rivière. Alimente-le en sable ou en gravier, place-le dans un courant d'eau, et récupère le loot lavé dans son coffre.",
+	"blockhelp-sluice-feed": "Alimenter en sable/gravier",
+	"blockhelp-sluice-retrieve": "Retirer le matériau stocké",
+	"blockhelp-sluice-open": "Ouvrir le coffre collecteur"
+}
