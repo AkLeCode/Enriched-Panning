@@ -1,7 +1,8 @@
 {
 	"block-sluice-*": "Sluice",
-	"blockdesc-sluice-*": "A river-mode sluice. Feed it sand or gravel, place it where flowing water passes through it, and collect the washed loot from its chest.",
+	"blockdesc-sluice-*": "A river-mode sluice. Feed it one block of sand or gravel at a time - each block is worth 8 panning charges - place it at the tip of a flowing water source, and collect the washed loot from the outlet.",
 	"blockhelp-sluice-feed": "Feed sand/gravel",
-	"blockhelp-sluice-retrieve": "Retrieve stored material",
-	"blockhelp-sluice-open": "Open collector chest"
+	"placefailure-requiresflowingwater": "The sluice needs flowing water, not still water",
+	"placefailure-requiresstreamtip": "This isn't the end of the stream yet - the water source can still extend further here",
+	"placefailure-requiresstraightflow": "The current here is too messy/diagonal for the sluice to work"
 }

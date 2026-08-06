@@ -1,0 +1,38 @@
+{
+	"ingredientPattern": "WSW,PMP,PPP",
+	"width": 3,
+	"height": 3,
+	"ingredients": {
+		"W": {
+			"type": "item",
+			"code": "game:resin"
+		},
+		"S": {
+			"type": "item",
+			"code": "game:saw-*",
+			"isTool": true
+		},
+		"P": {
+			"type": "item",
+			"code": "game:plank-*",
+			"quantity": 2
+		},
+		"M": {
+			"type": "item",
+			"code": "game:metalplate-*",
+			"name": "metal",
+			"quantity": 1
+		}
+	},
+	"name": "Sluice metal parts",
+	"output": {
+		"type": "block",
+		"code": "enrichedpanning:sluice-north",
+		"quantity": 1,
+		"attributes": {
+			"textures": {
+				"metal": "block/metal/ingot/{metal}"
+			}
+		}
+	}
+}

@@ -1,7 +1,8 @@
 {
 	"block-sluice-*": "Sluice d'orpaillage",
-	"blockdesc-sluice-*": "Un sluice en mode rivière. Alimente-le en sable ou en gravier, place-le dans un courant d'eau, et récupère le loot lavé dans son coffre.",
+	"blockdesc-sluice-*": "Un sluice en mode rivière. Alimente-le d'un bloc de sable ou de gravier à la fois - chaque bloc vaut 8 charges d'orpaillage - place-le au bout d'une source d'eau qui coule, et récupère le loot lavé à la sortie.",
 	"blockhelp-sluice-feed": "Alimenter en sable/gravier",
-	"blockhelp-sluice-retrieve": "Retirer le matériau stocké",
-	"blockhelp-sluice-open": "Ouvrir le coffre collecteur"
+	"placefailure-requiresflowingwater": "Le sluice a besoin d'eau qui coule, pas d'eau immobile",
+	"placefailure-requiresstreamtip": "Ce n'est pas encore le bout du courant - la source peut encore s'étendre ici",
+	"placefailure-requiresstraightflow": "Le courant est trop désordonné/diagonal ici pour que le sluice fonctionne"
 }

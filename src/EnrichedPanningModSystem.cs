@@ -9,6 +9,7 @@ namespace EnrichedPanning
 			base.Start(api);
 			api.RegisterBlockClass("BlockSluice", typeof(BlockSluice));
 			api.RegisterBlockEntityClass("Sluice", typeof(BlockEntitySluice));
+			api.RegisterBlockClass("BlockHandPan", typeof(BlockHandPan));
 		}
 	}
 }

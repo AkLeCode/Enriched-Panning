@@ -5,25 +5,18 @@ using Vintagestory.API.Common;
 using Vintagestory.API.Config;
 using Vintagestory.API.Datastructures;
 using Vintagestory.API.MathTools;
-using Vintagestory.API.Server;
 using Vintagestory.API.Util;
 using Vintagestory.GameContent;
 
 namespace EnrichedPanning
 {
-	public class BlockEntitySluice : BlockEntityOpenableContainer
+	public class BlockEntitySluice : BlockEntity
 	{
-		// Manual panning reference cycle is 3.4s (BlockPan.OnHeldInteractStop). River mode is 25% faster.
+		// Manual panning reference cycle is 3.4s (BlockPan.OnHeldInteractStop). River mode speed is a
+		// multiplier on top of this reference, tiered by the current's strength (see GetFlowSpeedMultiplier).
 		public const float ManualPanningSeconds = 3.4f;
-		public const float RiverModeProcessingSeconds = ManualPanningSeconds * 0.75f;
 
-		public const int MaxStoredUnits = 64;
-		public const int CollectorSlots = 8;
-
-		// Collector chest occupies local (x:16-19.5, y:0-12.2, z:3.25-14.25)/16 in the shape, authored
-		// for the unrotated "side=north" variant (intake facing north, chest on the east side).
-		// Used only as a fallback spawn point if the collector inventory is full.
-		static readonly Vec3d CollectorOverflowOffsetNative = new Vec3d(1.1, 0.4, 0.55);
+		public const int ChargesPerBlock = 8;
 
 		// Screen sits at local (x:1-15, y:9-9.5, z:1-6)/16 - center, used for processing particles.
 		static readonly Vec3d ScreenParticleOffsetNative = new Vec3d(0.5, 0.58, 0.22);
@@ -33,12 +26,11 @@ namespace EnrichedPanning
 			{ "north", 0 }, { "east", 90 }, { "south", 180 }, { "west", 270 }
 		};
 
-		InventoryGeneric inventory;
-		public override InventoryBase Inventory => inventory;
-		public override string InventoryClassName => "sluicecollector";
-
 		ItemStack storedMaterial;
 		double accumSeconds;
+
+		string metalTexturePath;
+		public const string DefaultMetalTexturePath = "block/metal/ingot/leadsolder";
 
 		Dictionary<string, PanningDrop[]> dropsBySourceMat;
 
@@ -46,24 +38,21 @@ namespace EnrichedPanning
 
 		public override void Initialize(ICoreAPI api)
 		{
-			if (inventory == null)
-			{
-				inventory = new InventoryGeneric(CollectorSlots, null, null);
-			}
 			base.Initialize(api);
 			LoadPanningDropsTable();
 			RegisterGameTickListener(OnTick, 500);
 
-			Inventory.OnInventoryClosed += OnMyInventoryClosed;
-
 			if (Api.Side == EnumAppSide.Client)
 			{
 				InitDustParticles();
-
-				// TEMPORARY diagnostic - remove once the HUD interaction-help text is confirmed
-				// showing translated text instead of raw lang keys.
-				Api.Logger.Notification("[enrichedpanning] DIAGNOSTIC lang check: 'blockhelp-sluice-feed' resolves to '{0}'", Lang.Get("blockhelp-sluice-feed"));
 			}
+		}
+
+		public override void OnBlockPlaced(ItemStack byItemStack = null)
+		{
+			base.OnBlockPlaced(byItemStack);
+			metalTexturePath = byItemStack?.Attributes?.GetTreeAttribute("textures")?.GetString("metal") ?? DefaultMetalTexturePath;
+			MarkDirty(true);
 		}
 
 		void InitDustParticles()
@@ -86,39 +75,6 @@ namespace EnrichedPanning
 			};
 		}
 
-		void OnMyInventoryClosed(IPlayer player)
-		{
-			if (Api.Side != EnumAppSide.Client) return;
-
-			// BlockEntityOpenableContainer itself never clears invDialog on close (only its richer
-			// subclasses like BlockEntityGenericContainer do that in their own OnInvClosed) - without
-			// this, invDialog stays non-null after Escape, and the NEXT open request hits the
-			// "already open, so close it" branch in OnReceivedServerPacket instead of opening,
-			// which is why it took two clicks.
-			if (invDialog != null)
-			{
-				invDialog.Dispose();
-				invDialog = null;
-			}
-		}
-
-		public override bool OnPlayerRightClick(IPlayer byPlayer, BlockSelection blockSel)
-		{
-			if (Api.World is IServerWorldAccessor)
-			{
-				// Defensive resync: if the player closed the dialog via Escape, the client doesn't
-				// always tell the server it's closed, leaving stale state that made the next click
-				// silently fail (had to click twice - once to resync, once to actually open).
-				// Force-closing first before reopening avoids that.
-				byPlayer.InventoryManager.CloseInventoryAndSync(Inventory);
-
-				byte[] data = BlockEntityContainerOpen.ToBytes("BlockEntityInventory", Lang.Get("Sluice collector", Array.Empty<object>()), 4, Inventory);
-				((ICoreServerAPI)Api).Network.SendBlockEntityPacket((IServerPlayer)byPlayer, Pos, 5000, data);
-				byPlayer.InventoryManager.OpenInventory(Inventory);
-			}
-			return true;
-		}
-
 		void LoadPanningDropsTable()
 		{
 			Block panBlock = Api.World.GetBlock(new AssetLocation("game", "pan-wooden"));
@@ -127,6 +83,14 @@ namespace EnrichedPanning
 
 			dropsBySourceMat = attr.AsObject<Dictionary<string, PanningDrop[]>>();
 			if (dropsBySourceMat == null) return;
+
+			if (!Api.World.Config.GetAsBool("loreContent", true))
+			{
+				foreach (string key in new List<string>(dropsBySourceMat.Keys))
+				{
+					dropsBySourceMat[key] = System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Where(dropsBySourceMat[key], d => !d.ManMade));
+				}
+			}
 
 			foreach (PanningDrop[] drops in dropsBySourceMat.Values)
 			{
@@ -140,44 +104,19 @@ namespace EnrichedPanning
 			}
 		}
 
-		public bool TryRemoveMaterial(IPlayer player)
-		{
-			if (storedMaterial == null || storedMaterial.StackSize <= 0) return false;
-
-			ItemStack giveStack = storedMaterial.Clone();
-			if (!player.InventoryManager.TryGiveItemstack(giveStack, true))
-			{
-				Api.World.SpawnItemEntity(giveStack, Pos.ToVec3d().Add(0.5, 0.3, 0.5));
-			}
-
-			storedMaterial = null;
-			accumSeconds = 0;
-			MarkDirty(true);
-			return true;
-		}
-
 		public bool TryAddMaterial(ItemSlot fromSlot)
 		{
 			ItemStack incoming = fromSlot.Itemstack;
 			if (incoming?.Block == null) return false;
 
-			if (storedMaterial != null && storedMaterial.Block.Code != incoming.Block.Code)
-			{
-				return false;
-			}
+			// Only one block fits on the ledge at a time - reject if it's already occupied (even
+			// partially depleted), rather than topping up/stacking multiple charges.
+			if (storedMaterial != null && storedMaterial.StackSize > 0) return false;
 
-			int room = MaxStoredUnits - (storedMaterial?.StackSize ?? 0);
-			int moved = Math.Min(room, incoming.StackSize);
-			if (moved <= 0) return false;
+			storedMaterial = incoming.Clone();
+			storedMaterial.StackSize = ChargesPerBlock;
 
-			if (storedMaterial == null)
-			{
-				storedMaterial = incoming.Clone();
-				storedMaterial.StackSize = 0;
-			}
-			storedMaterial.StackSize += moved;
-
-			fromSlot.TakeOut(moved);
+			fromSlot.TakeOut(1);
 			fromSlot.MarkDirty();
 			MarkDirty(true);
 			return true;
@@ -186,7 +125,8 @@ namespace EnrichedPanning
 		void OnTick(float dt)
 		{
 			bool hasMaterial = storedMaterial != null && storedMaterial.StackSize > 0;
-			bool actuallyProcessing = hasMaterial && IsInFlowingWater();
+			float? speedMultiplier = GetFlowSpeedMultiplier();
+			bool actuallyProcessing = hasMaterial && speedMultiplier.HasValue;
 
 			// Particles are a client-only visual (the server has no renderer) - storedMaterial is
 			// kept in sync to the client via the normal BlockEntity tree sync, so this check works
@@ -204,7 +144,8 @@ namespace EnrichedPanning
 			}
 
 			accumSeconds += dt;
-			if (accumSeconds >= RiverModeProcessingSeconds)
+			float cycleSeconds = ManualPanningSeconds / speedMultiplier.Value;
+			if (accumSeconds >= cycleSeconds)
 			{
 				accumSeconds = 0;
 				ProcessOneUnit();
@@ -245,27 +186,33 @@ namespace EnrichedPanning
 			return BlockFacing.FromCode(side) ?? BlockFacing.NORTH;
 		}
 
-		bool IsInFlowingWater()
+		// Returns null if this position isn't valid flowing water for the sluice (wrong liquid, still
+		// water, or flow not straight-through enough). Otherwise returns the processing speed
+		// multiplier for the current's strength: classic water pushVector magnitude ~0.0015/axis -> 1.5x
+		// manual panning speed, rapid water ~0.004/axis -> 1.75x. Threshold 0.0025 is the midpoint
+		// between the two vanilla values (water.json vs rapidwater.json) - a starting point to tune by
+		// testing, like the loot modifiers in loot-tables-complete.md.
+		float? GetFlowSpeedMultiplier()
 		{
 			Block fluidBlock = Api.World.BlockAccessor.GetBlock(Pos, BlockLayersAccess.Fluid);
 			if (!(fluidBlock is IBlockFlowing flowing) || flowing.IsStill || flowing.IsLava || fluidBlock.LiquidCode != "water")
 			{
-				return false;
+				return null;
 			}
 
 			// Water must run straight through the sluice (intake -> outlet), not diagonally / leak out
 			// the sides: the sideways (lateral) component of the flow must stay small relative to the
 			// straight-through (forward) component.
-			// NOTE: vanilla pushVector magnitudes are tiny - water.json uses 0.0015 per axis for
-			// straight flow (n/s/e/w) and rapidwater.json 0.004. A previous 0.05f minimum silently
-			// rejected ALL real flowing water (30x too high) - verified against the actual blocktype
-			// JSON rather than guessing a "reasonable-looking" number again.
 			BlockFacing requiredFlowFacing = GetIntakeFacing().Opposite;
 			FastVec3f push = flowing.GetPushVector(Pos);
 			float forward = push.X * requiredFlowFacing.Normalf.X + push.Z * requiredFlowFacing.Normalf.Z;
 			float lateral = push.X * requiredFlowFacing.Normalf.Z - push.Z * requiredFlowFacing.Normalf.X;
-			return forward > 0.0005f && Math.Abs(lateral) < forward * 0.35f;
+			if (forward <= 0.0005f || Math.Abs(lateral) >= forward * 0.35f) return null;
+
+			return forward > 0.0025f ? 1.75f : 1.5f;
 		}
+
+		bool IsInFlowingWater() => GetFlowSpeedMultiplier().HasValue;
 
 		// Rotates a local offset (authored for the unrotated "side=north" variant) around the
 		// block's center by the current variant's angle. Sign/direction matches shape rotateY -
@@ -315,7 +262,8 @@ namespace EnrichedPanning
 			foreach (PanningDrop drop in candidates)
 			{
 				double roll = Api.World.Rand.NextDouble();
-				float chance = drop.Chance.nextFloat();
+				float categoryMultiplier = PanningLootCategories.GetMultiplier(drop.Code, PanningMethod.Sluice);
+				float chance = drop.Chance.nextFloat() * categoryMultiplier;
 
 				ItemStack resultStack = drop.ResolvedItemstack;
 				if (drop.Code.Path.Contains("{rocktype}") && rockVariant != null)
@@ -325,7 +273,7 @@ namespace EnrichedPanning
 
 				if (roll < chance && resultStack != null)
 				{
-					CollectLoot(resultStack.Clone());
+					SpawnLootAtOutlet(resultStack.Clone());
 					break;
 				}
 			}
@@ -343,49 +291,27 @@ namespace EnrichedPanning
 			return (item == null) ? null : new ItemStack(item, 1);
 		}
 
-		// Loot goes straight into the collector chest inventory - no more spawned/dropped items.
-		// Only falls back to spawning nearby if the chest is completely full, so a full chest
-		// doesn't silently destroy loot.
-		void CollectLoot(ItemStack stack)
+		// Loot is spawned on the ground at the outlet side (opposite the intake screen) instead of
+		// going into an inventory - no more collector chest. If that spot is obstructed, fall back to
+		// the block's own position (still a normal ground item drop, just less precisely placed).
+		void SpawnLootAtOutlet(ItemStack stack)
 		{
-			foreach (ItemSlot slot in inventory)
-			{
-				if (slot.Empty)
-				{
-					slot.Itemstack = stack;
-					slot.MarkDirty();
-					MarkDirty(true);
-					return;
-				}
-				if (slot.Itemstack.Collectible == stack.Collectible && slot.Itemstack.StackSize < slot.Itemstack.Collectible.MaxStackSize)
-				{
-					slot.Itemstack.StackSize += stack.StackSize;
-					slot.MarkDirty();
-					MarkDirty(true);
-					return;
-				}
-			}
+			BlockFacing outletFacing = GetIntakeFacing().Opposite;
+			BlockPos outletPos = Pos.AddCopy(outletFacing);
+			Vec3d spawnPos = Api.World.BlockAccessor.GetBlock(outletPos).IsReplacableBy(Block)
+				? outletPos.ToVec3d().Add(0.5, 0.3, 0.5)
+				: Pos.ToVec3d().Add(0.5, 0.95, 0.5);
 
-			// Collector chest is full - drop it near the chest instead of losing it.
-			Vec3d spawnPos = Pos.ToVec3d().Add(RotateOffsetForSide(CollectorOverflowOffsetNative));
 			Api.World.SpawnItemEntity(stack, spawnPos);
 		}
 
 		public override void FromTreeAttributes(ITreeAttribute tree, IWorldAccessor worldForResolving)
 		{
-			// On world/chunk load, FromTreeAttributes runs BEFORE Initialize() - base.FromTreeAttributes
-			// (via BlockEntityContainer) reads the "Inventory" property, which was null until Initialize
-			// ran, causing a NullReferenceException that made the game discard the whole block entity
-			// (losing the chest contents) on every reload. BlockEntityGenericContainer guards against
-			// exactly this by lazily creating its inventory here too - mirroring that.
-			if (inventory == null)
-			{
-				inventory = new InventoryGeneric(CollectorSlots, null, null);
-			}
 			base.FromTreeAttributes(tree, worldForResolving);
 			storedMaterial = tree.GetItemstack("storedMaterial");
 			storedMaterial?.ResolveBlockOrItem(worldForResolving);
 			accumSeconds = tree.GetDouble("accumSeconds", 0);
+			metalTexturePath = tree.GetString("metalTexturePath", DefaultMetalTexturePath);
 		}
 
 		public override void ToTreeAttributes(ITreeAttribute tree)
@@ -393,6 +319,7 @@ namespace EnrichedPanning
 			base.ToTreeAttributes(tree);
 			tree.SetItemstack("storedMaterial", storedMaterial);
 			tree.SetDouble("accumSeconds", accumSeconds);
+			tree.SetString("metalTexturePath", metalTexturePath ?? DefaultMetalTexturePath);
 		}
 
 		public override void GetBlockInfo(IPlayer forPlayer, System.Text.StringBuilder dsc)
@@ -404,5 +331,98 @@ namespace EnrichedPanning
 			}
 			dsc.AppendLine(IsInFlowingWater() ? "Flowing water detected" : "No flowing water");
 		}
+
+		public override bool OnTesselation(ITerrainMeshPool mesher, ITesselatorAPI tesselator)
+		{
+			ICoreClientAPI capi = (ICoreClientAPI)Api;
+			AssetLocation shapeLoc = new AssetLocation(Block.Code.Domain, "shapes/block/sluice.json");
+			Shape shape = ObjectCacheUtil.GetOrCreate(Api, "enrichedpanning-sluice-shape", () => Shape.TryGet(capi, shapeLoc));
+			if (shape == null) return false;
+
+			ITexPositionSource defaultSource = tesselator.GetTextureSource(Block, 0, false);
+			SluiceMetalTextureSource texSource = new SluiceMetalTextureSource(
+				defaultSource, capi.BlockTextureAtlas, metalTexturePath ?? DefaultMetalTexturePath, Block.Code.Domain);
+
+			TesselationMetaData meta = new TesselationMetaData
+			{
+				TexSource = texSource,
+				TypeForLogging = "sluice"
+			};
+			tesselator.TesselateShape(meta, shape, out MeshData sluiceMesh);
+
+			string side = Block?.Variant["side"] ?? "north";
+			int angleDeg = SideAngleDeg.TryGetValue(side, out int a) ? a : 0;
+			sluiceMesh.Rotate(new Vec3f(0.5f, 0.5f, 0.5f), 0f, angleDeg * GameMath.DEG2RAD, 0f);
+			mesher.AddMeshData(sluiceMesh);
+
+			AddStoredMaterialLayers(mesher, tesselator);
+			return true;
+		}
+
+		// Renders storedMaterial.StackSize distinct stacked layers on feed_ledge_floor (1 unit = 1
+		// layer, no banding - up to ChargesPerBlock=8), reusing the stored block's own default mesh
+		// scaled flat and offset upward per layer. FIRST-PASS OFFSETS: floorTopY/ledgeZOffset/
+		// layerHeight below are derived from the shape's authored coordinates (feed_ledge_floor spans
+		// local y:2-3, z:-7.5..0.5 of 16 units) but not yet visually confirmed in-game - adjust after
+		// testing per CONTEXT.md's "Non résolu" testing constraints.
+		// PERF NOTE: unlike the shape (cached above via ObjectCacheUtil), the tesselated meshes here are
+		// rebuilt from scratch on every MarkDirty(true) - deliberately not cached yet, since a correct cache
+		// would need to invalidate on metalTexturePath AND storedMaterial identity/count changes. Acceptable
+		// for now (few sluices are typically active/visible at once); revisit if it shows up in profiling.
+		void AddStoredMaterialLayers(ITerrainMeshPool mesher, ITesselatorAPI tesselator)
+		{
+			if (storedMaterial?.Block == null || storedMaterial.StackSize <= 0) return;
+
+			int layerCount = System.Math.Min(storedMaterial.StackSize, ChargesPerBlock);
+			tesselator.TesselateBlock(storedMaterial.Block, out MeshData baseLayerMesh);
+
+			const float floorTopY = 3.0f / 16f;
+			const float layerHeight = 0.03f;
+			const float ledgeZOffset = -0.71875f; // recenters the default cube (centered at z=0.5) onto feed_ledge_floor's own z-center (~0.21875 upstream of block center)
+
+			string side = Block?.Variant["side"] ?? "north";
+			int angleDeg = SideAngleDeg.TryGetValue(side, out int a) ? a : 0;
+
+			for (int i = 0; i < layerCount; i++)
+			{
+				MeshData layerMesh = baseLayerMesh.Clone();
+				layerMesh.Scale(new Vec3f(0.5f, 0f, 0.5f), 0.75f, 0.08f, 0.75f);
+				layerMesh.Translate(0f, floorTopY + i * layerHeight, ledgeZOffset);
+				layerMesh.Rotate(new Vec3f(0.5f, 0.5f, 0.5f), 0f, angleDeg * GameMath.DEG2RAD, 0f);
+				mesher.AddMeshData(layerMesh);
+			}
+		}
+	}
+
+	// Resolves the "metal" texture code to whatever path is stored on the owning BlockEntity
+	// (metalTexturePath), everything else falls back to the block's own default texture source.
+	// Mirrors the item->block per-instance attribute pattern used by BlockEntityGenericTypedContainer.
+	class SluiceMetalTextureSource : ITexPositionSource
+	{
+		readonly ITexPositionSource defaultSource;
+		readonly ITextureAtlasAPI atlas;
+		readonly AssetLocation metalTextureLoc;
+
+		public SluiceMetalTextureSource(ITexPositionSource defaultSource, ITextureAtlasAPI atlas, string metalTexturePath, string domain)
+		{
+			this.defaultSource = defaultSource;
+			this.atlas = atlas;
+			metalTextureLoc = AssetLocation.Create(metalTexturePath, domain);
+		}
+
+		public TextureAtlasPosition this[string textureCode]
+		{
+			get
+			{
+				if (textureCode == "metal")
+				{
+					atlas.GetOrInsertTexture(metalTextureLoc, out _, out TextureAtlasPosition texPos, null, 0f);
+					return texPos;
+				}
+				return defaultSource[textureCode];
+			}
+		}
+
+		public Size2i AtlasSize => atlas.Size;
 	}
 }
