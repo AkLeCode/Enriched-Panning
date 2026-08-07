@@ -2,3 +2,7 @@ bin/
 obj/
 docs/
 .claude
+.idea/
+*.iml
+/EnrichedPanning.dll
+*.zip

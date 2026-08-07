@@ -28,6 +28,8 @@ namespace EnrichedPanning
 			ownDropsBySourceMat = Attributes["panningDrops"]?.AsObject<Dictionary<string, PanningDrop[]>>(null);
 			if (ownDropsBySourceMat == null) return;
 
+			PanningDropRateConfig.Current?.ApplyTo(ownDropsBySourceMat, api.World.Logger);
+
 			if (!api.World.Config.GetAsBool("loreContent", true))
 			{
 				foreach (string key in new List<string>(ownDropsBySourceMat.Keys))

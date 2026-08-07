@@ -24,6 +24,13 @@ namespace EnrichedPanning
 			{
 				GlobalConstants.IgnoredStackAttributes = GlobalConstants.IgnoredStackAttributes.Append("textures").ToArray();
 			}
+
+			// Loaded before BlockHandPan.OnLoaded/BlockEntitySluice.Initialize run (both happen later in
+			// the mod-loading pipeline), so PanningDropRateConfig.Current is always ready by the time
+			// either applies it to its own panningDrops table. Each side (client/server) loads its own
+			// local copy, per ICoreAPI.LoadModConfig's own docs - fine here since only the server side
+			// ever actually rolls a drop.
+			PanningDropRateConfig.Current = PanningDropRateConfig.LoadOrCreate(api);
 		}
 	}
 }

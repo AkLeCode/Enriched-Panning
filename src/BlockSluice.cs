@@ -198,6 +198,21 @@ namespace EnrichedPanning
 			renderinfo.ModelRef = meshRef;
 		}
 
+		// guiMeshRefsByTextures holds live GPU mesh refs (one per metal/wood combo actually seen) -
+		// without disposing them here, each world/server reconnect within the same client session would
+		// recreate this Block instance and its dictionary from scratch, leaking the previous instance's
+		// uploaded meshes since nothing else references or frees them.
+		public override void OnUnloaded(ICoreAPI api)
+		{
+			base.OnUnloaded(api);
+			if (guiMeshRefsByTextures == null) return;
+			foreach (MultiTextureMeshRef meshRef in guiMeshRefsByTextures.Values)
+			{
+				meshRef?.Dispose();
+			}
+			guiMeshRefsByTextures.Clear();
+		}
+
 		public override bool OnBlockInteractStart(IWorldAccessor world, IPlayer byPlayer, BlockSelection blockSel)
 		{
 			BlockEntitySluice be = world.BlockAccessor.GetBlockEntity(blockSel.Position) as BlockEntitySluice;

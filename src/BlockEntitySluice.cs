@@ -18,8 +18,19 @@ namespace EnrichedPanning
 
 		public const int ChargesPerBlock = 8;
 
-		// Screen sits at local (x:1-15, y:9-9.5, z:1-6)/16 - center, used for processing particles.
-		static readonly Vec3d ScreenParticleOffsetNative = new Vec3d(0.5, 0.58, 0.22);
+		// Own copy of vanilla's "sounds/player/panning.ogg" (the same clip BlockPan.OnHeldInteractStep
+		// plays once per manual panning attempt), under the mod's own domain at
+		// assets/enrichedpanning/sounds/sluice/wash.ogg - swap that file to change the sound, no code
+		// change needed. Domain prefix is required here (unlike a bare "sounds/..." path, which would
+		// default to the "game" domain) since this now lives under our own domain instead. PlaySoundAt
+		// takes the path WITHOUT the file extension.
+		static readonly AssetLocation PanningSoundLocation = new AssetLocation("enrichedpanning:sounds/sluice/wash");
+
+		// Spawn area for processing dust, in the unrotated "north" orientation - covers the working
+		// stretch of the model (feed ledge through the riffles) rather than a single fixed point near
+		// the screen, and sits lower (Y 0.25-0.4) than the original single-point offset (Y 0.58) did.
+		static readonly Vec3d DustAreaNativeMin = new Vec3d(0.05, 0.25, -0.4);
+		static readonly Vec3d DustAreaNativeMax = new Vec3d(0.95, 0.4, 0.8);
 
 		// North/south swapped from the naive 0/180 mapping - confirmed backwards by user testing (east/
 		// west were correct as authored, north/south had the model facing the wrong way). East/west
@@ -94,6 +105,8 @@ namespace EnrichedPanning
 			dropsBySourceMat = attr.AsObject<Dictionary<string, PanningDrop[]>>();
 			if (dropsBySourceMat == null) return;
 
+			PanningDropRateConfig.Current?.ApplyTo(dropsBySourceMat, Api.World.Logger);
+
 			if (!Api.World.Config.GetAsBool("loreContent", true))
 			{
 				foreach (string key in new List<string>(dropsBySourceMat.Keys))
@@ -158,6 +171,11 @@ namespace EnrichedPanning
 			if (accumSeconds >= cycleSeconds)
 			{
 				accumSeconds = 0;
+				// Same volume/range as BlockPan's own one-shot (0.5f/8f) - one play per completed wash
+				// cycle, same cadence as a manual panning attempt, just triggered by the water instead of
+				// a held-interact. randomizePitch=true since this repeats every couple seconds while
+				// processing, unlike the single-attempt manual case.
+				Api.World.PlaySoundAt(PanningSoundLocation, Pos, 0, null, true, 8f, 0.5f);
 				ProcessOneUnit();
 			}
 		}
@@ -168,21 +186,27 @@ namespace EnrichedPanning
 		{
 			if (storedMaterial == null || dustParticles == null) return;
 
-			Vec3d pos = Pos.ToVec3d().Add(RotateOffsetForSide(ScreenParticleOffsetNative));
-			dustParticles.MinPos.Set(pos.X - 0.15, pos.Y, pos.Z - 0.15);
-			dustParticles.AddPos.Set(0.3, 0.15, 0.3);
+			// Spawn area is DustAreaNativeMin/Max rotated per orientation - rotate both diagonal corners
+			// around the block center (matches RotateOffsetForSide's own convention) and re-derive
+			// min/max, rather than hand-picking 4 separate boxes: a 90-degree-increment yaw rotation of
+			// an axis-aligned box is still axis-aligned, so this is exact, not an approximation.
+			Vec3d rotatedMin = RotateOffsetForSide(DustAreaNativeMin);
+			Vec3d rotatedMax = RotateOffsetForSide(DustAreaNativeMax);
+			double minX = Math.Min(rotatedMin.X, rotatedMax.X);
+			double minZ = Math.Min(rotatedMin.Z, rotatedMax.Z);
+			double sizeX = Math.Abs(rotatedMax.X - rotatedMin.X);
+			double sizeZ = Math.Abs(rotatedMax.Z - rotatedMin.Z);
+
+			Vec3d pos = Pos.ToVec3d();
+			dustParticles.MinPos.Set(pos.X + minX, pos.Y + DustAreaNativeMin.Y, pos.Z + minZ);
+			dustParticles.AddPos.Set(sizeX, DustAreaNativeMax.Y - DustAreaNativeMin.Y, sizeZ);
 			dustParticles.Color = storedMaterial.Collectible.GetRandomColor((ICoreClientAPI)Api, storedMaterial);
 
-			// Velocity must be dominated by the flow direction (forward, through the sluice), with only
-			// a small jitter on top - NOT a fixed diagonal offset independent of orientation, which is
-			// what made particles drift sideways regardless of which way the sluice actually faces.
-			BlockFacing flowFacing = GetIntakeFacing().Opposite;
-			const float speed = 0.18f;
+			// No imposed flow direction anymore (ambient dust rising off the material, not a directional
+			// stream) - just a gentle upward drift with symmetric horizontal jitter, independent of
+			// orientation entirely.
 			const float jitter = 0.04f;
-			dustParticles.MinVelocity.Set(
-				flowFacing.Normalf.X * speed - jitter / 2f,
-				0.02f,
-				flowFacing.Normalf.Z * speed - jitter / 2f);
+			dustParticles.MinVelocity.Set(-jitter / 2f, 0.02f, -jitter / 2f);
 			dustParticles.AddVelocity.Set(jitter, 0.1f, jitter);
 
 			Api.World.SpawnParticles(dustParticles);
@@ -316,12 +340,14 @@ namespace EnrichedPanning
 			return (item == null) ? null : new ItemStack(item, 1);
 		}
 
-		// Loot is spawned on the ground at the outlet side (opposite the intake screen) instead of
-		// going into an inventory - no more collector chest. If that spot is obstructed, fall back to
-		// the block's own position (still a normal ground item drop, just less precisely placed).
+		// Loot is spawned on the ground at the outlet side - downstream, i.e. GetIntakeFacing() itself
+		// (NOT .Opposite; confirmed backwards by user testing, loot was ejecting toward the water
+		// instead of away from it - same direction fix as GetFlowSpeedMultiplier/particle drift above)
+		// instead of going into an inventory - no more collector chest. If that spot is obstructed,
+		// fall back to the block's own position (still a normal ground item drop, just less precisely placed).
 		void SpawnLootAtOutlet(ItemStack stack)
 		{
-			BlockFacing outletFacing = GetIntakeFacing().Opposite;
+			BlockFacing outletFacing = GetIntakeFacing();
 			BlockPos outletPos = Pos.AddCopy(outletFacing);
 			Vec3d spawnPos = Api.World.BlockAccessor.GetBlock(outletPos).IsReplacableBy(Block)
 				? outletPos.ToVec3d().Add(0.5, 0.3, 0.5)
@@ -415,7 +441,14 @@ namespace EnrichedPanning
 
 			const float floorTopY = 3.0f / 16f;
 			const float layerHeight = 0.03f;
-			const float ledgeZOffset = -0.71875f; // recenters the default cube (centered at z=0.5) onto feed_ledge_floor's own z-center (~0.21875 upstream of block center)
+			// X/Z sized to the area feed_ledge_floor actually leaves open between its own rims, not its
+			// full footprint: rim_back eats the first 1/16 of Z (-7.5 to -6.5), rim_left/rim_right each
+			// eat 1/16 of X (1-2 and 14-15) - leaving X:2-14 (12/16=0.75 wide) by Z:-6.5..0.5 (7/16=0.4375
+			// deep), open only on the screen-facing side. Center Z of that interior is -3/16=-0.1875, so
+			// the translate below is (-0.1875 - 0.5) = -0.6875, not the floor's own (wider) -0.71875.
+			const float layerScaleX = 0.75f;
+			const float layerScaleZ = 0.4375f;
+			const float ledgeZOffset = -0.6875f;
 
 			string side = Block?.Variant["side"] ?? "north";
 			int angleDeg = SideAngleDeg.TryGetValue(side, out int a) ? a : 0;
@@ -423,10 +456,44 @@ namespace EnrichedPanning
 			for (int i = 0; i < layerCount; i++)
 			{
 				MeshData layerMesh = baseLayerMesh.Clone();
-				layerMesh.Scale(new Vec3f(0.5f, 0f, 0.5f), 0.75f, 0.08f, 0.75f);
+				// Crop the UV to the same X/Z fraction instead of letting the geometry scale stretch the
+				// full texture over the shrunk footprint - keeps the sand texture's own pixel density
+				// instead of squashing the whole image into a smaller quad.
+				CropUvToScale(layerMesh, layerScaleX, layerScaleZ);
+				layerMesh.Scale(new Vec3f(0.5f, 0f, 0.5f), layerScaleX, 0.08f, layerScaleZ);
 				layerMesh.Translate(0f, floorTopY + i * layerHeight, ledgeZOffset);
 				layerMesh.Rotate(new Vec3f(0.5f, 0.5f, 0.5f), 0f, angleDeg * GameMath.DEG2RAD, 0f);
 				mesher.AddMeshData(layerMesh);
+			}
+		}
+
+		// Crops (rather than stretches) a mesh's UVs toward its own UV-space center, by the same X/Z
+		// fractions used for the matching geometry Scale call. Assumes the whole mesh shares one texture
+		// region across all faces (true for simple resource blocks like sand/gravel - no separate top/
+		// side texture) and that "up"/"down" faces map U/V to world X/Z (confirmed against this shape's
+		// own authored "uv" rects, e.g. feed_ledge_floor's up face spans match its X/Z spans exactly) -
+		// side faces' V (mapped to world Y, already accepted as-is) get the same treatment, a minor
+		// imprecision that's invisible on a ~0.08-tall flattened layer.
+		static void CropUvToScale(MeshData mesh, float scaleU, float scaleV)
+		{
+			float[] uv = mesh.Uv;
+			if (uv == null || uv.Length == 0) return;
+
+			float minU = uv[0], maxU = uv[0], minV = uv[1], maxV = uv[1];
+			for (int i = 0; i < uv.Length; i += 2)
+			{
+				if (uv[i] < minU) minU = uv[i];
+				if (uv[i] > maxU) maxU = uv[i];
+				if (uv[i + 1] < minV) minV = uv[i + 1];
+				if (uv[i + 1] > maxV) maxV = uv[i + 1];
+			}
+
+			float centerU = (minU + maxU) / 2f;
+			float centerV = (minV + maxV) / 2f;
+			for (int i = 0; i < uv.Length; i += 2)
+			{
+				uv[i] = centerU + scaleU * (uv[i] - centerU);
+				uv[i + 1] = centerV + scaleV * (uv[i + 1] - centerV);
 			}
 		}
 	}
