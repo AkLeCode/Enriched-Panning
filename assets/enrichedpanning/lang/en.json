@@ -1,8 +1,10 @@
 {
 	"block-sluice-*": "Sluice",
-	"blockdesc-sluice-*": "A river-mode sluice. Feed it one block of sand or gravel at a time - each block is worth 8 panning charges - place it at the tip of a flowing water source, and collect the washed loot from the outlet.",
+	"blockdesc-sluice-*": "A river-mode sluice. Feed it one block of sand or gravel at a time - each block is worth 8 panning charges - place it at the tip of a flowing water source with the screen facing the current, and collect the washed loot from the outlet.",
 	"blockhelp-sluice-feed": "Feed sand/gravel",
 	"placefailure-requiresflowingwater": "The sluice needs flowing water, not still water",
 	"placefailure-requiresstreamtip": "This isn't the end of the stream yet - the water source can still extend further here",
-	"placefailure-requiresstraightflow": "The current here is too messy/diagonal for the sluice to work"
+	"placefailure-requiresstraightflow": "The current here is too messy/diagonal for the sluice to work",
+	"handbook-sluice-title": "How the sluice works",
+	"handbook-sluice-text": "Crafted from resin, a saw, 2 planks x5 and a metal plate - the plate's metal and the planks' wood species are baked into the sluice's own texture, so a copper-and-oak sluice looks different from a silver-and-birch one; breaking it drops it with that same look intact.\n\nIt must be placed directly on the very tip of a flowing water source (the last block before the current stops spreading), with the screen facing the water source so the current flows in through it and out the other side - anywhere else, or facing the wrong way, and it won't let you place it at all.\n\nRight-click it with sand or gravel to load the feed ledge - it holds one block at a time, worth 8 processing charges. It automatically consumes one charge per cycle and drops the washed loot on the ground at the outlet; cycle speed depends on how strong the current is. Compared to panning by hand, the sluice favors ore and mineral drops over scrap."
 }

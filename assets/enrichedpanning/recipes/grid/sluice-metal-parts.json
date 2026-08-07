@@ -20,7 +20,6 @@
 		"M": {
 			"type": "item",
 			"code": "game:metalplate-*",
-			"name": "metal",
 			"quantity": 1
 		}
 	},
@@ -28,11 +27,6 @@
 	"output": {
 		"type": "block",
 		"code": "enrichedpanning:sluice-north",
-		"quantity": 1,
-		"attributes": {
-			"textures": {
-				"metal": "block/metal/ingot/{metal}"
-			}
-		}
+		"quantity": 1
 	}
 }

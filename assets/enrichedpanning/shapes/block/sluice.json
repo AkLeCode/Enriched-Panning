@@ -8,9 +8,7 @@
 	"textureSizes": {
 	},
 	"textures": {
-		"leadsolder": "block/metal/ingot/leadsolder",
 		"metal": "block/metal/ingot/leadsolder",
-		"sides": "block/wood/chest/sides",
 		"wood": "block/wood/chest/sides"
 	},
 	"elements": [
@@ -20,12 +18,12 @@
 			"to": [ 16.0, 1.5, 20.0 ],
 			"rotationOrigin": [ -1.0, 0.0, -5.0 ],
 			"faces": {
-				"north": { "texture": "#sides", "uv": [ 1.0, 0.0, 17.0, 1.0 ], "windMode": [-1,-1,-1,-1] },
-				"east": { "texture": "#sides", "uv": [ 1.0, 1.0, 25.0, 2.0 ] },
+				"north": { "texture": "#wood", "uv": [ 1.0, 0.0, 17.0, 1.0 ], "windMode": [-1,-1,-1,-1] },
+				"east": { "texture": "#wood", "uv": [ 1.0, 1.0, 25.0, 2.0 ] },
 				"south": { "texture": "#wood", "uv": [ 2.0, 2.0, 18.0, 3.0 ], "windMode": [-1,-1,-1,-1] },
-				"west": { "texture": "#sides", "uv": [ 3.0, 4.0, 27.0, 5.0 ] },
-				"up": { "texture": "#sides", "uv": [ 6.0, 4.0, 22.0, 28.0 ], "windMode": [-1,-1,-1,-1] },
-				"down": { "texture": "#sides", "uv": [ 0.0, 0.0, 16.0, 24.0 ] }
+				"west": { "texture": "#wood", "uv": [ 3.0, 4.0, 27.0, 5.0 ] },
+				"up": { "texture": "#wood", "uv": [ 6.0, 4.0, 22.0, 28.0 ], "windMode": [-1,-1,-1,-1] },
+				"down": { "texture": "#wood", "uv": [ 0.0, 0.0, 16.0, 24.0 ] }
 			}
 		},
 		{
@@ -105,12 +103,12 @@
 			"rotationOrigin": [ 7.0, 3.0, 1.0 ],
 			"rotationX": -25.0,
 			"faces": {
-				"north": { "texture": "#leadsolder", "uv": [ 2.0, 3.0, 16.0, 3.5 ], "windMode": [-1,-1,-1,-1], "reflectiveMode": 2 },
-				"east": { "texture": "#leadsolder", "uv": [ 1.0, 3.0, 6.0, 3.5 ], "windMode": [-1,-1,-1,-1], "reflectiveMode": 2 },
-				"south": { "texture": "#leadsolder", "uv": [ 2.0, 3.0, 16.0, 3.5 ], "windMode": [-1,-1,-1,-1], "reflectiveMode": 2 },
-				"west": { "texture": "#leadsolder", "uv": [ 1.0, 3.0, 6.0, 3.5 ], "windMode": [-1,-1,-1,-1], "reflectiveMode": 2 },
-				"up": { "texture": "#leadsolder", "uv": [ 2.0, 1.0, 16.0, 6.0 ], "windMode": [-1,-1,-1,-1], "reflectiveMode": 2 },
-				"down": { "texture": "#leadsolder", "uv": [ 2.0, 1.0, 16.0, 6.0 ], "windMode": [-1,-1,-1,-1], "reflectiveMode": 2 }
+				"north": { "texture": "#metal", "uv": [ 2.0, 3.0, 16.0, 3.5 ], "windMode": [-1,-1,-1,-1], "reflectiveMode": 2 },
+				"east": { "texture": "#metal", "uv": [ 1.0, 3.0, 6.0, 3.5 ], "windMode": [-1,-1,-1,-1], "reflectiveMode": 2 },
+				"south": { "texture": "#metal", "uv": [ 2.0, 3.0, 16.0, 3.5 ], "windMode": [-1,-1,-1,-1], "reflectiveMode": 2 },
+				"west": { "texture": "#metal", "uv": [ 1.0, 3.0, 6.0, 3.5 ], "windMode": [-1,-1,-1,-1], "reflectiveMode": 2 },
+				"up": { "texture": "#metal", "uv": [ 2.0, 1.0, 16.0, 6.0 ], "windMode": [-1,-1,-1,-1], "reflectiveMode": 2 },
+				"down": { "texture": "#metal", "uv": [ 2.0, 1.0, 16.0, 6.0 ], "windMode": [-1,-1,-1,-1], "reflectiveMode": 2 }
 			}
 		},
 		{
@@ -164,12 +162,12 @@
 			"to": [ 15.0, 3.0, 0.5 ],
 			"rotationOrigin": [ 0.0, -7.0, -4.0 ],
 			"faces": {
-				"north": { "texture": "#sides", "uv": [ 1.0, 9.0, 15.0, 10.0 ] },
-				"east": { "texture": "#sides", "uv": [ 7.0, 10.0, 15.0, 11.0 ] },
-				"south": { "texture": "#sides", "uv": [ 6.0, 12.0, 20.0, 13.0 ] },
-				"west": { "texture": "#sides", "uv": [ 9.0, 10.0, 17.0, 11.0 ] },
-				"up": { "texture": "#sides", "uv": [ 3.0, 12.0, 17.0, 20.0 ] },
-				"down": { "texture": "#sides", "uv": [ 1.0, 6.0, 15.0, 14.0 ] }
+				"north": { "texture": "#wood", "uv": [ 1.0, 9.0, 15.0, 10.0 ] },
+				"east": { "texture": "#wood", "uv": [ 7.0, 10.0, 15.0, 11.0 ] },
+				"south": { "texture": "#wood", "uv": [ 6.0, 12.0, 20.0, 13.0 ] },
+				"west": { "texture": "#wood", "uv": [ 9.0, 10.0, 17.0, 11.0 ] },
+				"up": { "texture": "#wood", "uv": [ 3.0, 12.0, 17.0, 20.0 ] },
+				"down": { "texture": "#wood", "uv": [ 1.0, 6.0, 15.0, 14.0 ] }
 			},
 			"children": [
 				{
@@ -179,12 +177,12 @@
 					"rotationOrigin": [ 13.0, -1.5, 3.5 ],
 					"rotationX": -45.0,
 					"faces": {
-						"north": { "texture": "#leadsolder", "uv": [ 0.0, 0.0, 1.0, 3.0 ] },
-						"east": { "texture": "#leadsolder", "uv": [ 0.0, 0.0, 1.0, 3.0 ] },
-						"south": { "texture": "#leadsolder", "uv": [ 0.0, 0.0, 1.0, 3.0 ] },
-						"west": { "texture": "#leadsolder", "uv": [ 0.0, 0.0, 1.0, 3.0 ] },
-						"up": { "texture": "#leadsolder", "uv": [ 1.0, 0.0, 2.0, 1.0 ] },
-						"down": { "texture": "#sides", "uv": [ 0.0, 0.0, 1.0, 1.0 ] }
+						"north": { "texture": "#metal", "uv": [ 0.0, 0.0, 1.0, 3.0 ] },
+						"east": { "texture": "#metal", "uv": [ 0.0, 0.0, 1.0, 3.0 ] },
+						"south": { "texture": "#metal", "uv": [ 0.0, 0.0, 1.0, 3.0 ] },
+						"west": { "texture": "#metal", "uv": [ 0.0, 0.0, 1.0, 3.0 ] },
+						"up": { "texture": "#metal", "uv": [ 1.0, 0.0, 2.0, 1.0 ] },
+						"down": { "texture": "#wood", "uv": [ 0.0, 0.0, 1.0, 1.0 ] }
 					}
 				},
 				{
@@ -194,12 +192,12 @@
 					"rotationOrigin": [ 0.0, -1.5, 3.5 ],
 					"rotationX": -45.0,
 					"faces": {
-						"north": { "texture": "#leadsolder", "uv": [ 0.0, 0.0, 1.0, 3.0 ], "windMode": [-1,-1,-1,-1], "reflectiveMode": 3 },
-						"east": { "texture": "#leadsolder", "uv": [ 0.0, 0.0, 1.0, 3.0 ], "windMode": [-1,-1,-1,-1], "reflectiveMode": 3 },
-						"south": { "texture": "#leadsolder", "uv": [ 0.0, 0.0, 1.0, 3.0 ], "windMode": [-1,-1,-1,-1], "reflectiveMode": 3 },
-						"west": { "texture": "#leadsolder", "uv": [ 0.0, 0.0, 1.0, 3.0 ], "windMode": [-1,-1,-1,-1], "reflectiveMode": 3 },
-						"up": { "texture": "#leadsolder", "uv": [ 0.0, 0.0, 1.0, 1.0 ], "windMode": [-1,-1,-1,-1], "reflectiveMode": 3 },
-						"down": { "texture": "#leadsolder", "uv": [ 0.0, 0.0, 1.0, 1.0 ], "windMode": [-1,-1,-1,-1], "reflectiveMode": 3 }
+						"north": { "texture": "#metal", "uv": [ 0.0, 0.0, 1.0, 3.0 ], "windMode": [-1,-1,-1,-1], "reflectiveMode": 3 },
+						"east": { "texture": "#metal", "uv": [ 0.0, 0.0, 1.0, 3.0 ], "windMode": [-1,-1,-1,-1], "reflectiveMode": 3 },
+						"south": { "texture": "#metal", "uv": [ 0.0, 0.0, 1.0, 3.0 ], "windMode": [-1,-1,-1,-1], "reflectiveMode": 3 },
+						"west": { "texture": "#metal", "uv": [ 0.0, 0.0, 1.0, 3.0 ], "windMode": [-1,-1,-1,-1], "reflectiveMode": 3 },
+						"up": { "texture": "#metal", "uv": [ 0.0, 0.0, 1.0, 1.0 ], "windMode": [-1,-1,-1,-1], "reflectiveMode": 3 },
+						"down": { "texture": "#metal", "uv": [ 0.0, 0.0, 1.0, 1.0 ], "windMode": [-1,-1,-1,-1], "reflectiveMode": 3 }
 					}
 				}
 			]

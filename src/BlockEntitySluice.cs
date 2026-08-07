@@ -21,9 +21,12 @@ namespace EnrichedPanning
 		// Screen sits at local (x:1-15, y:9-9.5, z:1-6)/16 - center, used for processing particles.
 		static readonly Vec3d ScreenParticleOffsetNative = new Vec3d(0.5, 0.58, 0.22);
 
+		// North/south swapped from the naive 0/180 mapping - confirmed backwards by user testing (east/
+		// west were correct as authored, north/south had the model facing the wrong way). East/west
+		// left untouched.
 		static readonly Dictionary<string, int> SideAngleDeg = new Dictionary<string, int>
 		{
-			{ "north", 0 }, { "east", 90 }, { "south", 180 }, { "west", 270 }
+			{ "north", 180 }, { "east", 90 }, { "south", 0 }, { "west", 270 }
 		};
 
 		ItemStack storedMaterial;
@@ -31,6 +34,11 @@ namespace EnrichedPanning
 
 		string metalTexturePath;
 		public const string DefaultMetalTexturePath = "block/metal/ingot/leadsolder";
+		public string MetalTexturePath => metalTexturePath ?? DefaultMetalTexturePath;
+
+		string woodTexturePath;
+		public const string DefaultWoodTexturePath = "block/wood/chest/sides";
+		public string WoodTexturePath => woodTexturePath ?? DefaultWoodTexturePath;
 
 		Dictionary<string, PanningDrop[]> dropsBySourceMat;
 
@@ -51,7 +59,9 @@ namespace EnrichedPanning
 		public override void OnBlockPlaced(ItemStack byItemStack = null)
 		{
 			base.OnBlockPlaced(byItemStack);
-			metalTexturePath = byItemStack?.Attributes?.GetTreeAttribute("textures")?.GetString("metal") ?? DefaultMetalTexturePath;
+			ITreeAttribute textures = byItemStack?.Attributes?.GetTreeAttribute("textures");
+			metalTexturePath = textures?.GetString("metal") ?? DefaultMetalTexturePath;
+			woodTexturePath = textures?.GetString("wood") ?? DefaultWoodTexturePath;
 			MarkDirty(true);
 		}
 
@@ -194,16 +204,31 @@ namespace EnrichedPanning
 		// testing, like the loot modifiers in loot-tables-complete.md.
 		float? GetFlowSpeedMultiplier()
 		{
+			// Reverted back to checking the sluice's own tile - placement now requires the sluice to sit
+			// directly on the stream tip (BlockSluice.CanPlaceBlock), matching this exactly. An earlier
+			// version checked the neighboring tile on the intake side instead (to support placing the
+			// sluice dry next to a stream), but that made direction detection wrong for some orientations.
 			Block fluidBlock = Api.World.BlockAccessor.GetBlock(Pos, BlockLayersAccess.Fluid);
 			if (!(fluidBlock is IBlockFlowing flowing) || flowing.IsStill || flowing.IsLava || fluidBlock.LiquidCode != "water")
 			{
 				return null;
 			}
 
+			// LiquidLevel counts down from 7 (source) to 1 as flowing water spreads away from its
+			// source (BlockBehaviorFiniteSpreadingLiquid); level 1 is the last block the engine will
+			// ever place going outward - i.e. the tip of the stream, exactly what BlockSluice.
+			// CanPlaceBlock already required, re-checked every tick in case the stream recedes.
+			if (fluidBlock.LiquidLevel != 1)
+			{
+				return null;
+			}
+
 			// Water must run straight through the sluice (intake -> outlet), not diagonally / leak out
 			// the sides: the sideways (lateral) component of the flow must stay small relative to the
-			// straight-through (forward) component.
-			BlockFacing requiredFlowFacing = GetIntakeFacing().Opposite;
+			// straight-through (forward) component. requiredFlowFacing == GetIntakeFacing() (NOT
+			// .Opposite) - matches BlockSluice.CanPlaceBlock's own fix, confirmed backwards by user
+			// testing (the accepted orientation had the screen facing away from the water).
+			BlockFacing requiredFlowFacing = GetIntakeFacing();
 			FastVec3f push = flowing.GetPushVector(Pos);
 			float forward = push.X * requiredFlowFacing.Normalf.X + push.Z * requiredFlowFacing.Normalf.Z;
 			float lateral = push.X * requiredFlowFacing.Normalf.Z - push.Z * requiredFlowFacing.Normalf.X;
@@ -312,6 +337,7 @@ namespace EnrichedPanning
 			storedMaterial?.ResolveBlockOrItem(worldForResolving);
 			accumSeconds = tree.GetDouble("accumSeconds", 0);
 			metalTexturePath = tree.GetString("metalTexturePath", DefaultMetalTexturePath);
+			woodTexturePath = tree.GetString("woodTexturePath", DefaultWoodTexturePath);
 		}
 
 		public override void ToTreeAttributes(ITreeAttribute tree)
@@ -320,6 +346,7 @@ namespace EnrichedPanning
 			tree.SetItemstack("storedMaterial", storedMaterial);
 			tree.SetDouble("accumSeconds", accumSeconds);
 			tree.SetString("metalTexturePath", metalTexturePath ?? DefaultMetalTexturePath);
+			tree.SetString("woodTexturePath", woodTexturePath ?? DefaultWoodTexturePath);
 		}
 
 		public override void GetBlockInfo(IPlayer forPlayer, System.Text.StringBuilder dsc)
@@ -335,13 +362,26 @@ namespace EnrichedPanning
 		public override bool OnTesselation(ITerrainMeshPool mesher, ITesselatorAPI tesselator)
 		{
 			ICoreClientAPI capi = (ICoreClientAPI)Api;
-			AssetLocation shapeLoc = new AssetLocation(Block.Code.Domain, "shapes/block/sluice.json");
-			Shape shape = ObjectCacheUtil.GetOrCreate(Api, "enrichedpanning-sluice-shape", () => Shape.TryGet(capi, shapeLoc));
-			if (shape == null) return false;
+			MeshData sluiceMesh = GenSluiceMesh(capi, tesselator, Block, MetalTexturePath, WoodTexturePath);
+			if (sluiceMesh == null) return false;
 
-			ITexPositionSource defaultSource = tesselator.GetTextureSource(Block, 0, false);
+			mesher.AddMeshData(sluiceMesh);
+			AddStoredMaterialLayers(mesher, tesselator);
+			return true;
+		}
+
+		// Shared between the in-world block-entity mesh (above) and BlockSluice.OnBeforeRender's GUI/
+		// held/dropped icon mesh - both need the exact same shape+texture-source logic, just fed
+		// different metal/wood paths (BlockEntity fields vs. an itemstack's baked craft attributes).
+		public static MeshData GenSluiceMesh(ICoreClientAPI capi, ITesselatorAPI tesselator, Block block, string metalTexturePath, string woodTexturePath)
+		{
+			AssetLocation shapeLoc = new AssetLocation(block.Code.Domain, "shapes/block/sluice.json");
+			Shape shape = ObjectCacheUtil.GetOrCreate(capi, "enrichedpanning-sluice-shape", () => Shape.TryGet(capi, shapeLoc));
+			if (shape == null) return null;
+
+			ITexPositionSource defaultSource = tesselator.GetTextureSource(block, 0, false);
 			SluiceMetalTextureSource texSource = new SluiceMetalTextureSource(
-				defaultSource, capi.BlockTextureAtlas, metalTexturePath ?? DefaultMetalTexturePath, Block.Code.Domain);
+				defaultSource, capi.BlockTextureAtlas, metalTexturePath, woodTexturePath, block.Code.Domain);
 
 			TesselationMetaData meta = new TesselationMetaData
 			{
@@ -350,13 +390,10 @@ namespace EnrichedPanning
 			};
 			tesselator.TesselateShape(meta, shape, out MeshData sluiceMesh);
 
-			string side = Block?.Variant["side"] ?? "north";
+			string side = block.Variant["side"] ?? "north";
 			int angleDeg = SideAngleDeg.TryGetValue(side, out int a) ? a : 0;
 			sluiceMesh.Rotate(new Vec3f(0.5f, 0.5f, 0.5f), 0f, angleDeg * GameMath.DEG2RAD, 0f);
-			mesher.AddMeshData(sluiceMesh);
-
-			AddStoredMaterialLayers(mesher, tesselator);
-			return true;
+			return sluiceMesh;
 		}
 
 		// Renders storedMaterial.StackSize distinct stacked layers on feed_ledge_floor (1 unit = 1
@@ -394,29 +431,37 @@ namespace EnrichedPanning
 		}
 	}
 
-	// Resolves the "metal" texture code to whatever path is stored on the owning BlockEntity
-	// (metalTexturePath), everything else falls back to the block's own default texture source.
-	// Mirrors the item->block per-instance attribute pattern used by BlockEntityGenericTypedContainer.
+	// Resolves the "metal"/"wood" texture codes to whatever paths are stored on the owning BlockEntity
+	// (metalTexturePath/woodTexturePath), everything else falls back to the block's own default texture
+	// source. Mirrors the item->block per-instance attribute pattern used by BlockEntityGenericTypedContainer.
 	class SluiceMetalTextureSource : ITexPositionSource
 	{
 		readonly ITexPositionSource defaultSource;
 		readonly ITextureAtlasAPI atlas;
 		readonly AssetLocation metalTextureLoc;
+		readonly AssetLocation woodTextureLoc;
 
-		public SluiceMetalTextureSource(ITexPositionSource defaultSource, ITextureAtlasAPI atlas, string metalTexturePath, string domain)
+		public SluiceMetalTextureSource(ITexPositionSource defaultSource, ITextureAtlasAPI atlas, string metalTexturePath, string woodTexturePath, string domain)
 		{
 			this.defaultSource = defaultSource;
 			this.atlas = atlas;
 			metalTextureLoc = AssetLocation.Create(metalTexturePath, domain);
+			woodTextureLoc = AssetLocation.Create(woodTexturePath, domain);
 		}
 
 		public TextureAtlasPosition this[string textureCode]
 		{
 			get
 			{
-				if (textureCode == "metal")
+				AssetLocation loc = textureCode switch
 				{
-					atlas.GetOrInsertTexture(metalTextureLoc, out _, out TextureAtlasPosition texPos, null, 0f);
+					"metal" => metalTextureLoc,
+					"wood" => woodTextureLoc,
+					_ => null
+				};
+				if (loc != null)
+				{
+					atlas.GetOrInsertTexture(loc, out _, out TextureAtlasPosition texPos, null, 0f);
 					return texPos;
 				}
 				return defaultSource[textureCode];
