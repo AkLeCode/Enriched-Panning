@@ -222,10 +222,12 @@ namespace EnrichedPanning
 
 		// Returns null if this position isn't valid flowing water for the sluice (wrong liquid, still
 		// water, or flow not straight-through enough). Otherwise returns the processing speed
-		// multiplier for the current's strength: classic water pushVector magnitude ~0.0015/axis -> 1.5x
-		// manual panning speed, rapid water ~0.004/axis -> 1.75x. Threshold 0.0025 is the midpoint
+		// multiplier for the current's strength: classic water pushVector magnitude ~0.0015/axis ->
+		// PanningSluiceSpeedConfig.Current.ClassicWaterSpeedMultiplier (default 1.25x) manual panning
+		// speed, rapid water ~0.004/axis -> RapidWaterSpeedMultiplier (default 1.5x). Threshold 0.0025
 		// between the two vanilla values (water.json vs rapidwater.json) - a starting point to tune by
-		// testing, like the loot modifiers in loot-tables-complete.md.
+		// testing, like the loot modifiers in loot-tables-complete.md. Multipliers themselves
+		// are user-configurable via PanningSluiceSpeedConfig.Filename.
 		float? GetFlowSpeedMultiplier()
 		{
 			// Reverted back to checking the sluice's own tile - placement now requires the sluice to sit
@@ -258,7 +260,8 @@ namespace EnrichedPanning
 			float lateral = push.X * requiredFlowFacing.Normalf.Z - push.Z * requiredFlowFacing.Normalf.X;
 			if (forward <= 0.0005f || Math.Abs(lateral) >= forward * 0.35f) return null;
 
-			return forward > 0.0025f ? 1.75f : 1.5f;
+			PanningSluiceSpeedConfig speedConfig = PanningSluiceSpeedConfig.Current ?? new PanningSluiceSpeedConfig();
+			return forward > 0.0025f ? speedConfig.RapidWaterSpeedMultiplier : speedConfig.ClassicWaterSpeedMultiplier;
 		}
 
 		bool IsInFlowingWater() => GetFlowSpeedMultiplier().HasValue;

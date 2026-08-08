@@ -10,6 +10,13 @@
 		<VSGameDir>C:\Users\merci\AppData\Roaming\Vintagestory</VSGameDir>
 		<OutputPath>bin\</OutputPath>
 		<EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+		<!-- Keep in sync with modinfo.json's "version" - without this, every build got the .NET default
+		     AssemblyVersion 1.0.0.0 regardless of the mod's own version, so two different releases were
+		     indistinguishable to the runtime (root cause of "Assembly with same name is already loaded"
+		     when an old copy lingers alongside a new one). This alone won't help if the SAME version is
+		     literally present twice (identical assembly either way) - see EnrichedPanningModSystem.Start
+		     for a log line that at least reports which copy/path actually loaded. -->
+		<Version>1.0.0</Version>
 	</PropertyGroup>
 
 	<ItemGroup>
