@@ -23,7 +23,7 @@ namespace EnrichedPanning
 		};
 
 		// Every metalplate-* texture actually copied into assets/enrichedpanning/textures/block/metal/
-		// ingot/ (see CONTEXT.md gotcha 12) - anything else falls back to DefaultMetalTexturePath
+		// ingot/ - anything else falls back to DefaultMetalTexturePath
 		// instead of a broken texture reference.
 		static readonly HashSet<string> KnownMetalPlateTypes = new HashSet<string>
 		{
@@ -154,8 +154,8 @@ namespace EnrichedPanning
 				break;
 			}
 
-			// Planks appear 5 times, matched independently (see CONTEXT.md gotcha 13 for why they
-			// aren't a named wildcard) - only stamp a wood texture when every one used is the same
+			// Planks appear 5 times, matched independently (a named wildcard would force all 5 to the
+			// same species instead of allowing a mix) - only stamp a wood texture when every one used is the same
 			// known species; mixed species leave the attribute unset, falling back to
 			// BlockEntitySluice.DefaultWoodTexturePath (the original chest-plank look).
 			string woodType = null;

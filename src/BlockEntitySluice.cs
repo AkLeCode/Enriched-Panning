@@ -462,10 +462,9 @@ namespace EnrichedPanning
 		// steps between them repeated/banded the texture instead of reading as one pile). MaxPileHeight
 		// is chosen so a full 8-unit charge lands at the same world-space top (floorTopY + 0.29) the old
 		// per-unit stack topped out at (7 steps * 0.03 + one 0.08-tall mesh) - same overall silhouette
-		// at full, just one continuous surface instead of 8 sliced ones in between.
-		// FIRST-PASS OFFSETS: floorTopY/ledgeZOffset below are derived from the shape's authored
-		// coordinates (feed_ledge_floor spans local y:2-3, z:-7.5..0.5 of 16 units) but not yet visually
-		// confirmed in-game - adjust after testing per CONTEXT.md's "Non résolu" testing constraints.
+		// at full, just one continuous surface instead of 8 sliced ones in between. floorTopY/ledgeZOffset
+		// below are derived from the shape's authored coordinates (feed_ledge_floor spans local y:2-3,
+		// z:-7.5..0.5 of 16 units), confirmed visually in-game.
 		// PERF NOTE: unlike the shape (cached above via ObjectCacheUtil), the tesselated mesh here is
 		// rebuilt from scratch on every MarkDirty(true) - deliberately not cached yet, since a correct cache
 		// would need to invalidate on metalTexturePath AND storedMaterial identity/count changes. Acceptable

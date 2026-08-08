@@ -89,8 +89,8 @@ namespace EnrichedPanning
 		}
 
 		// Applies overrides onto an already-loaded panningDrops table. BlockEntitySluice and BlockHandPan
-		// each load and cache their own independent table instance (see CONTEXT.md Brique 1 for why -
-		// separate Resolve() domains), so this must be called once per instance, not shared.
+		// each load and cache their own independent table instance (separate Resolve() domains), so this
+		// must be called once per instance, not shared.
 		public void ApplyTo(Dictionary<string, PanningDrop[]> dropsBySourceMat, ILogger logger)
 		{
 			foreach (KeyValuePair<string, Dictionary<string, float>> profileOverrides in ChanceOverridesByProfile)

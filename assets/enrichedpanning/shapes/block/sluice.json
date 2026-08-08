@@ -1,247 +1,1879 @@
 {
-	"editor": {
-		"allAngles": false,
-		"entityTextureMode": false
-	},
-	"textureWidth": 32,
-	"textureHeight": 32,
-	"textureSizes": {
-	},
-	"textures": {
-		"metal": "block/metal/ingot/leadsolder",
-		"wood": "block/wood/chest/sides"
-	},
-	"elements": [
-		{
-			"name": "base_plank",
-			"from": [ 0.0, 0.0, -4.0 ],
-			"to": [ 16.0, 1.5, 20.0 ],
-			"rotationOrigin": [ -1.0, 0.0, -5.0 ],
-			"faces": {
-				"north": { "texture": "#wood", "uv": [ 1.0, 0.0, 17.0, 1.0 ], "windMode": [-1,-1,-1,-1] },
-				"east": { "texture": "#wood", "uv": [ 1.0, 1.0, 25.0, 2.0 ] },
-				"south": { "texture": "#wood", "uv": [ 2.0, 2.0, 18.0, 3.0 ], "windMode": [-1,-1,-1,-1] },
-				"west": { "texture": "#wood", "uv": [ 3.0, 4.0, 27.0, 5.0 ] },
-				"up": { "texture": "#wood", "uv": [ 6.0, 4.0, 22.0, 28.0 ], "windMode": [-1,-1,-1,-1] },
-				"down": { "texture": "#wood", "uv": [ 0.0, 0.0, 16.0, 24.0 ] }
-			}
-		},
-		{
-			"name": "rail_left",
-			"from": [ 0.0, 1.5, 0.0 ],
-			"to": [ 1.0, 4.0, 20.0 ],
-			"rotationOrigin": [ -1.0, 0.0, -1.0 ],
-			"faces": {
-				"north": { "texture": "#wood", "uv": [ 1.0, 2.0, 2.0, 4.5 ] },
-				"east": { "texture": "#wood", "uv": [ 1.0, 2.0, 21.0, 4.5 ] },
-				"south": { "texture": "#wood", "uv": [ 1.0, 2.0, 2.0, 4.5 ] },
-				"west": { "texture": "#wood", "uv": [ 1.0, 2.0, 21.0, 4.5 ] },
-				"up": { "texture": "#wood", "uv": [ 1.0, 1.0, 2.0, 21.0 ] },
-				"down": { "texture": "#wood", "uv": [ 1.0, 1.0, 2.0, 21.0 ] }
-			}
-		},
-		{
-			"name": "rail_right_seg1",
-			"from": [ 15.0, 1.5, 0.0 ],
-			"to": [ 16.0, 4.0, 6.5 ],
-			"rotationOrigin": [ 1.0, 0.0, -1.0 ],
-			"faces": {
-				"north": { "texture": "#wood", "uv": [ 14.0, 2.0, 15.0, 4.5 ] },
-				"east": { "texture": "#wood", "uv": [ 1.0, 2.0, 7.5, 4.5 ] },
-				"south": { "texture": "#wood", "uv": [ 14.0, 2.0, 15.0, 4.5 ] },
-				"west": { "texture": "#wood", "uv": [ 1.0, 2.0, 7.5, 4.5 ] },
-				"up": { "texture": "#wood", "uv": [ 14.0, 1.0, 15.0, 7.5 ] },
-				"down": { "texture": "#wood", "uv": [ 14.0, 1.0, 15.0, 7.5 ] }
-			}
-		},
-		{
-			"name": "rail_right_seg2",
-			"from": [ 15.0, 1.5, 7.5 ],
-			"to": [ 16.0, 4.0, 9.5 ],
-			"rotationOrigin": [ 1.0, 0.0, 1.0 ],
-			"faces": {
-				"north": { "texture": "#wood", "uv": [ 14.0, 2.0, 15.0, 4.5 ] },
-				"east": { "texture": "#wood", "uv": [ 7.0, 2.0, 9.0, 4.5 ] },
-				"south": { "texture": "#wood", "uv": [ 14.0, 2.0, 15.0, 4.5 ] },
-				"west": { "texture": "#wood", "uv": [ 7.0, 2.0, 9.0, 4.5 ] },
-				"up": { "texture": "#wood", "uv": [ 14.0, 7.0, 15.0, 9.0 ] },
-				"down": { "texture": "#wood", "uv": [ 14.0, 7.0, 15.0, 9.0 ] }
-			}
-		},
-		{
-			"name": "rail_right_seg3",
-			"from": [ 15.0, 1.5, 10.5 ],
-			"to": [ 16.0, 4.0, 12.5 ],
-			"rotationOrigin": [ 1.0, 0.0, 1.0 ],
-			"faces": {
-				"north": { "texture": "#wood", "uv": [ 14.0, 2.0, 15.0, 4.5 ] },
-				"east": { "texture": "#wood", "uv": [ 10.0, 2.0, 12.0, 4.5 ] },
-				"south": { "texture": "#wood", "uv": [ 14.0, 2.0, 15.0, 4.5 ] },
-				"west": { "texture": "#wood", "uv": [ 10.0, 2.0, 12.0, 4.5 ] },
-				"up": { "texture": "#wood", "uv": [ 14.0, 10.0, 15.0, 12.0 ] },
-				"down": { "texture": "#wood", "uv": [ 14.0, 10.0, 15.0, 12.0 ] }
-			}
-		},
-		{
-			"name": "rail_right_seg4",
-			"from": [ 15.0, 1.5, 13.25 ],
-			"to": [ 16.0, 4.0, 20.0 ],
-			"rotationOrigin": [ 1.0, 0.0, 1.0 ],
-			"faces": {
-				"north": { "texture": "#wood", "uv": [ 14.0, 2.0, 15.0, 4.5 ] },
-				"east": { "texture": "#wood", "uv": [ 13.0, 2.0, 19.5, 4.5 ] },
-				"south": { "texture": "#wood", "uv": [ 14.0, 2.0, 15.0, 4.5 ] },
-				"west": { "texture": "#wood", "uv": [ 13.0, 2.0, 19.5, 4.5 ] },
-				"up": { "texture": "#wood", "uv": [ 14.0, 13.0, 15.0, 19.5 ] },
-				"down": { "texture": "#wood", "uv": [ 14.0, 13.0, 15.0, 19.5 ] }
-			}
-		},
-		{
-			"name": "mesh_screen",
-			"from": [ 1.0, 3.0, 1.0 ],
-			"to": [ 15.0, 3.5, 6.0 ],
-			"rotationOrigin": [ 7.0, 3.0, 1.0 ],
-			"rotationX": -25.0,
-			"faces": {
-				"north": { "texture": "#metal", "uv": [ 2.0, 3.0, 16.0, 3.5 ], "windMode": [-1,-1,-1,-1], "reflectiveMode": 2 },
-				"east": { "texture": "#metal", "uv": [ 1.0, 3.0, 6.0, 3.5 ], "windMode": [-1,-1,-1,-1], "reflectiveMode": 2 },
-				"south": { "texture": "#metal", "uv": [ 2.0, 3.0, 16.0, 3.5 ], "windMode": [-1,-1,-1,-1], "reflectiveMode": 2 },
-				"west": { "texture": "#metal", "uv": [ 1.0, 3.0, 6.0, 3.5 ], "windMode": [-1,-1,-1,-1], "reflectiveMode": 2 },
-				"up": { "texture": "#metal", "uv": [ 2.0, 1.0, 16.0, 6.0 ], "windMode": [-1,-1,-1,-1], "reflectiveMode": 2 },
-				"down": { "texture": "#metal", "uv": [ 2.0, 1.0, 16.0, 6.0 ], "windMode": [-1,-1,-1,-1], "reflectiveMode": 2 }
-			}
-		},
-		{
-			"name": "riffle_1",
-			"from": [ 0.75, 1.5, 5.7 ],
-			"to": [ 15.75, 2.2, 6.2 ],
-			"rotationOrigin": [ 7.0, 1.5, 6.0 ],
-			"rotationY": -15.0,
-			"faces": {
-				"north": { "texture": "#metal", "uv": [ 2.0, 2.0, 17.0, 3.0 ] },
-				"east": { "texture": "#metal", "uv": [ 6.0, 2.0, 7.0, 3.0 ] },
-				"south": { "texture": "#metal", "uv": [ 2.0, 2.0, 17.0, 3.0 ] },
-				"west": { "texture": "#metal", "uv": [ 6.0, 2.0, 7.0, 3.0 ] },
-				"up": { "texture": "#metal", "uv": [ 2.0, 6.0, 17.0, 7.0 ] },
-				"down": { "texture": "#metal", "uv": [ 2.0, 6.0, 17.0, 7.0 ] }
-			}
-		},
-		{
-			"name": "riffle_2",
-			"from": [ 0.7, 1.5, 8.7 ],
-			"to": [ 15.7, 2.2, 9.2 ],
-			"rotationOrigin": [ 7.0, 1.5, 9.0 ],
-			"rotationY": -15.0,
-			"faces": {
-				"north": { "texture": "#metal", "uv": [ 2.0, 2.0, 17.0, 3.0 ] },
-				"east": { "texture": "#metal", "uv": [ 9.0, 2.0, 10.0, 3.0 ] },
-				"south": { "texture": "#metal", "uv": [ 2.0, 2.0, 17.0, 3.0 ] },
-				"west": { "texture": "#metal", "uv": [ 9.0, 2.0, 10.0, 3.0 ] },
-				"up": { "texture": "#metal", "uv": [ 2.0, 9.0, 17.0, 10.0 ] },
-				"down": { "texture": "#metal", "uv": [ 2.0, 9.0, 17.0, 10.0 ] }
-			}
-		},
-		{
-			"name": "riffle_3",
-			"from": [ 0.7, 1.5, 11.7 ],
-			"to": [ 15.7, 2.2, 12.2 ],
-			"rotationOrigin": [ 7.0, 1.5, 12.0 ],
-			"rotationY": -15.0,
-			"faces": {
-				"north": { "texture": "#metal", "uv": [ 2.0, 2.0, 17.0, 3.0 ] },
-				"east": { "texture": "#metal", "uv": [ 12.0, 2.0, 13.0, 3.0 ] },
-				"south": { "texture": "#metal", "uv": [ 2.0, 2.0, 17.0, 3.0 ] },
-				"west": { "texture": "#metal", "uv": [ 12.0, 2.0, 13.0, 3.0 ] },
-				"up": { "texture": "#metal", "uv": [ 2.0, 12.0, 17.0, 13.0 ] },
-				"down": { "texture": "#metal", "uv": [ 2.0, 12.0, 17.0, 13.0 ] }
-			}
-		},
-		{
-			"name": "feed_ledge_floor",
-			"from": [ 1.0, 2.0, -7.5 ],
-			"to": [ 15.0, 3.0, 0.5 ],
-			"rotationOrigin": [ 0.0, -7.0, -4.0 ],
-			"faces": {
-				"north": { "texture": "#wood", "uv": [ 1.0, 9.0, 15.0, 10.0 ] },
-				"east": { "texture": "#wood", "uv": [ 7.0, 10.0, 15.0, 11.0 ] },
-				"south": { "texture": "#wood", "uv": [ 6.0, 12.0, 20.0, 13.0 ] },
-				"west": { "texture": "#wood", "uv": [ 9.0, 10.0, 17.0, 11.0 ] },
-				"up": { "texture": "#wood", "uv": [ 3.0, 12.0, 17.0, 20.0 ] },
-				"down": { "texture": "#wood", "uv": [ 1.0, 6.0, 15.0, 14.0 ] }
-			},
-			"children": [
-				{
-					"name": "support_right",
-					"from": [ 12.5, -2.0, 3.5 ],
-					"to": [ 13.5, 1.0, 4.0 ],
-					"rotationOrigin": [ 13.0, -1.5, 3.5 ],
-					"rotationX": -45.0,
-					"faces": {
-						"north": { "texture": "#metal", "uv": [ 0.0, 0.0, 1.0, 3.0 ] },
-						"east": { "texture": "#metal", "uv": [ 0.0, 0.0, 1.0, 3.0 ] },
-						"south": { "texture": "#metal", "uv": [ 0.0, 0.0, 1.0, 3.0 ] },
-						"west": { "texture": "#metal", "uv": [ 0.0, 0.0, 1.0, 3.0 ] },
-						"up": { "texture": "#metal", "uv": [ 1.0, 0.0, 2.0, 1.0 ] },
-						"down": { "texture": "#wood", "uv": [ 0.0, 0.0, 1.0, 1.0 ] }
-					}
-				},
-				{
-					"name": "support_left",
-					"from": [ 0.5, -2.0, 3.5 ],
-					"to": [ 1.5, 1.0, 4.0 ],
-					"rotationOrigin": [ 0.0, -1.5, 3.5 ],
-					"rotationX": -45.0,
-					"faces": {
-						"north": { "texture": "#metal", "uv": [ 0.0, 0.0, 1.0, 3.0 ], "windMode": [-1,-1,-1,-1], "reflectiveMode": 3 },
-						"east": { "texture": "#metal", "uv": [ 0.0, 0.0, 1.0, 3.0 ], "windMode": [-1,-1,-1,-1], "reflectiveMode": 3 },
-						"south": { "texture": "#metal", "uv": [ 0.0, 0.0, 1.0, 3.0 ], "windMode": [-1,-1,-1,-1], "reflectiveMode": 3 },
-						"west": { "texture": "#metal", "uv": [ 0.0, 0.0, 1.0, 3.0 ], "windMode": [-1,-1,-1,-1], "reflectiveMode": 3 },
-						"up": { "texture": "#metal", "uv": [ 0.0, 0.0, 1.0, 1.0 ], "windMode": [-1,-1,-1,-1], "reflectiveMode": 3 },
-						"down": { "texture": "#metal", "uv": [ 0.0, 0.0, 1.0, 1.0 ], "windMode": [-1,-1,-1,-1], "reflectiveMode": 3 }
-					}
-				}
-			]
-		},
-		{
-			"name": "feed_ledge_rim_back",
-			"from": [ 1.0, 3.0, -7.5 ],
-			"to": [ 15.0, 3.5, -6.5 ],
-			"rotationOrigin": [ 0.0, -7.0, -3.0 ],
-			"faces": {
-				"north": { "texture": "#wood", "uv": [ 1.0, 10.0, 15.0, 11.0 ] },
-				"east": { "texture": "#wood", "uv": [ 22.0, 14.0, 23.0, 15.0 ] },
-				"south": { "texture": "#wood", "uv": [ 1.0, 10.0, 15.0, 11.0 ] },
-				"west": { "texture": "#wood", "uv": [ 1.0, 8.0, 2.0, 9.0 ] },
-				"up": { "texture": "#wood", "uv": [ 5.0, 4.0, 19.0, 5.0 ] },
-				"down": { "texture": "#wood", "uv": [ 7.0, 13.0, 21.0, 14.0 ] }
-			}
-		},
-		{
-			"name": "feed_ledge_rim_left",
-			"from": [ 1.0, 3.0, -6.5 ],
-			"to": [ 2.0, 3.5, 0.5 ],
-			"rotationOrigin": [ 0.0, -7.0, -3.0 ],
-			"faces": {
-				"north": { "texture": "#wood", "uv": [ 1.0, 10.0, 2.0, 11.0 ] },
-				"east": { "texture": "#wood", "uv": [ 4.0, 17.0, 11.0, 18.0 ] },
-				"south": { "texture": "#wood", "uv": [ 1.0, 10.0, 2.0, 11.0 ] },
-				"west": { "texture": "#wood", "uv": [ 7.0, 16.0, 14.0, 17.0 ] },
-				"up": { "texture": "#wood", "uv": [ 1.0, 7.0, 2.0, 14.0 ] },
-				"down": { "texture": "#wood", "uv": [ 22.0, 8.0, 23.0, 15.0 ] }
-			}
-		},
-		{
-			"name": "feed_ledge_rim_right",
-			"from": [ 14.0, 3.0, -6.5 ],
-			"to": [ 15.0, 3.5, 0.5 ],
-			"rotationOrigin": [ 0.0, -5.0, -3.0 ],
-			"faces": {
-				"north": { "texture": "#wood", "uv": [ 14.0, 10.0, 15.0, 11.0 ] },
-				"east": { "texture": "#wood", "uv": [ 10.0, 18.0, 17.0, 19.0 ] },
-				"south": { "texture": "#wood", "uv": [ 14.0, 10.0, 15.0, 11.0 ] },
-				"west": { "texture": "#wood", "uv": [ 11.0, 18.0, 18.0, 19.0 ] },
-				"up": { "texture": "#wood", "uv": [ 22.0, 7.0, 23.0, 14.0 ] },
-				"down": { "texture": "#wood", "uv": [ 18.0, 8.0, 19.0, 15.0 ] }
-			}
-		}
-	]}
+  "editor": {
+    "backdrops": [],
+    "attachments": []
+  },
+  "textureWidth": 32,
+  "textureHeight": 32,
+  "textureSizes": {
+    "metal": [
+      32,
+      32
+    ]
+  },
+  "textures": {
+    "metal": "block/metal/ingot/leadsolder",
+    "wood": "block/wood/chest/sides"
+  },
+  "elements": [
+    {
+      "name": "base_plank",
+      "from":[0.0,0.0,-4.0],
+      "to":[16.0,1.5,20.0],
+      "faces": {
+        "north": {
+          "texture": "#wood",
+          "uv":[1.0,0.0,17.0,1.0],
+          "windMode": [
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "autoUv": false,
+          "snapUV": false
+        },
+        "east": {
+          "texture": "#wood",
+          "uv":[1.0,1.0,25.0,2.0],
+          "autoUv": false,
+          "snapUV": false
+        },
+        "south": {
+          "texture": "#wood",
+          "uv":[2.0,2.0,18.0,3.0],
+          "windMode": [
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "autoUv": false,
+          "snapUV": false
+        },
+        "west": {
+          "texture": "#wood",
+          "uv":[3.0,4.0,27.0,5.0],
+          "autoUv": false,
+          "snapUV": false
+        },
+        "up": {
+          "texture": "#wood",
+          "uv":[6.0,4.0,22.0,28.0],
+          "windMode": [
+            -1,
+            -1,
+            -1,
+            -1
+          ]
+        },
+        "down": {
+          "texture": "#wood",
+          "uv":[0.0,0.0,16.0,24.0]
+        }
+      },
+      "rotationOrigin":[-1.0,0.0,-5.0],
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "uv":[0.0,0.0]
+    },
+    {
+      "name": "rail_left",
+      "from":[0.0,1.5,0.0],
+      "to":[1.0,4.0,20.0],
+      "faces": {
+        "north": {
+          "texture": "#wood",
+          "uv":[1.0,2.0,2.0,4.5]
+        },
+        "east": {
+          "texture": "#wood",
+          "uv":[1.0,2.0,21.0,4.5]
+        },
+        "south": {
+          "texture": "#wood",
+          "uv":[1.0,2.0,2.0,4.5]
+        },
+        "west": {
+          "texture": "#wood",
+          "uv":[1.0,2.0,21.0,4.5]
+        },
+        "up": {
+          "texture": "#wood",
+          "uv":[1.0,1.0,2.0,21.0]
+        },
+        "down": {
+          "texture": "#wood",
+          "uv":[1.0,1.0,2.0,21.0]
+        }
+      },
+      "rotationOrigin":[-1.0,0.0,-1.0],
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "uv":[0.0,0.0]
+    },
+    {
+      "name": "rail_right_seg1",
+      "from":[15.0,1.5,0.0],
+      "to":[16.0,4.0,6.5],
+      "faces": {
+        "north": {
+          "texture": "#wood",
+          "uv":[14.0,2.0,15.0,4.5]
+        },
+        "east": {
+          "texture": "#wood",
+          "uv":[1.0,2.0,7.5,4.5]
+        },
+        "south": {
+          "texture": "#wood",
+          "uv":[14.0,2.0,15.0,4.5]
+        },
+        "west": {
+          "texture": "#wood",
+          "uv":[1.0,2.0,7.5,4.5]
+        },
+        "up": {
+          "texture": "#wood",
+          "uv":[14.0,1.0,15.0,7.5]
+        },
+        "down": {
+          "texture": "#wood",
+          "uv":[14.0,1.0,15.0,7.5]
+        }
+      },
+      "rotationOrigin":[1.0,0.0,-1.0],
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "uv":[0.0,0.0]
+    },
+    {
+      "name": "rail_right_seg2",
+      "from":[15.0,1.5,7.5],
+      "to":[16.0,4.0,9.5],
+      "faces": {
+        "north": {
+          "texture": "#wood",
+          "uv":[14.0,2.0,15.0,4.5]
+        },
+        "east": {
+          "texture": "#wood",
+          "uv":[7.0,2.0,9.0,4.5]
+        },
+        "south": {
+          "texture": "#wood",
+          "uv":[14.0,2.0,15.0,4.5]
+        },
+        "west": {
+          "texture": "#wood",
+          "uv":[7.0,2.0,9.0,4.5]
+        },
+        "up": {
+          "texture": "#wood",
+          "uv":[14.0,7.0,15.0,9.0]
+        },
+        "down": {
+          "texture": "#wood",
+          "uv":[14.0,7.0,15.0,9.0]
+        }
+      },
+      "rotationOrigin":[1.0,0.0,1.0],
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "uv":[0.0,0.0]
+    },
+    {
+      "name": "rail_right_seg3",
+      "from":[15.0,1.5,10.5],
+      "to":[16.0,4.0,12.5],
+      "faces": {
+        "north": {
+          "texture": "#wood",
+          "uv":[14.0,2.0,15.0,4.5]
+        },
+        "east": {
+          "texture": "#wood",
+          "uv":[10.0,2.0,12.0,4.5]
+        },
+        "south": {
+          "texture": "#wood",
+          "uv":[14.0,2.0,15.0,4.5]
+        },
+        "west": {
+          "texture": "#wood",
+          "uv":[10.0,2.0,12.0,4.5]
+        },
+        "up": {
+          "texture": "#wood",
+          "uv":[14.0,10.0,15.0,12.0]
+        },
+        "down": {
+          "texture": "#wood",
+          "uv":[14.0,10.0,15.0,12.0]
+        }
+      },
+      "rotationOrigin":[1.0,0.0,1.0],
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "uv":[0.0,0.0]
+    },
+    {
+      "name": "rail_right_seg4",
+      "from":[15.0,1.5,13.25],
+      "to":[16.0,4.0,20.0],
+      "faces": {
+        "north": {
+          "texture": "#wood",
+          "uv":[14.0,2.0,15.0,4.5]
+        },
+        "east": {
+          "texture": "#wood",
+          "uv":[13.0,2.0,19.5,4.5]
+        },
+        "south": {
+          "texture": "#wood",
+          "uv":[14.0,2.0,15.0,4.5]
+        },
+        "west": {
+          "texture": "#wood",
+          "uv":[13.0,2.0,19.5,4.5]
+        },
+        "up": {
+          "texture": "#wood",
+          "uv":[14.0,13.0,15.0,19.5]
+        },
+        "down": {
+          "texture": "#wood",
+          "uv":[14.0,13.0,15.0,19.5]
+        }
+      },
+      "rotationOrigin":[1.0,0.0,1.0],
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "uv":[0.0,0.0]
+    },
+    {
+      "name": "mesh_screen",
+      "from":[1.0,3.0,0.5],
+      "to":[15.0,3.5,1.0],
+      "faces": {
+        "north": {
+          "texture": "#metal",
+          "uv":[2.0,3.0,16.0,3.5],
+          "reflectiveMode": 2,
+          "windMode": [
+            -1,
+            -1,
+            -1,
+            -1
+          ]
+        },
+        "east": {
+          "texture": "#metal",
+          "uv":[1.0,3.0,1.5,3.5],
+          "reflectiveMode": 2,
+          "windMode": [
+            -1,
+            -1,
+            -1,
+            -1
+          ]
+        },
+        "south": {
+          "texture": "#metal",
+          "uv":[2.0,3.0,16.0,3.5],
+          "reflectiveMode": 2,
+          "windMode": [
+            -1,
+            -1,
+            -1,
+            -1
+          ]
+        },
+        "west": {
+          "texture": "#metal",
+          "uv":[1.0,3.0,1.5,3.5],
+          "reflectiveMode": 2,
+          "windMode": [
+            -1,
+            -1,
+            -1,
+            -1
+          ]
+        },
+        "up": {
+          "texture": "#metal",
+          "uv":[2.0,1.0,16.0,1.5],
+          "reflectiveMode": 2,
+          "windMode": [
+            -1,
+            -1,
+            -1,
+            -1
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv":[2.0,1.0,16.0,1.5],
+          "reflectiveMode": 2,
+          "windMode": [
+            -1,
+            -1,
+            -1,
+            -1
+          ]
+        }
+      },
+      "rotationOrigin":[7.0,3.0,1.0],
+      "rotationX": -25.0,
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "children": [
+        {
+          "name": "mesh_screen2",
+          "from":[0.0,0.0,1.0],
+          "to":[14.0,0.5,1.5],
+          "faces": {
+            "north": {
+              "texture": "#metal",
+              "uv":[2.0,3.0,16.0,3.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "east": {
+              "texture": "#metal",
+              "uv":[1.0,3.0,1.5,3.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "south": {
+              "texture": "#metal",
+              "uv":[2.0,3.0,16.0,3.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "west": {
+              "texture": "#metal",
+              "uv":[1.0,3.0,1.5,3.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "up": {
+              "texture": "#metal",
+              "uv":[2.0,1.0,16.0,1.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "down": {
+              "texture": "#metal",
+              "uv":[2.0,1.0,16.0,1.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            }
+          },
+          "rotationOrigin":[6.0,0.0,2.0],
+          "scaleX": 1.0,
+          "scaleY": 1.0,
+          "scaleZ": 1.0,
+          "uv":[0.0,0.0]
+        },
+        {
+          "name": "mesh_screen3",
+          "from":[0.5,0.0,3.0],
+          "to":[13.5,0.5,3.5],
+          "faces": {
+            "north": {
+              "texture": "#metal",
+              "uv":[4.0,1.5,17.0,2.0],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "east": {
+              "texture": "#metal",
+              "uv":[1.0,3.0,1.5,3.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "south": {
+              "texture": "#metal",
+              "uv":[2.0,3.0,15.0,3.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "west": {
+              "texture": "#metal",
+              "uv":[1.0,3.0,1.5,3.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "up": {
+              "texture": "#metal",
+              "uv":[2.0,1.0,15.0,1.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "down": {
+              "texture": "#metal",
+              "uv":[2.0,1.0,15.0,1.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            }
+          },
+          "rotationOrigin":[6.5,0.0,3.0],
+          "scaleX": 1.0,
+          "scaleY": 1.0,
+          "scaleZ": 1.0,
+          "uv":[0.0,0.0]
+        },
+        {
+          "name": "mesh_screen4",
+          "from":[0.5,0.0,2.0],
+          "to":[13.5,0.5,2.5],
+          "faces": {
+            "north": {
+              "texture": "#metal",
+              "uv":[2.0,3.0,15.0,3.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "east": {
+              "texture": "#metal",
+              "uv":[1.0,3.0,1.5,3.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "south": {
+              "texture": "#metal",
+              "uv":[2.0,3.0,15.0,3.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "west": {
+              "texture": "#metal",
+              "uv":[1.0,3.0,1.5,3.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "up": {
+              "texture": "#metal",
+              "uv":[2.0,1.0,15.0,1.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "down": {
+              "texture": "#metal",
+              "uv":[2.0,1.0,15.0,1.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            }
+          },
+          "rotationOrigin":[6.5,0.0,1.0],
+          "scaleX": 1.0,
+          "scaleY": 1.0,
+          "scaleZ": 1.0,
+          "uv":[0.0,0.0]
+        },
+        {
+          "name": "mesh_screen_vertical_seg1",
+          "from":[13.5,0.0,0.5],
+          "to":[14.0,0.5,3.5],
+          "faces": {
+            "north": {
+              "texture": "#metal",
+              "uv":[2.0,3.0,2.5,3.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "east": {
+              "texture": "#metal",
+              "uv":[1.0,3.0,4.0,3.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "south": {
+              "texture": "#metal",
+              "uv":[2.0,3.0,2.5,3.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "west": {
+              "texture": "#metal",
+              "uv":[1.0,3.0,4.0,3.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "up": {
+              "texture": "#metal",
+              "uv":[2.0,1.5,2.5,4.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "down": {
+              "texture": "#metal",
+              "uv":[2.0,1.0,2.5,4.0],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            }
+          },
+          "rotationOrigin":[21.0,0.0,-0.5],
+          "scaleX": 1.0,
+          "scaleY": 1.0,
+          "scaleZ": 1.0,
+          "uv":[0.0,0.0]
+        },
+        {
+          "name": "mesh_screen_vertical_seg5",
+          "from":[0.0,0.0,0.5],
+          "to":[0.5,0.5,3.5],
+          "faces": {
+            "north": {
+              "texture": "#metal",
+              "uv":[2.0,3.0,2.5,3.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "east": {
+              "texture": "#metal",
+              "uv":[1.0,3.0,4.0,3.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "south": {
+              "texture": "#metal",
+              "uv":[2.0,3.0,2.5,3.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "west": {
+              "texture": "#metal",
+              "uv":[1.0,3.0,4.0,3.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "up": {
+              "texture": "#metal",
+              "uv":[2.0,1.0,2.5,4.0],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "down": {
+              "texture": "#metal",
+              "uv":[2.0,1.0,2.5,4.0],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            }
+          },
+          "rotationOrigin":[7.0,0.0,-0.5],
+          "scaleX": 1.0,
+          "scaleY": 1.0,
+          "scaleZ": 1.0,
+          "uv":[0.0,0.0]
+        },
+        {
+          "name": "mesh_screen_vertical_seg4",
+          "from":[3.0,0.0,0.5],
+          "to":[3.5,0.5,1.0],
+          "faces": {
+            "north": {
+              "texture": "#metal",
+              "uv":[2.0,3.0,2.5,3.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "east": {
+              "texture": "#metal",
+              "uv":[1.0,3.0,1.5,3.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "south": {
+              "texture": "#metal",
+              "uv":[2.0,3.0,2.5,3.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "west": {
+              "texture": "#metal",
+              "uv":[1.0,3.0,1.5,3.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "up": {
+              "texture": "#metal",
+              "uv":[2.0,1.0,2.5,1.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "down": {
+              "texture": "#metal",
+              "uv":[2.0,1.0,2.5,1.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            }
+          },
+          "rotationOrigin":[10.0,0.0,-0.5],
+          "scaleX": 1.0,
+          "scaleY": 1.0,
+          "scaleZ": 1.0,
+          "children": [
+            {
+              "name": "mesh_screen_vertical_seg10",
+              "from":[0.0,0.0,0.0],
+              "to":[0.5,0.5,0.5],
+              "faces": {
+                "north": {
+                  "texture": "#metal",
+                  "uv":[2.0,3.0,2.5,3.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "east": {
+                  "texture": "#metal",
+                  "uv":[1.0,3.0,1.5,3.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "south": {
+                  "texture": "#metal",
+                  "uv":[2.0,3.0,2.5,3.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "west": {
+                  "texture": "#metal",
+                  "uv":[1.0,3.0,1.5,3.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "up": {
+                  "texture": "#metal",
+                  "uv":[2.0,1.0,2.5,1.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "down": {
+                  "texture": "#metal",
+                  "uv":[2.0,1.0,2.5,1.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                }
+              },
+              "rotationOrigin":[7.0,0.0,-1.0],
+              "scaleX": 1.0,
+              "scaleY": 1.0,
+              "scaleZ": 1.0,
+              "uv":[0.0,0.0]
+            },
+            {
+              "name": "mesh_screen_vertical_seg11",
+              "from":[0.0,0.0,1.0],
+              "to":[0.5,0.5,1.5],
+              "faces": {
+                "north": {
+                  "texture": "#metal",
+                  "uv":[2.0,3.0,2.5,3.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "east": {
+                  "texture": "#metal",
+                  "uv":[1.0,3.0,1.5,3.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "south": {
+                  "texture": "#metal",
+                  "uv":[2.0,3.0,2.5,3.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "west": {
+                  "texture": "#metal",
+                  "uv":[1.0,3.0,1.5,3.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "up": {
+                  "texture": "#metal",
+                  "uv":[2.0,1.0,2.5,1.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "down": {
+                  "texture": "#metal",
+                  "uv":[2.0,1.0,2.5,1.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                }
+              },
+              "rotationOrigin":[7.0,0.0,0.0],
+              "scaleX": 1.0,
+              "scaleY": 1.0,
+              "scaleZ": 1.0,
+              "uv":[0.0,0.0]
+            },
+            {
+              "name": "mesh_screen_vertical_seg12",
+              "from":[0.0,0.0,2.0],
+              "to":[0.5,0.5,2.5],
+              "faces": {
+                "north": {
+                  "texture": "#metal",
+                  "uv":[2.0,3.0,2.5,3.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "east": {
+                  "texture": "#metal",
+                  "uv":[1.0,3.0,1.5,3.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "south": {
+                  "texture": "#metal",
+                  "uv":[2.0,3.0,2.5,3.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "west": {
+                  "texture": "#metal",
+                  "uv":[1.0,3.0,1.5,3.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "up": {
+                  "texture": "#metal",
+                  "uv":[2.0,1.0,2.5,1.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "down": {
+                  "texture": "#metal",
+                  "uv":[2.0,1.0,2.5,1.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                }
+              },
+              "rotationOrigin":[7.0,0.0,1.0],
+              "scaleX": 1.0,
+              "scaleY": 1.0,
+              "scaleZ": 1.0,
+              "uv":[0.0,0.0]
+            }
+          ],
+          "uv":[0.0,0.0]
+        },
+        {
+          "name": "mesh_screen_vertical_seg3",
+          "from":[6.5,0.0,0.5],
+          "to":[7.0,0.5,1.0],
+          "faces": {
+            "north": {
+              "texture": "#metal",
+              "uv":[2.0,3.0,2.5,3.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "east": {
+              "texture": "#metal",
+              "uv":[1.0,3.0,1.5,3.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "south": {
+              "texture": "#metal",
+              "uv":[2.0,3.5,2.5,4.0],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "west": {
+              "texture": "#metal",
+              "uv":[1.0,3.0,1.5,3.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "up": {
+              "texture": "#metal",
+              "uv":[3.5,6.0,4.0,6.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "down": {
+              "texture": "#metal",
+              "uv":[2.0,1.0,2.5,1.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            }
+          },
+          "rotationOrigin":[14.0,0.0,-0.5],
+          "scaleX": 1.0,
+          "scaleY": 1.0,
+          "scaleZ": 1.0,
+          "children": [
+            {
+              "name": "mesh_screen_vertical_seg8",
+              "from":[0.0,0.0,1.0],
+              "to":[0.5,0.5,1.5],
+              "faces": {
+                "north": {
+                  "texture": "#metal",
+                  "uv":[2.0,3.0,2.5,3.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "east": {
+                  "texture": "#metal",
+                  "uv":[1.0,3.0,1.5,3.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "south": {
+                  "texture": "#metal",
+                  "uv":[2.0,3.0,2.5,3.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "west": {
+                  "texture": "#metal",
+                  "uv":[1.0,3.0,1.5,3.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "up": {
+                  "texture": "#metal",
+                  "uv":[4.0,6.0,4.5,6.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "down": {
+                  "texture": "#metal",
+                  "uv":[2.0,1.0,2.5,1.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                }
+              },
+              "rotationOrigin":[7.5,0.0,0.0],
+              "scaleX": 1.0,
+              "scaleY": 1.0,
+              "scaleZ": 1.0,
+              "uv":[0.0,0.0]
+            },
+            {
+              "name": "mesh_screen_vertical_seg9",
+              "from":[0.0,0.0,2.0],
+              "to":[0.5,0.5,2.5],
+              "faces": {
+                "north": {
+                  "texture": "#metal",
+                  "uv":[2.0,3.0,2.5,3.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "east": {
+                  "texture": "#metal",
+                  "uv":[1.0,3.0,1.5,3.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "south": {
+                  "texture": "#metal",
+                  "uv":[2.0,3.0,2.5,3.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "west": {
+                  "texture": "#metal",
+                  "uv":[1.0,3.0,1.5,3.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "up": {
+                  "texture": "#metal",
+                  "uv":[12.0,4.5,12.5,5.0],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "down": {
+                  "texture": "#metal",
+                  "uv":[2.0,1.0,2.5,1.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                }
+              },
+              "rotationOrigin":[7.5,0.0,1.0],
+              "scaleX": 1.0,
+              "scaleY": 1.0,
+              "scaleZ": 1.0,
+              "uv":[0.0,0.0]
+            }
+          ],
+          "uv":[0.0,0.0]
+        },
+        {
+          "name": "mesh_screen_vertical_seg2",
+          "from":[10.0,0.0,0.5],
+          "to":[10.5,0.5,1.0],
+          "faces": {
+            "north": {
+              "texture": "#metal",
+              "uv":[2.0,3.0,2.5,3.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "east": {
+              "texture": "#metal",
+              "uv":[1.0,3.0,1.5,3.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "south": {
+              "texture": "#metal",
+              "uv":[2.0,3.0,2.5,3.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "west": {
+              "texture": "#metal",
+              "uv":[1.0,3.0,1.5,3.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "up": {
+              "texture": "#metal",
+              "uv":[21.5,1.0,22.0,1.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "down": {
+              "texture": "#metal",
+              "uv":[2.0,1.0,2.5,1.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            }
+          },
+          "rotationOrigin":[17.0,0.0,-0.5],
+          "scaleX": 1.0,
+          "scaleY": 1.0,
+          "scaleZ": 1.0,
+          "children": [
+            {
+              "name": "mesh_screen_vertical_seg6",
+              "from":[0.0,0.0,1.0],
+              "to":[0.5,0.5,1.5],
+              "faces": {
+                "north": {
+                  "texture": "#metal",
+                  "uv":[2.0,3.0,2.5,3.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "east": {
+                  "texture": "#metal",
+                  "uv":[1.0,3.0,1.5,3.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "south": {
+                  "texture": "#metal",
+                  "uv":[2.0,3.0,2.5,3.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "west": {
+                  "texture": "#metal",
+                  "uv":[1.0,3.0,1.5,3.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "up": {
+                  "texture": "#metal",
+                  "uv":[11.0,1.0,11.5,1.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "down": {
+                  "texture": "#metal",
+                  "uv":[2.0,1.0,2.5,1.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                }
+              },
+              "rotationOrigin":[7.0,0.0,0.0],
+              "scaleX": 1.0,
+              "scaleY": 1.0,
+              "scaleZ": 1.0,
+              "uv":[0.0,0.0]
+            },
+            {
+              "name": "mesh_screen_vertical_seg7",
+              "from":[0.0,0.0,2.0],
+              "to":[0.5,0.5,2.5],
+              "faces": {
+                "north": {
+                  "texture": "#metal",
+                  "uv":[2.0,3.0,2.5,3.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "east": {
+                  "texture": "#metal",
+                  "uv":[1.0,3.0,1.5,3.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "south": {
+                  "texture": "#metal",
+                  "uv":[2.0,3.0,2.5,3.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "west": {
+                  "texture": "#metal",
+                  "uv":[1.0,3.0,1.5,3.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "up": {
+                  "texture": "#metal",
+                  "uv":[11.0,1.0,11.5,1.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "down": {
+                  "texture": "#metal",
+                  "uv":[2.0,1.0,2.5,1.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                }
+              },
+              "rotationOrigin":[7.0,0.0,1.0],
+              "scaleX": 1.0,
+              "scaleY": 1.0,
+              "scaleZ": 1.0,
+              "uv":[0.0,0.0]
+            }
+          ],
+          "uv":[0.0,0.0]
+        }
+      ],
+      "uv":[0.0,0.0]
+    },
+    {
+      "name": "riffle_1",
+      "from":[0.75,1.5,5.7],
+      "to":[15.75,2.2,6.2],
+      "faces": {
+        "north": {
+          "texture": "#metal",
+          "uv":[2.0,2.0,17.0,3.0],
+          "autoUv": false,
+          "snapUV": false
+        },
+        "east": {
+          "texture": "#metal",
+          "uv":[6.0,2.0,7.0,3.0],
+          "autoUv": false,
+          "snapUV": false
+        },
+        "south": {
+          "texture": "#metal",
+          "uv":[2.0,2.0,17.0,3.0],
+          "autoUv": false,
+          "snapUV": false
+        },
+        "west": {
+          "texture": "#metal",
+          "uv":[6.0,2.0,7.0,3.0],
+          "autoUv": false,
+          "snapUV": false
+        },
+        "up": {
+          "texture": "#metal",
+          "uv":[2.0,6.0,17.0,7.0],
+          "autoUv": false,
+          "snapUV": false
+        },
+        "down": {
+          "texture": "#metal",
+          "uv":[2.0,6.0,17.0,7.0],
+          "autoUv": false,
+          "snapUV": false
+        }
+      },
+      "rotationOrigin":[7.0,1.5,6.0],
+      "rotationY": -15.0,
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "uv":[0.0,0.0]
+    },
+    {
+      "name": "riffle_2",
+      "from":[0.7,1.5,8.7],
+      "to":[15.7,2.2,9.2],
+      "faces": {
+        "north": {
+          "texture": "#metal",
+          "uv":[2.0,2.0,17.0,3.0],
+          "autoUv": false,
+          "snapUV": false
+        },
+        "east": {
+          "texture": "#metal",
+          "uv":[9.0,2.0,10.0,3.0],
+          "autoUv": false,
+          "snapUV": false
+        },
+        "south": {
+          "texture": "#metal",
+          "uv":[2.0,2.0,17.0,3.0],
+          "autoUv": false,
+          "snapUV": false
+        },
+        "west": {
+          "texture": "#metal",
+          "uv":[9.0,2.0,10.0,3.0],
+          "autoUv": false,
+          "snapUV": false
+        },
+        "up": {
+          "texture": "#metal",
+          "uv":[2.0,9.0,17.0,10.0],
+          "autoUv": false,
+          "snapUV": false
+        },
+        "down": {
+          "texture": "#metal",
+          "uv":[2.0,9.0,17.0,10.0],
+          "autoUv": false,
+          "snapUV": false
+        }
+      },
+      "rotationOrigin":[7.0,1.5,9.0],
+      "rotationY": -15.0,
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "uv":[0.0,0.0]
+    },
+    {
+      "name": "riffle_3",
+      "from":[0.7,1.5,11.7],
+      "to":[15.7,2.2,12.2],
+      "faces": {
+        "north": {
+          "texture": "#metal",
+          "uv":[2.0,2.0,17.0,3.0],
+          "autoUv": false,
+          "snapUV": false
+        },
+        "east": {
+          "texture": "#metal",
+          "uv":[12.0,2.0,13.0,3.0],
+          "autoUv": false,
+          "snapUV": false
+        },
+        "south": {
+          "texture": "#metal",
+          "uv":[2.0,2.0,17.0,3.0],
+          "autoUv": false,
+          "snapUV": false
+        },
+        "west": {
+          "texture": "#metal",
+          "uv":[12.0,2.0,13.0,3.0],
+          "autoUv": false,
+          "snapUV": false
+        },
+        "up": {
+          "texture": "#metal",
+          "uv":[2.0,12.0,17.0,13.0],
+          "autoUv": false,
+          "snapUV": false
+        },
+        "down": {
+          "texture": "#metal",
+          "uv":[2.0,12.0,17.0,13.0],
+          "autoUv": false,
+          "snapUV": false
+        }
+      },
+      "rotationOrigin":[7.0,1.5,12.0],
+      "rotationY": -15.0,
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "uv":[0.0,0.0]
+    },
+    {
+      "name": "feed_ledge_floor",
+      "from":[1.0,2.0,-7.5],
+      "to":[15.0,3.0,0.5],
+      "faces": {
+        "north": {
+          "texture": "#wood",
+          "uv":[1.0,9.0,15.0,10.0]
+        },
+        "east": {
+          "texture": "#wood",
+          "uv":[7.0,10.0,15.0,11.0]
+        },
+        "south": {
+          "texture": "#wood",
+          "uv":[6.0,12.0,20.0,13.0]
+        },
+        "west": {
+          "texture": "#wood",
+          "uv":[9.0,10.0,17.0,11.0]
+        },
+        "up": {
+          "texture": "#wood",
+          "uv":[3.0,12.0,17.0,20.0]
+        },
+        "down": {
+          "texture": "#wood",
+          "uv":[1.0,6.0,15.0,14.0]
+        }
+      },
+      "rotationOrigin":[0.0,-7.0,-4.0],
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "children": [
+        {
+          "name": "support_right",
+          "from":[12.5,-2.0,3.5],
+          "to":[13.5,1.0,4.0],
+          "faces": {
+            "north": {
+              "texture": "#metal",
+              "uv":[0.0,0.0,1.0,3.0]
+            },
+            "east": {
+              "texture": "#metal",
+              "uv":[0.0,0.0,1.0,3.0],
+              "autoUv": false,
+              "snapUV": false
+            },
+            "south": {
+              "texture": "#metal",
+              "uv":[0.0,0.0,1.0,3.0]
+            },
+            "west": {
+              "texture": "#metal",
+              "uv":[0.0,0.0,1.0,3.0],
+              "autoUv": false,
+              "snapUV": false
+            },
+            "up": {
+              "texture": "#metal",
+              "uv":[1.0,0.0,2.0,1.0],
+              "autoUv": false,
+              "snapUV": false
+            },
+            "down": {
+              "texture": "#wood",
+              "uv":[0.0,0.0,1.0,1.0],
+              "autoUv": false,
+              "snapUV": false
+            }
+          },
+          "rotationOrigin":[13.0,-1.5,3.5],
+          "rotationX": -45.0,
+          "scaleX": 1.0,
+          "scaleY": 1.0,
+          "scaleZ": 1.0,
+          "uv":[0.0,0.0]
+        },
+        {
+          "name": "support_left",
+          "from":[0.5,-2.0,3.5],
+          "to":[1.5,1.0,4.0],
+          "faces": {
+            "north": {
+              "texture": "#metal",
+              "uv":[0.0,0.0,1.0,3.0],
+              "reflectiveMode": 3,
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "east": {
+              "texture": "#metal",
+              "uv":[0.0,0.0,1.0,3.0],
+              "reflectiveMode": 3,
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ],
+              "autoUv": false,
+              "snapUV": false
+            },
+            "south": {
+              "texture": "#metal",
+              "uv":[0.0,0.0,1.0,3.0],
+              "reflectiveMode": 3,
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "west": {
+              "texture": "#metal",
+              "uv":[0.0,0.0,1.0,3.0],
+              "reflectiveMode": 3,
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ],
+              "autoUv": false,
+              "snapUV": false
+            },
+            "up": {
+              "texture": "#metal",
+              "uv":[0.0,0.0,1.0,1.0],
+              "reflectiveMode": 3,
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ],
+              "autoUv": false,
+              "snapUV": false
+            },
+            "down": {
+              "texture": "#metal",
+              "uv":[0.0,0.0,1.0,1.0],
+              "reflectiveMode": 3,
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ],
+              "autoUv": false,
+              "snapUV": false
+            }
+          },
+          "rotationOrigin":[0.0,-1.5,3.5],
+          "rotationX": -45.0,
+          "scaleX": 1.0,
+          "scaleY": 1.0,
+          "scaleZ": 1.0,
+          "uv":[0.0,0.0]
+        }
+      ],
+      "uv":[0.0,0.0]
+    },
+    {
+      "name": "feed_ledge_rim_back",
+      "from":[1.0,3.0,-7.5],
+      "to":[15.0,3.5,-6.5],
+      "faces": {
+        "north": {
+          "texture": "#wood",
+          "uv":[1.0,10.0,15.0,11.0],
+          "autoUv": false,
+          "snapUV": false
+        },
+        "east": {
+          "texture": "#wood",
+          "uv":[22.0,14.0,23.0,15.0],
+          "autoUv": false,
+          "snapUV": false
+        },
+        "south": {
+          "texture": "#wood",
+          "uv":[1.0,10.0,15.0,11.0],
+          "autoUv": false,
+          "snapUV": false
+        },
+        "west": {
+          "texture": "#wood",
+          "uv":[1.0,8.0,2.0,9.0],
+          "autoUv": false,
+          "snapUV": false
+        },
+        "up": {
+          "texture": "#wood",
+          "uv":[5.0,4.0,19.0,5.0]
+        },
+        "down": {
+          "texture": "#wood",
+          "uv":[7.0,13.0,21.0,14.0]
+        }
+      },
+      "rotationOrigin":[0.0,-7.0,-3.0],
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "uv":[0.0,0.0]
+    },
+    {
+      "name": "feed_ledge_rim_left",
+      "from":[1.0,3.0,-6.5],
+      "to":[2.0,3.5,0.5],
+      "faces": {
+        "north": {
+          "texture": "#wood",
+          "uv":[1.0,10.0,2.0,11.0],
+          "autoUv": false,
+          "snapUV": false
+        },
+        "east": {
+          "texture": "#wood",
+          "uv":[4.0,17.0,11.0,18.0],
+          "autoUv": false,
+          "snapUV": false
+        },
+        "south": {
+          "texture": "#wood",
+          "uv":[1.0,10.0,2.0,11.0],
+          "autoUv": false,
+          "snapUV": false
+        },
+        "west": {
+          "texture": "#wood",
+          "uv":[7.0,16.0,14.0,17.0],
+          "autoUv": false,
+          "snapUV": false
+        },
+        "up": {
+          "texture": "#wood",
+          "uv":[1.0,7.0,2.0,14.0]
+        },
+        "down": {
+          "texture": "#wood",
+          "uv":[22.0,8.0,23.0,15.0]
+        }
+      },
+      "rotationOrigin":[0.0,-7.0,-3.0],
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "uv":[0.0,0.0]
+    },
+    {
+      "name": "feed_ledge_rim_right",
+      "from":[14.0,3.0,-6.5],
+      "to":[15.0,3.5,0.5],
+      "faces": {
+        "north": {
+          "texture": "#wood",
+          "uv":[14.0,10.0,15.0,11.0],
+          "autoUv": false,
+          "snapUV": false
+        },
+        "east": {
+          "texture": "#wood",
+          "uv":[10.0,18.0,17.0,19.0],
+          "autoUv": false,
+          "snapUV": false
+        },
+        "south": {
+          "texture": "#wood",
+          "uv":[14.0,10.0,15.0,11.0],
+          "autoUv": false,
+          "snapUV": false
+        },
+        "west": {
+          "texture": "#wood",
+          "uv":[11.0,18.0,18.0,19.0],
+          "autoUv": false,
+          "snapUV": false
+        },
+        "up": {
+          "texture": "#wood",
+          "uv":[22.0,7.0,23.0,14.0]
+        },
+        "down": {
+          "texture": "#wood",
+          "uv":[18.0,8.0,19.0,15.0]
+        }
+      },
+      "rotationOrigin":[0.0,-5.0,-3.0],
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "uv":[0.0,0.0]
+    }
+  ],
+  "animations": []
+}

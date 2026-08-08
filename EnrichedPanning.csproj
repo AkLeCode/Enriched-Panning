@@ -16,11 +16,24 @@
 		     when an old copy lingers alongside a new one). This alone won't help if the SAME version is
 		     literally present twice (identical assembly either way) - see EnrichedPanningModSystem.Start
 		     for a log line that at least reports which copy/path actually loaded. -->
-		<Version>1.0.8</Version>
+		<Version>1.0.21</Version>
 	</PropertyGroup>
 
 	<ItemGroup>
 		<Compile Include="src\**\*.cs" />
+	</ItemGroup>
+
+	<!-- Without this, `dotnet build` only produces the .dll/.pdb in bin\ - assets/ and modinfo.json
+	     were never part of the build output, only ever assembled into the deploy zip by hand. Copying
+	     them into bin\ here makes bin\ itself a complete, ready-to-drop mod folder (dll + modinfo.json +
+	     assets/), removing the manual step that silently omitted them for the dedicated server package. -->
+	<ItemGroup>
+		<Content Include="assets\**">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+		<Content Include="modinfo.json">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
 	</ItemGroup>
 
 	<ItemGroup>

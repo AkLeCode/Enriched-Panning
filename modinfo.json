@@ -2,15 +2,17 @@
 	"type": "code",
 	"modid": "enrichedpanning",
 	"name": "Enriched Panning",
-	"version": "1.0.8",
+	"version": "1.0.21",
 	"description": "Diversifies panning loot based on the geological category of the panned sand/gravel.",
 	"authors": ["AkLeParpaingue"],
 	"Contributors": [
 		"Mathmonnier79"
 	],
 	"dependencies": {
-		"game": "1.22.0"
+		"game": "1.22.0",
+		"survival": "1.22.0"
 	},
+	"side": "Universal",
 	"requiredonclient": true,
 	"requiredonserver": true
 }

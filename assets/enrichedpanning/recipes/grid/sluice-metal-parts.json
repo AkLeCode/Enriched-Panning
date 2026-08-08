@@ -20,7 +20,9 @@
 		"M": {
 			"type": "item",
 			"code": "game:metalplate-*",
-			"quantity": 1
+			"quantity": 1,
+			"name": "metal",
+			"allowedVariants": ["tinbronze", "bismuthbronze", "blackbronze", "iron", "meteoriciron", "steel", "stainlesssteel", "electrum"]
 		}
 	},
 	"name": "Sluice metal parts",
