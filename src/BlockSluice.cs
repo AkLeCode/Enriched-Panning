@@ -40,7 +40,16 @@ namespace EnrichedPanning
 		{
 			JsonObject attributes = block.Attributes;
 			if (attributes == null) return false;
-			return attributes.IsTrue("pannable");
+			if (!attributes.IsTrue("pannable")) return false;
+
+			// Reject partial accumulation layers - sand-layered/gravel-layered (vanilla
+			// survival:blocktypes/stone/*-layered.json) share the same "pannable: true" attribute
+			// across their whole "layer" variant group (states "1".."6" = a partial pile, "7" = a full
+			// block), and creative mode's inventory exposes every one of those as a placeable block.
+			// Only "7" (or blocks with no "layer" variant at all, e.g. plain sand/gravel/sandwavy) count
+			// as a complete block worth feeding the sluice.
+			string layer = block.Variant["layer"];
+			return layer == null || layer == "7";
 		}
 
 		// Reverted back to requiring placement directly on the stream tip, mesh_screen facing the water

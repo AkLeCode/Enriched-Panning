@@ -456,13 +456,17 @@ namespace EnrichedPanning
 			return sluiceMesh;
 		}
 
-		// Renders storedMaterial.StackSize distinct stacked layers on feed_ledge_floor (1 unit = 1
-		// layer, no banding - up to ChargesPerBlock=8), reusing the stored block's own default mesh
-		// scaled flat and offset upward per layer. FIRST-PASS OFFSETS: floorTopY/ledgeZOffset/
-		// layerHeight below are derived from the shape's authored coordinates (feed_ledge_floor spans
-		// local y:2-3, z:-7.5..0.5 of 16 units) but not yet visually confirmed in-game - adjust after
-		// testing per CONTEXT.md's "Non résolu" testing constraints.
-		// PERF NOTE: unlike the shape (cached above via ObjectCacheUtil), the tesselated meshes here are
+		// Renders storedMaterial.StackSize as a SINGLE pile mesh on feed_ledge_floor, height scaled
+		// proportionally to the fraction of ChargesPerBlock=8 filled - not one stacked copy per unit
+		// (that produced 8 overlapping flattened cubes, each with its own cropped texture, so the
+		// steps between them repeated/banded the texture instead of reading as one pile). MaxPileHeight
+		// is chosen so a full 8-unit charge lands at the same world-space top (floorTopY + 0.29) the old
+		// per-unit stack topped out at (7 steps * 0.03 + one 0.08-tall mesh) - same overall silhouette
+		// at full, just one continuous surface instead of 8 sliced ones in between.
+		// FIRST-PASS OFFSETS: floorTopY/ledgeZOffset below are derived from the shape's authored
+		// coordinates (feed_ledge_floor spans local y:2-3, z:-7.5..0.5 of 16 units) but not yet visually
+		// confirmed in-game - adjust after testing per CONTEXT.md's "Non résolu" testing constraints.
+		// PERF NOTE: unlike the shape (cached above via ObjectCacheUtil), the tesselated mesh here is
 		// rebuilt from scratch on every MarkDirty(true) - deliberately not cached yet, since a correct cache
 		// would need to invalidate on metalTexturePath AND storedMaterial identity/count changes. Acceptable
 		// for now (few sluices are typically active/visible at once); revisit if it shows up in profiling.
@@ -470,11 +474,11 @@ namespace EnrichedPanning
 		{
 			if (storedMaterial?.Block == null || storedMaterial.StackSize <= 0) return;
 
-			int layerCount = System.Math.Min(storedMaterial.StackSize, ChargesPerBlock);
-			tesselator.TesselateBlock(storedMaterial.Block, out MeshData baseLayerMesh);
+			int unitCount = System.Math.Min(storedMaterial.StackSize, ChargesPerBlock);
+			tesselator.TesselateBlock(storedMaterial.Block, out MeshData pileMesh);
 
 			const float floorTopY = 3.0f / 16f;
-			const float layerHeight = 0.03f;
+			const float maxPileHeight = 7 * 0.03f + 0.08f;
 			// X/Z sized to the area feed_ledge_floor actually leaves open between its own rims, not its
 			// full footprint: rim_back eats the first 1/16 of Z (-7.5 to -6.5), rim_left/rim_right each
 			// eat 1/16 of X (1-2 and 14-15) - leaving X:2-14 (12/16=0.75 wide) by Z:-6.5..0.5 (7/16=0.4375
@@ -484,34 +488,41 @@ namespace EnrichedPanning
 			const float layerScaleZ = 0.4375f;
 			const float ledgeZOffset = -0.6875f;
 
+			float pileHeight = maxPileHeight * (unitCount / (float)ChargesPerBlock);
+
+			// Crop the UV to the same X/Y/Z fractions instead of letting the geometry scale stretch the
+			// full texture over the shrunk footprint - keeps the sand texture's own pixel density
+			// instead of squashing the whole image into a smaller quad (including on the pile's sides,
+			// which shrink by pileHeight rather than layerScaleX/Z).
+			CropUvToScale(pileMesh, layerScaleX, pileHeight, layerScaleZ);
+			pileMesh.Scale(new Vec3f(0.5f, 0f, 0.5f), layerScaleX, pileHeight, layerScaleZ);
+			pileMesh.Translate(0f, floorTopY, ledgeZOffset);
+
 			string side = Block?.Variant["side"] ?? "north";
 			int angleDeg = SideAngleDeg.TryGetValue(side, out int a) ? a : 0;
-
-			for (int i = 0; i < layerCount; i++)
-			{
-				MeshData layerMesh = baseLayerMesh.Clone();
-				// Crop the UV to the same X/Z fraction instead of letting the geometry scale stretch the
-				// full texture over the shrunk footprint - keeps the sand texture's own pixel density
-				// instead of squashing the whole image into a smaller quad.
-				CropUvToScale(layerMesh, layerScaleX, layerScaleZ);
-				layerMesh.Scale(new Vec3f(0.5f, 0f, 0.5f), layerScaleX, 0.08f, layerScaleZ);
-				layerMesh.Translate(0f, floorTopY + i * layerHeight, ledgeZOffset);
-				layerMesh.Rotate(new Vec3f(0.5f, 0.5f, 0.5f), 0f, angleDeg * GameMath.DEG2RAD, 0f);
-				mesher.AddMeshData(layerMesh);
-			}
+			pileMesh.Rotate(new Vec3f(0.5f, 0.5f, 0.5f), 0f, angleDeg * GameMath.DEG2RAD, 0f);
+			mesher.AddMeshData(pileMesh);
 		}
 
-		// Crops (rather than stretches) a mesh's UVs toward its own UV-space center, by the same X/Z
-		// fractions used for the matching geometry Scale call. Assumes the whole mesh shares one texture
-		// region across all faces (true for simple resource blocks like sand/gravel - no separate top/
-		// side texture) and that "up"/"down" faces map U/V to world X/Z (confirmed against this shape's
-		// own authored "uv" rects, e.g. feed_ledge_floor's up face spans match its X/Z spans exactly) -
-		// side faces' V (mapped to world Y, already accepted as-is) get the same treatment, a minor
-		// imprecision that's invisible on a ~0.08-tall flattened layer.
-		static void CropUvToScale(MeshData mesh, float scaleU, float scaleV)
+		// Crops (rather than stretches) a mesh's UVs toward its own UV-space center, by the same X/Y/Z
+		// fractions used for the matching geometry Scale call - one crop factor per world axis, applied
+		// per face according to which axes that face's U/V actually map to. Assumes the whole mesh
+		// shares one texture region across all faces (true for simple resource blocks like sand/gravel -
+		// no separate top/side texture): up/down faces map U/V to world X/Z (confirmed against this
+		// shape's own authored "uv" rects, e.g. feed_ledge_floor's up face spans match its X/Z spans
+		// exactly), north/south faces map U/V to world X/Y, east/west map U/V to world Z/Y. Cropping
+		// side faces' V by scaleY (instead of reusing scaleZ, as an earlier version did) is what actually
+		// keeps the texture's pixel density on the pile's sides instead of squashing it vertically -
+		// with a fixed 0.08-tall layer that error was invisible, but AddStoredMaterialLayers now scales
+		// height per unit count (down to ~0.036 at 1/8), where it wasn't.
+		// Relies on mesh.XyzFaces (1..6 = N/E/S/W/U/D per BlockFacing.ALLFACES, 0 = none, one entry per
+		// 4-vertex face) - populated by TesselateBlock for a plain cube, so this only works on meshes
+		// tesselated that way, not arbitrary shapes.
+		static void CropUvToScale(MeshData mesh, float scaleX, float scaleY, float scaleZ)
 		{
 			float[] uv = mesh.Uv;
-			if (uv == null || uv.Length == 0) return;
+			byte[] xyzFaces = mesh.XyzFaces;
+			if (uv == null || uv.Length == 0 || xyzFaces == null) return;
 
 			float minU = uv[0], maxU = uv[0], minV = uv[1], maxV = uv[1];
 			for (int i = 0; i < uv.Length; i += 2)
@@ -524,10 +535,27 @@ namespace EnrichedPanning
 
 			float centerU = (minU + maxU) / 2f;
 			float centerV = (minV + maxV) / 2f;
-			for (int i = 0; i < uv.Length; i += 2)
+
+			const int vertsPerFace = 4;
+			int faceCount = System.Math.Min(uv.Length / 2 / vertsPerFace, xyzFaces.Length);
+			for (int face = 0; face < faceCount; face++)
 			{
-				uv[i] = centerU + scaleU * (uv[i] - centerU);
-				uv[i + 1] = centerV + scaleV * (uv[i + 1] - centerV);
+				int faceIndex = xyzFaces[face] - 1;
+				if (faceIndex < 0) continue;
+
+				// BlockFacing.ALLFACES order: N=0, E=1, S=2, W=3, U=4, D=5.
+				float scaleU, scaleV;
+				if (faceIndex == 4 || faceIndex == 5) { scaleU = scaleX; scaleV = scaleZ; }
+				else if (faceIndex == 0 || faceIndex == 2) { scaleU = scaleX; scaleV = scaleY; }
+				else { scaleU = scaleZ; scaleV = scaleY; }
+
+				for (int v = 0; v < vertsPerFace; v++)
+				{
+					int idx = (face * vertsPerFace + v) * 2;
+					if (idx + 1 >= uv.Length) break;
+					uv[idx] = centerU + scaleU * (uv[idx] - centerU);
+					uv[idx + 1] = centerV + scaleV * (uv[idx + 1] - centerV);
+				}
 			}
 		}
 	}
