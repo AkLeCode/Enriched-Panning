@@ -26,6 +26,13 @@ namespace EnrichedPanning
 		// takes the path WITHOUT the file extension.
 		static readonly AssetLocation PanningSoundLocation = new AssetLocation("enrichedpanning:sounds/sluice/wash");
 
+		// Own copies of vanilla's "sounds/block/sand.ogg" / "sounds/block/gravel.ogg" (the same clips
+		// BlockBehaviorFallSounds/BlockSounds.Place play when those blocks are placed normally), under
+		// enrichedpanning:sounds/sluice/ - played here instead when feeding the sluice, since dropping
+		// material onto the ledge is never itself a real block placement.
+		static readonly AssetLocation SandPlaceSoundLocation = new AssetLocation("enrichedpanning:sounds/sluice/sand-place");
+		static readonly AssetLocation GravelPlaceSoundLocation = new AssetLocation("enrichedpanning:sounds/sluice/gravel-place");
+
 		// Spawn area for processing dust, in the unrotated "north" orientation - covers the working
 		// stretch of the model (feed ledge through the riffles) rather than a single fixed point near
 		// the screen, and sits lower (Y 0.25-0.4) than the original single-point offset (Y 0.58) did.
@@ -139,10 +146,29 @@ namespace EnrichedPanning
 			storedMaterial = incoming.Clone();
 			storedMaterial.StackSize = ChargesPerBlock;
 
+			// Server-only, same reasoning as the wash sound in OnTick: World.PlaySoundAt already
+			// broadcasts to nearby clients, so playing it again from client-side prediction would double it.
+			if (Api.Side == EnumAppSide.Server)
+			{
+				AssetLocation placeSound = GetMaterialPlaceSound(incoming.Block.Code.Path);
+				if (placeSound != null) Api.World.PlaySoundAt(placeSound, Pos, 0, null, true, 16f, 1f);
+			}
+
 			fromSlot.TakeOut(1);
 			fromSlot.MarkDirty();
 			MarkDirty(true);
 			return true;
+		}
+
+		// Sand/sandwavy variants get the sand thud, gravel variants get the gravel one - matches the
+		// same source-material split the panningDrops wildcard keys use (see PanningDropRateConfig.
+		// ProfileToTableKey). Anything else pannable but neither (mod-added material) plays no sound
+		// rather than guessing wrong.
+		static AssetLocation GetMaterialPlaceSound(string blockCodePath)
+		{
+			if (blockCodePath.StartsWith("sand")) return SandPlaceSoundLocation;
+			if (blockCodePath.StartsWith("gravel")) return GravelPlaceSoundLocation;
+			return null;
 		}
 
 		void OnTick(float dt)
@@ -166,16 +192,21 @@ namespace EnrichedPanning
 				return;
 			}
 
+			// Played at the START of each cycle (accumSeconds still 0, i.e. this is the first tick of a
+			// fresh cycle) rather than when it completes - gives immediate feedback the moment material
+			// starts being washed instead of a silent wait until the first unit drops. Same volume/range
+			// as BlockPan's own one-shot (0.5f/8f); randomizePitch=true since this repeats every cycle
+			// while processing, unlike the single-attempt manual case.
+			if (accumSeconds == 0)
+			{
+				Api.World.PlaySoundAt(PanningSoundLocation, Pos, 0, null, true, 8f, 0.5f);
+			}
+
 			accumSeconds += dt;
 			float cycleSeconds = ManualPanningSeconds / speedMultiplier.Value;
 			if (accumSeconds >= cycleSeconds)
 			{
 				accumSeconds = 0;
-				// Same volume/range as BlockPan's own one-shot (0.5f/8f) - one play per completed wash
-				// cycle, same cadence as a manual panning attempt, just triggered by the water instead of
-				// a held-interact. randomizePitch=true since this repeats every couple seconds while
-				// processing, unlike the single-attempt manual case.
-				Api.World.PlaySoundAt(PanningSoundLocation, Pos, 0, null, true, 8f, 0.5f);
 				ProcessOneUnit();
 			}
 		}
