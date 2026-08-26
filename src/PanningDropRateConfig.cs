@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
@@ -6,19 +5,8 @@ using Vintagestory.GameContent;
 
 namespace EnrichedPanning
 {
-	// User-editable drop-chance overrides for the panning loot table (assets/enrichedpanning/patches/
-	// pan-loot-by-rockgroup.json), stored via the engine's own ModConfig folder. Ships pre-populated
-	// with today's actual values so the file doubles as documentation of what's tunable - editing a
-	// number and restarting is all a user needs to do; nothing here changes default behavior on its own.
-	//
-	// Only adjusts the CHANCE of drops that already exist in the table - it can't add a brand new item
-	// to a profile's drop list (that still requires a proper JSON patch), only dial existing ones up/down
-	// or to 0. `stone-{rocktype}` and the rare "manMade" ruins-debris items (gear-temporal, tuning
-	// cylinders, jewelry) are intentionally left out of the shipped defaults - they're either templated
-	// (needs the literal "{rocktype}" placeholder as the key, not a resolved rock name) or vanilla-rate
-	// flavor items unrelated to this mod's own geological/category design, not worth cluttering the file.
-	// A user can still add ANY drop code as a key (including those) if they know it - unmatched keys are
-	// just logged and ignored, never a hard error.
+	// User-editable drop-chance overrides for the panning loot table, via ModConfig. Can only adjust
+	// chances of drops already in the table, not add new ones (needs a JSON patch for that).
 	public class PanningDropRateConfig
 	{
 		public const string Filename = "EnrichedPanningDropRates.json";
@@ -58,9 +46,7 @@ namespace EnrichedPanning
 			}
 		};
 
-		// Mirrors the exact wildcard keys used by pan-loot-by-rockgroup.json - hardcoded here rather
-		// than derived, same tradeoff as BlockSluice.KnownMetalPlateTypes/KnownPlankWoodTypes: if that
-		// patch file's rock groupings ever change, this must be updated too.
+		// Mirrors the wildcard keys in pan-loot-by-rockgroup.json - hardcoded, so must be updated if that patch file's rock groupings change.
 		static readonly Dictionary<string, string> ProfileToTableKey = new Dictionary<string, string>
 		{
 			["igneous"] = "@(sand|gravel|sandwavy)-(andesite|basalt|granite|peridotite)(-.*)?",
@@ -70,27 +56,11 @@ namespace EnrichedPanning
 
 		public static PanningDropRateConfig Current;
 
-		public static PanningDropRateConfig LoadOrCreate(ICoreAPI api)
-		{
-			PanningDropRateConfig config;
-			try
-			{
-				config = api.LoadModConfig<PanningDropRateConfig>(Filename);
-			}
-			catch (Exception e)
-			{
-				api.Logger.Error("EnrichedPanning: failed to parse {0}, ignoring drop rate overrides for this session: {1}", Filename, e.Message);
-				config = null;
-			}
-
-			config ??= new PanningDropRateConfig();
-			api.StoreModConfig(config, Filename);
-			return config;
-		}
+		public static PanningDropRateConfig LoadOrCreate(ICoreAPI api) =>
+			ModConfigLoader.LoadOrCreate<PanningDropRateConfig>(api, Filename, "ignoring drop rate overrides");
 
 		// Applies overrides onto an already-loaded panningDrops table. BlockEntitySluice and BlockHandPan
-		// each load and cache their own independent table instance (separate Resolve() domains), so this
-		// must be called once per instance, not shared.
+		// each cache their own independent table instance, so this must be called once per instance, not shared.
 		public void ApplyTo(Dictionary<string, PanningDrop[]> dropsBySourceMat, ILogger logger)
 		{
 			foreach (KeyValuePair<string, Dictionary<string, float>> profileOverrides in ChanceOverridesByProfile)

@@ -1,0 +1,34 @@
+{
+	// Own copy of game:blocktypes/multiblock.json's own "monolithic" marker (BlockMultiblock,
+	// VSEssentials.dll, decompiled), used ONLY by enrichedpanning:solder-station's own Multiblock
+	// behavior (type: "solderstation" in solder-station.json) instead of the shared "monolithic" one -
+	// so BlockBehaviorSingleBoxOutline can be attached WITHOUT touching the shared marker every other
+	// multiblock (trunk, cabinets, ...) in the game also uses, which would have risked changing their own
+	// outline rendering too. Contributed to the "game" domain (not "enrichedpanning") because
+	// BlockBehaviorMultiblock builds its own lookup as a plain "multiblock-{type}-{dx}-{dy}-{dz}" string
+	// with no domain prefix (confirmed by decompile - AssetLocation's own single-string constructor
+	// leaves an unprefixed string with a null domain, which resolves to "game" by the same default this
+	// mod has already relied on elsewhere - gotchas 2/12/18) - same "contribute a file into assets/game/"
+	// technique this mod already uses for creative-tab lang keys (Brique 5).
+	code: "multiblock-solderstation",
+	class: "BlockMultiblock",
+	handbook: { exclude: true },
+	// Only the 4 offsets solder-station.json's own Multiblock behavior actually ever produces (north/
+	// south along X, east/west along Z) - not the full n2..p2 range the shared "monolithic" marker
+	// supports, since nothing else ever places this specific type.
+	variantgroups: [
+		{ code: "dx", states: ["n1", "0", "p1"] },
+		{ code: "dy", states: ["0"] },
+		{ code: "dz", states: ["n1", "0", "p1"] }
+	],
+	behaviors: [ { name: "SingleBoxOutline" } ],
+	shape: { base: "block/basic/nothing" },
+	drawtype: "json",
+	sidesolid: { all: false },
+	sideopaque: { all: false },
+	blockmaterial: "Wood",
+	replaceable: 160,
+	resistance: 4,
+	lightAbsorption: 0,
+	drops: []
+}

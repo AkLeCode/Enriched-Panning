@@ -1,5 +1,14 @@
 {
-	"ingredientPattern": "WSW,PMP,PPP",
+	// Revision: saw (tool, S) replaced by a soldered mesh screen (G, consumed - this mod's own soldering
+	// mechanic output), metal plate (M) replaced by 3 bandes (B, also this mod's own item) - requested
+	// explicitly, so the sluice's crafted-material chain flows entirely through the mod's own new items
+	// instead of a raw vanilla metalplate. B and G share the same "name": "metal" - the engine generates one
+	// CONCRETE recipe per allowed metal value (RecipeBase.FillIngredientPlaceHolders/permutation generation,
+	// confirmed by decompile), so a player must use the SAME metal for both the bandes and the mesh screen;
+	// mixing metals (e.g. iron bandes + tinbronze screen) matches no concrete recipe at all.
+	// allowedVariants is the 8 metals bande/mesh-screen actually exist for (their own itemtypes'
+	// allowedVariants) - NOT the 23 metals metalplate-* used to accept, that list is gone along with M.
+	"ingredientPattern": "WGW,PBP,PPP",
 	"width": 3,
 	"height": 3,
 	"ingredients": {
@@ -7,20 +16,22 @@
 			"type": "item",
 			"code": "game:resin"
 		},
-		"S": {
+		"G": {
 			"type": "item",
-			"code": "game:saw-*",
-			"isTool": true
+			"code": "enrichedpanning:mesh-screen-*",
+			"quantity": 1,
+			"name": "metal",
+			"allowedVariants": ["tinbronze", "bismuthbronze", "blackbronze", "iron", "meteoriciron", "steel", "stainlesssteel", "electrum"]
 		},
 		"P": {
 			"type": "item",
 			"code": "game:plank-*",
 			"quantity": 2
 		},
-		"M": {
+		"B": {
 			"type": "item",
-			"code": "game:metalplate-*",
-			"quantity": 1,
+			"code": "enrichedpanning:bande-*",
+			"quantity": 3,
 			"name": "metal",
 			"allowedVariants": ["tinbronze", "bismuthbronze", "blackbronze", "iron", "meteoriciron", "steel", "stainlesssteel", "electrum"]
 		}

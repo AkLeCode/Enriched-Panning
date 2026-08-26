@@ -1,0 +1,71 @@
+{
+	code: "bande",
+	// No custom class, same as game:metalnailsandstrips - plain crafting intermediate, no standalone use.
+	behaviors: [
+		{ name: "GroundStorable", properties: { layout: 'Messy12', collisionBox: { x1: 0, y1: 0, z1: 0, x2: 1, y2: 0.125, z2: 1 } } },
+		// No dedicated tongs-held shape exists yet - reuses the finished-item shape as a stand-in.
+		// Swap to a real "*-held" shape if the tongs view looks wrong in-game (see metalnailsandstrips-held.json
+		// for the vanilla equivalent this mirrors).
+		{ name: "CustomTongedShape", properties: { shape: { base: "enrichedpanning:item/resource/bande" } } }
+	],
+	// Metal list mirrors sluice-metal-parts.json's ingredient allowedVariants (BlockSluice.cs)
+	// - the only 8 metals the sluice craft currently accepts. Keep in sync manually if that list changes.
+	variantgroups: [
+		{ code: "metal", loadFromProperties: "game:block/metal" }
+	],
+	allowedVariants: [
+		"*-tinbronze",
+		"*-bismuthbronze",
+		"*-blackbronze",
+		"*-iron",
+		"*-meteoriciron",
+		"*-steel",
+		"*-stainlesssteel",
+		"*-electrum"
+	],
+	shape: { base: "item/resource/bande" },
+	textures: {
+		"metal": { base: "block/metal/ingot/{metal}" }
+	},
+	attributes: {
+		handbook: {
+			groupBy: ["bande-*"]
+		},
+		// Rotation reworked from the metalnailsandstrips placeholder - bande's shape has its long axis
+		// on local Z (see shapes/item/resource/bande.json, "from"/"to" span Z 1.5-13.5, thin on X/Y),
+		// unlike nails' own geometry, so nails' compound 3-axis rotation left it hanging diagonally in
+		// the tongs (confirmed by user screenshot). A near-pure X rotation swings that long Z axis to
+		// vertical instead. First attempt from geometry alone, not visually confirmed yet - expect to
+		// retune translation/rotation once seen in-game again.
+		onTongTransform: {
+			translation: { x: -0.85, y: -0.7, z: -0.71 },
+			rotation: { x: 90, y: 0, z: 0 }
+		},
+		tongOpening: "medium",
+		onMetalTongTransform: {
+			translation: { x: -0.92, y: -0.63, z: -0.91 },
+			rotation: { x: 90, y: 0, z: 0 }
+		}
+	},
+	maxstacksize: 32,
+	storageFlags: 5,
+	creativeinventory: { "general": ["*"], "items": ["*"], "enrichedpanning": ["*"] },
+	guiTransform: {
+		translation: { x: 0, y: 0, z: 0 },
+		rotation: { x: -30, y: -46, z: -180 },
+		origin: { x: 0.58, y: 0.07, z: 0.55 },
+		scale: 3.55
+	},
+	groundTransform: {
+		translation: { x: 0, y: 0, z: 0 },
+		rotation: { x: 0, y: 90, z: 0 },
+		origin: { x: 0.5, y: 0, z: 0.5 },
+		scale: 4
+	},
+	tpHandTransform: {
+		translation: { x: -0.7, y: -0.2, z: -0.6 },
+		rotation: { x: 94, y: 0, z: 0 },
+		origin: { x: 0.5, y: 0.1, z: 0.5 },
+		scale: 0.75
+	}
+}

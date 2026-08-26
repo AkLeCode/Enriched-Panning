@@ -1,0 +1,57 @@
+{
+	code: "mesh-screen",
+	// Finished item, not a forge-workable intermediate like bande - plain item, no CustomTongedShape/
+	// GroundStorable behaviors needed.
+	// Metal list mirrors bande.json's own allowedVariants - same 8 metals, no wider than the ingredient
+	// it's made from.
+	variantgroups: [
+		{ code: "metal", loadFromProperties: "game:block/metal" }
+	],
+	allowedVariants: [
+		"*-tinbronze",
+		"*-bismuthbronze",
+		"*-blackbronze",
+		"*-iron",
+		"*-meteoriciron",
+		"*-steel",
+		"*-stainlesssteel",
+		"*-electrum"
+	],
+	shape: { base: "item/resource/mesh-screen" },
+	textures: {
+		"metal": { base: "block/metal/ingot/{metal}" }
+	},
+	attributes: {
+		// Tutorial page for the solder craft - links to the solder station, which links back here
+		// through handbook-soldering-text.
+		handbook: {
+			groupBy: ["mesh-screen-*"],
+			extraSections: [
+				{ title: "enrichedpanning:handbook-mesh-screen-craft-title", text: "enrichedpanning:handbook-mesh-screen-craft-text" }
+			]
+		}
+	},
+	maxstacksize: 16,
+	storageFlags: 5,
+	creativeinventory: { "general": ["*"], "items": ["*"], "enrichedpanning": ["*"] },
+	// Copied from bande.json as a starting point - not tuned for this shape's own (flatter, wider)
+	// geometry, expect a retune once seen in-game, same caveat already logged for bande itself.
+	guiTransform: {
+		translation: { x: 0, y: 0, z: 0 },
+		rotation: { x: -30, y: -46, z: -180 },
+		origin: { x: 0.58, y: 0.07, z: 0.55 },
+		scale: 3.55
+	},
+	groundTransform: {
+		translation: { x: 0, y: 0, z: 0 },
+		rotation: { x: 0, y: 90, z: 0 },
+		origin: { x: 0.5, y: 0, z: 0.5 },
+		scale: 4
+	},
+	tpHandTransform: {
+		translation: { x: -0.7, y: -0.2, z: -0.6 },
+		rotation: { x: 94, y: 0, z: 0 },
+		origin: { x: 0.5, y: 0.1, z: 0.5 },
+		scale: 0.75
+	}
+}

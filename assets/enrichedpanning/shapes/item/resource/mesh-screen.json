@@ -1,0 +1,1188 @@
+{
+  "editor": {
+    "allAngles": true,
+    "backdrops": [],
+    "attachments": []
+  },
+  "textureWidth": 32,
+  "textureHeight": 32,
+  "textureSizes": {
+    "metal": [
+      32,
+      32
+    ]
+  },
+  "textures": {
+    "metal": "block/metal/ingot/leadsolder"
+  },
+  "elements": [
+    {
+      "name": "mesh_screen",
+      "from":[0.42597484588623047,0.0,7.2709505558013916],
+      "to":[14.42597484588623,0.5,7.7709505558013916],
+      "faces": {
+        "north": {
+          "texture": "#metal",
+          "uv":[2.0,3.0,16.0,3.5],
+          "reflectiveMode": 2,
+          "windMode": [
+            -1,
+            -1,
+            -1,
+            -1
+          ]
+        },
+        "east": {
+          "texture": "#metal",
+          "uv":[1.0,3.0,1.5,3.5],
+          "reflectiveMode": 2,
+          "windMode": [
+            -1,
+            -1,
+            -1,
+            -1
+          ]
+        },
+        "south": {
+          "texture": "#metal",
+          "uv":[2.0,3.0,16.0,3.5],
+          "reflectiveMode": 2,
+          "windMode": [
+            -1,
+            -1,
+            -1,
+            -1
+          ]
+        },
+        "west": {
+          "texture": "#metal",
+          "uv":[1.0,3.0,1.5,3.5],
+          "reflectiveMode": 2,
+          "windMode": [
+            -1,
+            -1,
+            -1,
+            -1
+          ]
+        },
+        "up": {
+          "texture": "#metal",
+          "uv":[2.0,1.0,16.0,1.5],
+          "reflectiveMode": 2,
+          "windMode": [
+            -1,
+            -1,
+            -1,
+            -1
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv":[2.0,1.0,16.0,1.5],
+          "reflectiveMode": 2,
+          "windMode": [
+            -1,
+            -1,
+            -1,
+            -1
+          ]
+        }
+      },
+      "rotationOrigin":[5.4259748458862305,0.0,7.7709505558013916],
+      "rotationY": 22.5,
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "children": [
+        {
+          "name": "mesh_screen2",
+          "from":[0.0,0.0,1.0],
+          "to":[14.0,0.5,1.5],
+          "faces": {
+            "north": {
+              "texture": "#metal",
+              "uv":[2.0,3.0,16.0,3.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "east": {
+              "texture": "#metal",
+              "uv":[1.0,3.0,1.5,3.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "south": {
+              "texture": "#metal",
+              "uv":[2.0,3.0,16.0,3.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "west": {
+              "texture": "#metal",
+              "uv":[1.0,3.0,1.5,3.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "up": {
+              "texture": "#metal",
+              "uv":[2.0,1.0,16.0,1.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "down": {
+              "texture": "#metal",
+              "uv":[2.0,1.0,16.0,1.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            }
+          },
+          "rotationOrigin":[6.0,0.0,2.0],
+          "scaleX": 1.0,
+          "scaleY": 1.0,
+          "scaleZ": 1.0,
+          "uv":[0.0,0.0]
+        },
+        {
+          "name": "mesh_screen3",
+          "from":[0.5,0.0,3.0],
+          "to":[13.5,0.5,3.5],
+          "faces": {
+            "north": {
+              "texture": "#metal",
+              "uv":[4.0,1.5,17.0,2.0],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "east": {
+              "texture": "#metal",
+              "uv":[1.0,3.0,1.5,3.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "south": {
+              "texture": "#metal",
+              "uv":[2.0,3.0,15.0,3.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "west": {
+              "texture": "#metal",
+              "uv":[1.0,3.0,1.5,3.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "up": {
+              "texture": "#metal",
+              "uv":[2.0,1.0,15.0,1.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "down": {
+              "texture": "#metal",
+              "uv":[2.0,1.0,15.0,1.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            }
+          },
+          "rotationOrigin":[6.5,0.0,3.0],
+          "scaleX": 1.0,
+          "scaleY": 1.0,
+          "scaleZ": 1.0,
+          "uv":[0.0,0.0]
+        },
+        {
+          "name": "mesh_screen4",
+          "from":[0.5,0.0,2.0],
+          "to":[13.5,0.5,2.5],
+          "faces": {
+            "north": {
+              "texture": "#metal",
+              "uv":[2.0,3.0,15.0,3.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "east": {
+              "texture": "#metal",
+              "uv":[1.0,3.0,1.5,3.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "south": {
+              "texture": "#metal",
+              "uv":[2.0,3.0,15.0,3.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "west": {
+              "texture": "#metal",
+              "uv":[1.0,3.0,1.5,3.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "up": {
+              "texture": "#metal",
+              "uv":[2.0,1.0,15.0,1.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "down": {
+              "texture": "#metal",
+              "uv":[2.0,1.0,15.0,1.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            }
+          },
+          "rotationOrigin":[6.5,0.0,1.0],
+          "scaleX": 1.0,
+          "scaleY": 1.0,
+          "scaleZ": 1.0,
+          "uv":[0.0,0.0]
+        },
+        {
+          "name": "mesh_screen_vertical_seg1",
+          "from":[13.5,0.0,0.5],
+          "to":[14.0,0.5,3.5],
+          "faces": {
+            "north": {
+              "texture": "#metal",
+              "uv":[2.0,3.0,2.5,3.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "east": {
+              "texture": "#metal",
+              "uv":[1.0,3.0,4.0,3.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "south": {
+              "texture": "#metal",
+              "uv":[2.0,3.0,2.5,3.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "west": {
+              "texture": "#metal",
+              "uv":[1.0,3.0,4.0,3.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "up": {
+              "texture": "#metal",
+              "uv":[2.0,1.5,2.5,4.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "down": {
+              "texture": "#metal",
+              "uv":[2.0,1.0,2.5,4.0],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            }
+          },
+          "rotationOrigin":[21.0,0.0,-0.5],
+          "scaleX": 1.0,
+          "scaleY": 1.0,
+          "scaleZ": 1.0,
+          "uv":[0.0,0.0]
+        },
+        {
+          "name": "mesh_screen_vertical_seg5",
+          "from":[0.0,0.0,0.5],
+          "to":[0.5,0.5,3.5],
+          "faces": {
+            "north": {
+              "texture": "#metal",
+              "uv":[2.0,3.0,2.5,3.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "east": {
+              "texture": "#metal",
+              "uv":[1.0,3.0,4.0,3.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "south": {
+              "texture": "#metal",
+              "uv":[2.0,3.0,2.5,3.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "west": {
+              "texture": "#metal",
+              "uv":[1.0,3.0,4.0,3.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "up": {
+              "texture": "#metal",
+              "uv":[2.0,1.0,2.5,4.0],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "down": {
+              "texture": "#metal",
+              "uv":[2.0,1.0,2.5,4.0],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            }
+          },
+          "rotationOrigin":[7.0,0.0,-0.5],
+          "scaleX": 1.0,
+          "scaleY": 1.0,
+          "scaleZ": 1.0,
+          "uv":[0.0,0.0]
+        },
+        {
+          "name": "mesh_screen_vertical_seg4",
+          "from":[3.0,0.0,0.5],
+          "to":[3.5,0.5,1.0],
+          "faces": {
+            "north": {
+              "texture": "#metal",
+              "uv":[2.0,3.0,2.5,3.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "east": {
+              "texture": "#metal",
+              "uv":[1.0,3.0,1.5,3.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "south": {
+              "texture": "#metal",
+              "uv":[2.0,3.0,2.5,3.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "west": {
+              "texture": "#metal",
+              "uv":[1.0,3.0,1.5,3.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "up": {
+              "texture": "#metal",
+              "uv":[2.0,1.0,2.5,1.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "down": {
+              "texture": "#metal",
+              "uv":[2.0,1.0,2.5,1.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            }
+          },
+          "rotationOrigin":[10.0,0.0,-0.5],
+          "scaleX": 1.0,
+          "scaleY": 1.0,
+          "scaleZ": 1.0,
+          "children": [
+            {
+              "name": "mesh_screen_vertical_seg10",
+              "from":[0.0,0.0,0.0],
+              "to":[0.5,0.5,0.5],
+              "faces": {
+                "north": {
+                  "texture": "#metal",
+                  "uv":[2.0,3.0,2.5,3.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "east": {
+                  "texture": "#metal",
+                  "uv":[1.0,3.0,1.5,3.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "south": {
+                  "texture": "#metal",
+                  "uv":[2.0,3.0,2.5,3.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "west": {
+                  "texture": "#metal",
+                  "uv":[1.0,3.0,1.5,3.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "up": {
+                  "texture": "#metal",
+                  "uv":[2.0,1.0,2.5,1.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "down": {
+                  "texture": "#metal",
+                  "uv":[2.0,1.0,2.5,1.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                }
+              },
+              "rotationOrigin":[7.0,0.0,-1.0],
+              "scaleX": 1.0,
+              "scaleY": 1.0,
+              "scaleZ": 1.0,
+              "uv":[0.0,0.0]
+            },
+            {
+              "name": "mesh_screen_vertical_seg11",
+              "from":[0.0,0.0,1.0],
+              "to":[0.5,0.5,1.5],
+              "faces": {
+                "north": {
+                  "texture": "#metal",
+                  "uv":[2.0,3.0,2.5,3.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "east": {
+                  "texture": "#metal",
+                  "uv":[1.0,3.0,1.5,3.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "south": {
+                  "texture": "#metal",
+                  "uv":[2.0,3.0,2.5,3.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "west": {
+                  "texture": "#metal",
+                  "uv":[1.0,3.0,1.5,3.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "up": {
+                  "texture": "#metal",
+                  "uv":[2.0,1.0,2.5,1.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "down": {
+                  "texture": "#metal",
+                  "uv":[2.0,1.0,2.5,1.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                }
+              },
+              "rotationOrigin":[7.0,0.0,0.0],
+              "scaleX": 1.0,
+              "scaleY": 1.0,
+              "scaleZ": 1.0,
+              "uv":[0.0,0.0]
+            },
+            {
+              "name": "mesh_screen_vertical_seg12",
+              "from":[0.0,0.0,2.0],
+              "to":[0.5,0.5,2.5],
+              "faces": {
+                "north": {
+                  "texture": "#metal",
+                  "uv":[2.0,3.0,2.5,3.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "east": {
+                  "texture": "#metal",
+                  "uv":[1.0,3.0,1.5,3.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "south": {
+                  "texture": "#metal",
+                  "uv":[2.0,3.0,2.5,3.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "west": {
+                  "texture": "#metal",
+                  "uv":[1.0,3.0,1.5,3.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "up": {
+                  "texture": "#metal",
+                  "uv":[2.0,1.0,2.5,1.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "down": {
+                  "texture": "#metal",
+                  "uv":[2.0,1.0,2.5,1.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                }
+              },
+              "rotationOrigin":[7.0,0.0,1.0],
+              "scaleX": 1.0,
+              "scaleY": 1.0,
+              "scaleZ": 1.0,
+              "uv":[0.0,0.0]
+            }
+          ],
+          "uv":[0.0,0.0]
+        },
+        {
+          "name": "mesh_screen_vertical_seg3",
+          "from":[6.5,0.0,0.5],
+          "to":[7.0,0.5,1.0],
+          "faces": {
+            "north": {
+              "texture": "#metal",
+              "uv":[2.0,3.0,2.5,3.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "east": {
+              "texture": "#metal",
+              "uv":[1.0,3.0,1.5,3.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "south": {
+              "texture": "#metal",
+              "uv":[2.0,3.5,2.5,4.0],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "west": {
+              "texture": "#metal",
+              "uv":[1.0,3.0,1.5,3.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "up": {
+              "texture": "#metal",
+              "uv":[3.5,6.0,4.0,6.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "down": {
+              "texture": "#metal",
+              "uv":[2.0,1.0,2.5,1.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            }
+          },
+          "rotationOrigin":[14.0,0.0,-0.5],
+          "scaleX": 1.0,
+          "scaleY": 1.0,
+          "scaleZ": 1.0,
+          "children": [
+            {
+              "name": "mesh_screen_vertical_seg8",
+              "from":[0.0,0.0,1.0],
+              "to":[0.5,0.5,1.5],
+              "faces": {
+                "north": {
+                  "texture": "#metal",
+                  "uv":[2.0,3.0,2.5,3.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "east": {
+                  "texture": "#metal",
+                  "uv":[1.0,3.0,1.5,3.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "south": {
+                  "texture": "#metal",
+                  "uv":[2.0,3.0,2.5,3.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "west": {
+                  "texture": "#metal",
+                  "uv":[1.0,3.0,1.5,3.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "up": {
+                  "texture": "#metal",
+                  "uv":[4.0,6.0,4.5,6.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "down": {
+                  "texture": "#metal",
+                  "uv":[2.0,1.0,2.5,1.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                }
+              },
+              "rotationOrigin":[7.5,0.0,0.0],
+              "scaleX": 1.0,
+              "scaleY": 1.0,
+              "scaleZ": 1.0,
+              "uv":[0.0,0.0]
+            },
+            {
+              "name": "mesh_screen_vertical_seg9",
+              "from":[0.0,0.0,2.0],
+              "to":[0.5,0.5,2.5],
+              "faces": {
+                "north": {
+                  "texture": "#metal",
+                  "uv":[2.0,3.0,2.5,3.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "east": {
+                  "texture": "#metal",
+                  "uv":[1.0,3.0,1.5,3.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "south": {
+                  "texture": "#metal",
+                  "uv":[2.0,3.0,2.5,3.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "west": {
+                  "texture": "#metal",
+                  "uv":[1.0,3.0,1.5,3.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "up": {
+                  "texture": "#metal",
+                  "uv":[12.0,4.5,12.5,5.0],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "down": {
+                  "texture": "#metal",
+                  "uv":[2.0,1.0,2.5,1.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                }
+              },
+              "rotationOrigin":[7.5,0.0,1.0],
+              "scaleX": 1.0,
+              "scaleY": 1.0,
+              "scaleZ": 1.0,
+              "uv":[0.0,0.0]
+            }
+          ],
+          "uv":[0.0,0.0]
+        },
+        {
+          "name": "mesh_screen_vertical_seg2",
+          "from":[10.0,0.0,0.5],
+          "to":[10.5,0.5,1.0],
+          "faces": {
+            "north": {
+              "texture": "#metal",
+              "uv":[2.0,3.0,2.5,3.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "east": {
+              "texture": "#metal",
+              "uv":[1.0,3.0,1.5,3.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "south": {
+              "texture": "#metal",
+              "uv":[2.0,3.0,2.5,3.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "west": {
+              "texture": "#metal",
+              "uv":[1.0,3.0,1.5,3.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "up": {
+              "texture": "#metal",
+              "uv":[21.5,1.0,22.0,1.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "down": {
+              "texture": "#metal",
+              "uv":[2.0,1.0,2.5,1.5],
+              "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            }
+          },
+          "rotationOrigin":[17.0,0.0,-0.5],
+          "scaleX": 1.0,
+          "scaleY": 1.0,
+          "scaleZ": 1.0,
+          "children": [
+            {
+              "name": "mesh_screen_vertical_seg6",
+              "from":[0.0,0.0,1.0],
+              "to":[0.5,0.5,1.5],
+              "faces": {
+                "north": {
+                  "texture": "#metal",
+                  "uv":[2.0,3.0,2.5,3.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "east": {
+                  "texture": "#metal",
+                  "uv":[1.0,3.0,1.5,3.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "south": {
+                  "texture": "#metal",
+                  "uv":[2.0,3.0,2.5,3.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "west": {
+                  "texture": "#metal",
+                  "uv":[1.0,3.0,1.5,3.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "up": {
+                  "texture": "#metal",
+                  "uv":[11.0,1.0,11.5,1.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "down": {
+                  "texture": "#metal",
+                  "uv":[2.0,1.0,2.5,1.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                }
+              },
+              "rotationOrigin":[7.0,0.0,0.0],
+              "scaleX": 1.0,
+              "scaleY": 1.0,
+              "scaleZ": 1.0,
+              "uv":[0.0,0.0]
+            },
+            {
+              "name": "mesh_screen_vertical_seg7",
+              "from":[0.0,0.0,2.0],
+              "to":[0.5,0.5,2.5],
+              "faces": {
+                "north": {
+                  "texture": "#metal",
+                  "uv":[2.0,3.0,2.5,3.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "east": {
+                  "texture": "#metal",
+                  "uv":[1.0,3.0,1.5,3.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "south": {
+                  "texture": "#metal",
+                  "uv":[2.0,3.0,2.5,3.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "west": {
+                  "texture": "#metal",
+                  "uv":[1.0,3.0,1.5,3.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "up": {
+                  "texture": "#metal",
+                  "uv":[11.0,1.0,11.5,1.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                "down": {
+                  "texture": "#metal",
+                  "uv":[2.0,1.0,2.5,1.5],
+                  "windMode": [
+                    -1,
+                    -1,
+                    -1,
+                    -1
+                  ]
+                }
+              },
+              "rotationOrigin":[7.0,0.0,1.0],
+              "scaleX": 1.0,
+              "scaleY": 1.0,
+              "scaleZ": 1.0,
+              "uv":[0.0,0.0]
+            }
+          ],
+          "uv":[0.0,0.0]
+        }
+      ],
+      "uv":[0.0,0.0]
+    }
+  ],
+  "animations": []
+}

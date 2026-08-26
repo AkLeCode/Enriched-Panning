@@ -1,0 +1,28 @@
+[
+	{
+		// Pattern reused as-is from game:recipes/smithing/nails.json (the 9-row variant) - a starting
+		// point to validate visually in-game, not a derived/tuned shape. output.stacksize is an
+		// authored value independent of the pattern's cell count (confirmed against nails.json, whose
+		// two recipes output 4/8 from 6/9-row patterns respectively - no fixed ratio).
+		// Ingredient MUST be ingot-*, not metalplate-* - ItemMetalPlate.GetMatchingRecipes (VSSurvivalMod.dll,
+		// decompiled) always tests candidate recipes against a synthetic "ingot-{metal}" itemstack, never
+		// against the plate itself, so a metalplate-* ingredient recipe can never appear in the anvil's
+		// recipe list no matter what. A plate placed on the anvil only ever tops up an in-progress
+		// ingot-started workitem (TryPlaceOn/AddVoxels) - it can't start a fresh recipe on its own.
+		ingredient: { type: "item", code: "game:ingot-*", name: "metal", allowedVariants: ["tinbronze", "bismuthbronze", "blackbronze", "iron", "meteoriciron", "steel", "stainlesssteel", "electrum"] },
+		pattern: [[
+			"##_##_##",
+			"##_##_##",
+			"##_##_##",
+			"##_##_##",
+			"##_##_##",
+			"##_##_##",
+			"##_##_##",
+			"##_##_##",
+			"##_##_##"
+		]],
+		name: "12 bandes",
+		code: "12bandes-{metal}",
+		output: { type: "item", code: "enrichedpanning:bande-{metal}", stacksize: 12 }
+	}
+]

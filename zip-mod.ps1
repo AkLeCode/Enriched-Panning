@@ -16,7 +16,10 @@ version quirks.
 #>
 param(
 	[string]$BinDir = (Join-Path $PSScriptRoot 'bin'),
-	[string]$ModInfoPath = (Join-Path $PSScriptRoot 'modinfo.json')
+	[string]$ModInfoPath = (Join-Path $PSScriptRoot 'modinfo.json'),
+	# Local game client's own Mods folder (Atlas launcher profile) - kept in sync on every build so a
+	# fresh version is always ready to test without a manual copy/delete step.
+	[string]$ClientModsDir = "$env:APPDATA\com.atlas.app\games\vintage-story\d94b822c-7671-4824-8587-273eba43e643\data\Mods"
 )
 
 Add-Type -AssemblyName System.IO.Compression
@@ -59,3 +62,15 @@ try {
 	Write-Output "Verified: all $($verify.Entries.Count) entries use forward-slash separators."
 }
 finally { $verify.Dispose() }
+
+# Deploy to the local client's Mods folder - removes any older enrichedpanning_*.zip there first so
+# stale versions never linger alongside the new one (the exact scenario that causes "Assembly with
+# same name is already loaded", see EnrichedPanningModSystem.Start).
+if (Test-Path $ClientModsDir) {
+	Get-ChildItem -Path $ClientModsDir -Filter 'enrichedpanning_*.zip' | Remove-Item -Force
+	Copy-Item -Path $zipPath -Destination $ClientModsDir -Force
+	Write-Output "Deployed to $ClientModsDir"
+}
+else {
+	Write-Warning "Client Mods folder not found at $ClientModsDir - skipped deployment."
+}

@@ -15,7 +15,7 @@
 	variantgroups: [
 		{ code: "side", loadFromProperties: "abstract/horizontalorientation" }
 	],
-	creativeinventory: { "general": ["*-north"], "items": ["*-north"], "tools": ["*-north"] },
+	creativeinventory: { "general": ["*-north"], "items": ["*-north"], "tools": ["*-north"], "enrichedpanning": ["*-north"] },
 	shape: {
 		base: "block/sluice",
 		rotateYByType: { "*-north": 180, "*-east": 90, "*-south": 0, "*-west": 270 }

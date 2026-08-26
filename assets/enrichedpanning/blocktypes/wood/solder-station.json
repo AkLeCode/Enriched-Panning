@@ -1,0 +1,202 @@
+{
+	code: "solder-station",
+	// Reuses vanilla's own BlockEntityForge wholesale for fuel-adding (shift+click coal/lignite/etc) AND
+	// the visible fuel-layer mesh (coalshapeloc below) - entirely for free. The BLOCK class is our own
+	// BlockSolderStation (src/BlockSolderStation.cs), a thin BlockForge subclass that overrides
+	// OnBlockInteractStart to restrict the work slot to game:solderingiron only - vanilla's own
+	// BlockEntityForge.OnPlayerInteract would otherwise accept any ingot/metalplate/workitem AND reject
+	// the soldering iron itself (matches none of its hardcoded checks), so a plain BlockForge reuse
+	// couldn't express this restriction in JSON alone.
+	// entityClass is our own "SolderStationForge" (src/BlockEntitySolderStation.cs), a thin
+	// BlockEntityForge subclass that pins ForgeContentsRenderer's own live fuel-level field (reflection,
+	// every frame) to a fixed constant. A revert to plain vanilla "Forge" was tried first (removing this
+	// pin, on the theory that the sinking bug came from an earlier buggy version of it) but the user
+	// confirmed the soldering iron STILL sank into the table with no coal even then - the live vanilla
+	// dynamic term itself is enough to clip a thin item sitting this close to the surface, even though it's
+	// apparently invisible on vanilla's own bulkier ingot/toolhead piles. Re-added per the user's own call
+	// ("reviens à la taille de pile de charbon fixe, ça suffira") - the coal pile's tiny natural bob is
+	// traded away too (same shared field, can't freeze one without the other) for the iron never clipping.
+	class: "BlockSolderStation",
+	entityClass: "SolderStationForge",
+	// 2-block footprint WITHOUT any custom C# or split shape: the "Multiblock" behavior (VSEssentials.dll,
+	// decompiled) is a generic, declarative mechanism - on placement it drops a pre-existing invisible
+	// vanilla placeholder block (game:multiblock-monolithic-*, shape "block/basic/nothing", already
+	// registered, nothing to add) into the second cell, which automatically redirects interaction and
+	// GetBlockEntity<T> lookups back to this controller block (BlockMultiblock.OnBlockInteractStart/
+	// GetBlockEntity, confirmed by decompile) and blocks other placement there. Exactly the mechanism
+	// game:trunk ("malle en bois") uses for its own 2-cell footprint.
+	//
+	// cposition picks which of the 2 cells is the controller (BlockBehaviorMultiblock.IterateOverEach,
+	// decompiled: box = [controllerPos - cposition, controllerPos - cposition + size - 1], controller
+	// always sits at the cposition-th cell of that box). Originally copied verbatim from trunk.json
+	// (cposition=0 on the "*-north" extending axis, i.e. controller first / secondary follows) - but
+	// unlike trunk, our own firebox (solder-station.json's own firebox_body, ~X19-27 of 32) sits in the
+	// SECOND cell of the model, not the first: only the invisible secondary marker got fuel/ignite
+	// interactions (torch ignition, IIgnitable, has no BlockMultiblock forwarding at all - it only ever
+	// resolves on the controller's own Block instance), so both worked from the visually-wrong cell
+	// (confirmed by user screenshot: hint text and lit coal both appeared on the cell WITHOUT the coal
+	// pile). Flipped here (0<->1 on the relevant axis) so the controller is the SECOND cell instead - the
+	// shape itself was translated to match (see solder-station.json's own frame_top, shifted -16 in local
+	// X so the firebox now falls inside the controller's own cell). Only "*-north" is screenshot-verified;
+	// east/south/west follow the same flip by the same IterateOverEach math but are UNVERIFIED in-game -
+	// same risk BlockEntityForge.OnTesselation's own dynamic MeshAngleRad (set from the player's look angle
+	// at placement, layered ON TOP of this blocktype's own static shape.rotateYByType per-variant mesh)
+	// could in theory double-rotate for non-north placements - not something this pass touches or checks.
+	behaviors: [
+		// NOT "HorizontalOrientable" (unlike sluice.json/trunk.json) - RegistryObject.CodeWithVariant/
+		// FirstCodePart (VintagestoryAPI.dll, decompiled) splits the block's OWN base code on EVERY dash to
+		// find its "first part", assuming only variant-appended segments ever contain a dash. This block's
+		// own base code is "solder-station" (a dash already in the base name, unlike "sluice") - FirstCodePart
+		// silently returns just "solder", so the behavior looks up the nonexistent block "solder-north"
+		// instead of "solder-station-north". Confirmed by decompiling BlockBehaviorHorizontalOrientable.
+		// OnPickBlock itself: GetBlock() on that wrong code returns null, then `new ItemStack(null, 1)`
+		// throws "Can't create itemstack without block!" - the exact crash the user hit, on every single HUD
+		// tick that has this block in view (BlockBehaviorHorizontalOrientable's own exception message even
+		// warns about this exact pitfall: "...or have a dash in your block code"). Placement-facing selection
+		// is done instead by BlockSolderStation's own TryPlaceBlock override (dash-safe manual code
+		// construction, no CodeWithVariant involved) - see src/BlockSolderStation.cs.
+		{ name: "Multiblock", propertiesByType: {
+				// offsetHitboxes: true - without it, BlockMultiblock.GetCollisionBoxes/GetSelectionBoxes
+				// (VSEssentials.dll, decompiled) reuses the controller's raw box coordinates UNTRANSLATED
+				// when queried at the secondary cell's own position, instead of shifting them by the
+				// relative offset (offsetedCopy) - visible in-game as the hitbox appearing a full cell-width
+				// off to the side (confirmed by user screenshot).
+				"*-north": { sizex: 2, sizey: 1, sizez: 1, cposition: { x: 1, y: 0, z: 0 }, offsetHitboxes: true, type: "solderstation" },
+				"*-east": { sizex: 1, sizey: 1, sizez: 2, cposition: { x: 0, y: 0, z: 1 }, offsetHitboxes: true, type: "solderstation" },
+				"*-south": { sizex: 2, sizey: 1, sizez: 1, cposition: { x: 0, y: 0, z: 0 }, offsetHitboxes: true, type: "solderstation" },
+				"*-west": { sizex: 1, sizey: 1, sizez: 2, cposition: { x: 0, y: 0, z: 0 }, offsetHitboxes: true, type: "solderstation" }
+			}
+		},
+		// Limits the targeted-block outline to only the specific box under the cursor - the vanilla
+		// default draws EVERY box GetSelectionBoxes returns simultaneously, a visual tangle once the grid/
+		// junction/display boxes are added (src/BlockBehaviorSingleBoxOutline.cs - implementing
+		// ICustomSelectionBoxRender directly on BlockSolderStation had no effect, the engine's own outline
+		// dispatch only checks attached block BEHAVIORS for this interface, confirmed by user re-test).
+		{ name: "SingleBoxOutline" }
+	],
+	variantgroups: [
+		{ code: "side", loadFromProperties: "abstract/horizontalorientation" }
+	],
+	attributes: {
+		// Deliberately points at a shape that does NOT exist - CoalPileRenderer
+		// (src/BlockEntitySolderStation.cs) renders the real coal pile itself now, correctly rotated for
+		// this station's off-center firebox; this attribute only still needs to exist to keep vanilla's own
+		// ForgeContentsRenderer.RegenCoalMesh from crashing.
+		// TRIED AND REVERTED TWICE - both crashed or broke worse:
+		// 1) Leaving this pointed at the real shape (original setup): vanilla ALSO built+drew the same coal
+		//    pile, unrotated (wrong pivot for our off-center firebox) - a visible duplicate.
+		// 2) Reflectively disposing vanilla's own coalMeshRef every tick to hide that duplicate: vanilla's
+		//    SetContents checks "coalMeshRef == null" to decide whether to rebuild, so nulling it every tick
+		//    just made vanilla immediately rebuild its own (wrong) copy again - a flashing duplicate.
+		// 3) Removing this attribute entirely (so RegenCoalMesh would "see" it's unset and skip): CRASHED
+		//    instead - confirmed by decompiling AssetLocation.Create/JsonObject (VintagestoryAPI.dll).
+		//    RegenCoalMesh's own guard is `if (block.Attributes["coalshapeloc"] == null) { warn; return; }`,
+		//    but JsonObject's indexer ALWAYS returns a freshly-constructed, non-null JsonObject wrapper (even
+		//    for a missing key) and JsonObject does not override `==` - so this check can NEVER be true, no
+		//    matter what. With the attribute truly absent, `((object)Attributes["coalshapeloc"]).ToString()`
+		//    returns a null STRING, which crashes `AssetLocation.Create(null, ...)` with a
+		//    NullReferenceException the instant a player adds fuel (confirmed by the user's own client log)
+		//    - this exact code path is unreachable in stock vanilla (the only block using entityClass
+		//    "Forge" always sets this attribute), so nobody had ever hit this before.
+		// This value instead exploits RegenCoalMesh's OTHER, WORKING null check a few lines later
+		// (`if (shape == null) { warn; return; }`, on a real Shape reference, not a JsonObject wrapper -
+		// genuinely null when TryGet finds nothing) - the attribute IS present (no crash), but resolves to no
+		// asset, so RegenCoalMesh warns once per attempt and returns without ever touching coalMeshRef at
+		// all: it stays permanently null, no dispose-then-rebuild churn, nothing to fight every tick.
+		coalshapeloc: "enrichedpanning:shapes/block/solder-station-coal-DISABLED-see-comment",
+		reinforcable: true,
+		mapColorCode: "settlement",
+		// groupBy folds the 4 orientation variants into one handbook page (same technique as sluice.json's
+		// own handbook config) - two sections: how to craft the station, and a tutorial for the soldering
+		// mechanic itself (worktop dialog -> grid placement -> welding), with a cross-reference link to a
+		// finished mesh screen so the two pages connect both ways.
+		handbook: {
+			groupBy: ["solder-station-*"],
+			extraSections: [
+				{ title: "enrichedpanning:handbook-solder-station-craft-title", text: "enrichedpanning:handbook-solder-station-craft-text" },
+				{ title: "enrichedpanning:handbook-soldering-title", text: "enrichedpanning:handbook-soldering-text" }
+			]
+		}
+	},
+	// Same rotateY table as trunk.json's own shapeByType (north:0/east:270/west:90/south:180) - our shape
+	// is authored with the firebox extending toward +X unrotated, matching trunk's own "*-north" =
+	// unrotated = extends toward +X convention (sizex:2 for north above). Rotation direction unverified,
+	// same as everything orientation-related in this mod - expect one more correction pass.
+	shape: {
+		base: "block/solder-station",
+		rotateYByType: { "*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90 }
+	},
+	// Fixed to debarked oak ("comme pour le sluicer") - no per-instance wood species selection. Reuses
+	// the oak texture already copied locally for the sluice (gotcha 12). firebrick/coal/forge/fuel-*
+	// textures don't exist in our own domain - explicit "game:" prefix, fixed values, no per-instance
+	// variation needed. "coal" corrected from the shape's own (nonexistent) "block/coal/coal" default to
+	// the real vanilla file "block/coal/bituminous". "fuel-coal"/"fuel-ember" required by
+	// ForgeContentsRenderer.RegenCoalMesh (VSSurvivalMod.dll) - hardcoded lookup, crashed without them
+	// (KeyNotFoundException, fixed here) - independent of the static shape's own "coal" alias.
+	// "firebrick" repointed from "game:block/clay/fireclay" to "game:block/clay/tile/2x2/plain/fire1" to
+	// match the new model revision's own texture reference (confirmed a real vanilla file, physically
+	// under assets/survival/ but given the "game:" domain like every other sibling here per gotcha 2/18 -
+	// same physically-survival-but-domain-game pattern already hit twice in this project, not re-verified
+	// independently, just following the established convention of this exact file). "coal-dust" removed -
+	// the new model's mini-forge elements use "#forge" for every face, no element references #coal-dust
+	// anymore (confirmed by grep across the whole assets tree - was only ever referenced by this file and
+	// the shape it configures).
+	textures: {
+		"wood": { base: "block/wood/debarked/oak" },
+		// Fixed to iron ("mets en fer par défaut") - no per-instance metal selection for this pass, same
+		// simple/fixed treatment as "wood" above (unlike the sluice's crafted-material stamping). Reuses
+		// the iron texture already copied locally for the sluice (gotcha 12).
+		"metal": { base: "block/metal/ingot/iron" },
+		"firebrick": { base: "game:block/clay/tile/2x2/plain/fire1" },
+		"coal": { base: "game:block/coal/bituminous" },
+		"forge": { base: "game:block/stone/forge/forge" },
+		"fuel-coal": { base: "game:block/coal/bituminous" },
+		"fuel-ember": { base: "game:block/coal/ember" }
+	},
+	// Full real extent of the model in the 2-block coordinate frame - frame_top now spans X -15.5 to 11.5
+	// of 32 (shifted -16 to move the firebox into the controller's own cell, see the Multiblock behavior's
+	// own comment above), i.e. -0.96875 to 0.71875 of 2 blocks - negative x1 is expected here, the model
+	// now extends BEHIND the controller's own origin instead of past it. Now split into 2 keyed regions
+	// (see collisionSelectionBoxes' own comment below) each WITH its own rotateYByType - same gotcha as
+	// the sluice's SideAngleDeg (collision/selection boxes never follow shape.rotateYByType automatically,
+	// confirmed again here: only "north" had a correct hitbox in-game, the other 3 orientations kept the
+	// unrotated box while the mesh rotated under it). Diverges here from game:trunk's own single
+	// "collisionSelectionBox" pattern to support two separately-clickable regions.
+	// Split into 2 named regions (index 0 = worktop, index 1 = firebox) so
+	// BlockSolderStation.OnBlockInteractStart can tell which half was clicked via
+	// BlockSelection.SelectionBoxIndex, instead of the single combined box used until now. Same
+	// rotateYByType convention repeated on both entries - untested for east/south/west, like every other
+	// orientation in this mod (only "north" has ever been visually confirmed), but the JSON schema
+	// (Vintagestory.ServerMods.NoObf.BlockType, decompiled) has no per-array-entry-specific handling that
+	// would suggest it CAN'T work the same way it already does on the singular form.
+	collisionSelectionBoxes: [
+		{
+			// index 0: worktop_firebrick - triggers the solder-recipe dialog
+			x1: -0.96875, y1: 0, z1: 0.03125, x2: 0.15625, y2: 0.625, z2: 0.96875,
+			rotateYByType: { "*-east": 270, "*-south": 180, "*-west": 90 }
+		},
+		{
+			// index 1: firebox - unchanged fuel/soldering-iron logic (BlockSolderStation.cs)
+			x1: 0.15625, y1: 0, z1: 0.03125, x2: 0.71875, y2: 0.625, z2: 0.96875,
+			rotateYByType: { "*-east": 270, "*-south": 180, "*-west": 90 }
+		}
+	],
+	blockmaterial: "Wood",
+	materialDensity: 450,
+	durability: 300,
+	// Only "*-north" is craftable/placeable from inventory (matches game:trunk's own "*-north" convention)
+	// - the second cell's placeholder is spawned automatically by the Multiblock behavior, never placed
+	// directly, and never shows up as its own separate creative-inventory entry.
+	creativeinventory: { "general": ["*-north"], "items": ["*-north"], "enrichedpanning": ["*-north"] },
+	replaceable: 500,
+	lightAbsorption: 0,
+	resistance: 3.5,
+	sidesolid: { all: false },
+	sideopaque: { all: false },
+	sounds: {
+		"place": "block/planks",
+		"hit": "block/planks",
+		"break": "block/planks",
+		"walk": "walk/wood"
+	}
+}

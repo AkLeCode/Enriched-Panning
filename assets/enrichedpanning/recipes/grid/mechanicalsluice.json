@@ -1,0 +1,49 @@
+{
+	// N/B share "name": "metal" so both must be the same metal - restricted to iron and up (user request).
+	// P uses its own "name": "wood", restricted to a "sturdy" subset (user-picked, no vanilla precedent
+	// for a beam-hardness list). H (hammer) is a tool, not consumed - matches ANY tagged tool-hammer item,
+	// costs 4 durability.
+	"ingredientPattern": "NBN,PPA,PHP",
+	"width": 3,
+	"height": 3,
+	"ingredients": {
+		"N": {
+			"type": "item",
+			"code": "game:metalnailsandstrips-*",
+			"quantity": 2,
+			"name": "metal",
+			"allowedVariants": ["iron", "meteoriciron", "steel"]
+		},
+		"B": {
+			"type": "item",
+			"code": "enrichedpanning:bande-*",
+			"quantity": 5,
+			"name": "metal",
+			"allowedVariants": ["iron", "meteoriciron", "steel"]
+		},
+		"P": {
+			"type": "item",
+			"code": "game:plank-*",
+			"quantity": 4,
+			"name": "wood",
+			"allowedVariants": ["oak", "maple", "kapok", "redwood", "ebony", "walnut", "purpleheart"]
+		},
+		"A": {
+			"type": "block",
+			"code": "game:angledgears-s",
+			"quantity": 1
+		},
+		"H": {
+			"type": "item",
+			"tags": ["tool-hammer"],
+			"isTool": true,
+			"toolDurabilityCost": 4
+		}
+	},
+	"name": "Mechanical sluice base",
+	"output": {
+		"type": "block",
+		"code": "enrichedpanning:mechanicalsluice-north",
+		"quantity": 1
+	}
+}

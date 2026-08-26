@@ -1,0 +1,29 @@
+{
+	code: "mechanicalsluice-top",
+	class: "ItemMechanicalSluiceTop",
+	maxstacksize: 1,
+	storageFlags: 5,
+	shape: { base: "item/resource/mechanicalsluice-top" },
+	texturesByType: {
+		"*": { "wood": { base: "block/wood/chest/sides" }, "metal": { base: "block/metal/ingot/leadsolder" } }
+	},
+	creativeinventory: { "general": ["*"], "items": ["*"], "enrichedpanning": ["*"] },
+	guiTransform: {
+		translation: { x: 0, y: 0, z: 0 },
+		rotation: { x: -30, y: -46, z: -180 },
+		origin: { x: 0.5, y: 0.1, z: 0.5 },
+		scale: 1.4
+	},
+	groundTransform: {
+		translation: { x: 0, y: 0, z: 0 },
+		rotation: { x: 0, y: 90, z: 0 },
+		origin: { x: 0.5, y: 0, z: 0.5 },
+		scale: 1.4
+	},
+	tpHandTransform: {
+		translation: { x: -0.7, y: -0.2, z: -0.6 },
+		rotation: { x: 94, y: 0, z: 0 },
+		origin: { x: 0.5, y: 0.1, z: 0.5 },
+		scale: 0.5
+	}
+}

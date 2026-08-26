@@ -1,0 +1,2966 @@
+{
+  "editor": {
+    "allAngles": true,
+    "backdrops": [],
+    "attachments": []
+  },
+  "textureWidth": 16,
+  "textureHeight": 16,
+  "textures": {
+    "metal": "block/metal/ingot/leadsolder",
+    "wood": "block/wood/chest/sides"
+  },
+  "textureSizes": {
+    "metal": [
+      16,
+      16
+    ],
+    "wood": [
+      32,
+      32
+    ]
+  },
+  "elements": [
+    {
+      "name": "Base leg front",
+      "from": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "to": [
+        1.0,
+        14.0,
+        1.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wood",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            14.0
+          ]
+        },
+        "east": {
+          "texture": "#wood",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            14.0
+          ]
+        },
+        "south": {
+          "texture": "#wood",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            14.0
+          ]
+        },
+        "west": {
+          "texture": "#wood",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            14.0
+          ]
+        },
+        "up": {
+          "texture": "#wood",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ]
+        },
+        "down": {
+          "texture": "#wood",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "rotationOrigin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotationX": 10.0,
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "children": [
+        {
+          "name": "Base leg4",
+          "from": [
+            0.0,
+            2.7784,
+            15.7569
+          ],
+          "to": [
+            1.0,
+            12.7784,
+            16.7569
+          ],
+          "faces": {
+            "north": {
+              "texture": "#wood",
+              "uv": [
+                0.0,
+                0.0,
+                1.0,
+                10.0
+              ]
+            },
+            "east": {
+              "texture": "#wood",
+              "uv": [
+                0.0,
+                0.0,
+                1.0,
+                10.0
+              ]
+            },
+            "south": {
+              "texture": "#wood",
+              "uv": [
+                0.0,
+                0.0,
+                1.0,
+                10.0
+              ]
+            },
+            "west": {
+              "texture": "#wood",
+              "uv": [
+                0.0,
+                0.0,
+                1.0,
+                10.0
+              ]
+            },
+            "up": {
+              "texture": "#wood",
+              "uv": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ]
+            },
+            "down": {
+              "texture": "#wood",
+              "uv": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ]
+            }
+          },
+          "rotationOrigin": [
+            0.0,
+            2.7784,
+            15.7569
+          ],
+          "rotationX": -20.0,
+          "scaleX": 1.0,
+          "scaleY": 1.0,
+          "scaleZ": 1.0,
+          "children": [],
+          "uv": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "Base leg3",
+          "from": [
+            15.0,
+            2.7784,
+            15.7569
+          ],
+          "to": [
+            16.0,
+            12.7784,
+            16.7569
+          ],
+          "faces": {
+            "north": {
+              "texture": "#wood",
+              "uv": [
+                0.0,
+                0.0,
+                1.0,
+                10.0
+              ]
+            },
+            "east": {
+              "texture": "#wood",
+              "uv": [
+                0.0,
+                0.0,
+                1.0,
+                10.0
+              ]
+            },
+            "south": {
+              "texture": "#wood",
+              "uv": [
+                0.0,
+                0.0,
+                1.0,
+                10.0
+              ]
+            },
+            "west": {
+              "texture": "#wood",
+              "uv": [
+                0.0,
+                0.0,
+                1.0,
+                10.0
+              ]
+            },
+            "up": {
+              "texture": "#wood",
+              "uv": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ]
+            },
+            "down": {
+              "texture": "#wood",
+              "uv": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ]
+            }
+          },
+          "rotationOrigin": [
+            15.0,
+            2.7784,
+            15.7569
+          ],
+          "rotationX": -20.0,
+          "scaleX": 1.0,
+          "scaleY": 1.0,
+          "scaleZ": 1.0,
+          "uv": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "Base front",
+          "from": [
+            15.0,
+            0.0,
+            0.0
+          ],
+          "to": [
+            16.0,
+            14.0,
+            1.0
+          ],
+          "faces": {
+            "north": {
+              "texture": "#wood",
+              "uv": [
+                0.0,
+                0.0,
+                1.0,
+                14.0
+              ]
+            },
+            "east": {
+              "texture": "#wood",
+              "uv": [
+                0.0,
+                0.0,
+                1.0,
+                14.0
+              ]
+            },
+            "south": {
+              "texture": "#wood",
+              "uv": [
+                0.0,
+                0.0,
+                1.0,
+                14.0
+              ]
+            },
+            "west": {
+              "texture": "#wood",
+              "uv": [
+                0.0,
+                0.0,
+                1.0,
+                14.0
+              ]
+            },
+            "up": {
+              "texture": "#wood",
+              "uv": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ]
+            },
+            "down": {
+              "texture": "#wood",
+              "uv": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ]
+            }
+          },
+          "rotationOrigin": [
+            15.0,
+            0.0,
+            0.0
+          ],
+          "scaleX": 1.0,
+          "scaleY": 1.0,
+          "scaleZ": 1.0,
+          "uv": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "Base leg front top",
+          "from": [
+            15.0,
+            14.0,
+            0.0
+          ],
+          "to": [
+            16.0,
+            17.0,
+            0.25
+          ],
+          "faces": {
+            "north": {
+              "texture": "#wood",
+              "uv": [
+                0.0,
+                0.0,
+                1.0,
+                3.0
+              ]
+            },
+            "east": {
+              "texture": "#wood",
+              "uv": [
+                0.0,
+                0.0,
+                0.5,
+                3.0
+              ]
+            },
+            "south": {
+              "texture": "#wood",
+              "uv": [
+                0.0,
+                0.0,
+                1.0,
+                3.0
+              ]
+            },
+            "west": {
+              "texture": "#wood",
+              "uv": [
+                0.0,
+                0.0,
+                0.5,
+                3.0
+              ]
+            },
+            "up": {
+              "texture": "#wood",
+              "uv": [
+                0.0,
+                0.0,
+                1.0,
+                0.5
+              ]
+            },
+            "down": {
+              "texture": "#wood",
+              "uv": [
+                0.0,
+                0.0,
+                1.0,
+                0.5
+              ]
+            }
+          },
+          "rotationOrigin": [
+            15.0,
+            14.0,
+            0.0
+          ],
+          "scaleX": 1.0,
+          "scaleY": 1.0,
+          "scaleZ": 1.0,
+          "uv": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "Base leg front top2",
+          "from": [
+            15.0,
+            14.0,
+            0.75
+          ],
+          "to": [
+            16.0,
+            17.0,
+            1.0
+          ],
+          "faces": {
+            "north": {
+              "texture": "#wood",
+              "uv": [
+                0.0,
+                0.0,
+                1.0,
+                3.0
+              ]
+            },
+            "east": {
+              "texture": "#wood",
+              "uv": [
+                0.0,
+                0.0,
+                0.5,
+                3.0
+              ]
+            },
+            "south": {
+              "texture": "#wood",
+              "uv": [
+                0.0,
+                0.0,
+                1.0,
+                3.0
+              ]
+            },
+            "west": {
+              "texture": "#wood",
+              "uv": [
+                0.0,
+                0.0,
+                0.5,
+                3.0
+              ]
+            },
+            "up": {
+              "texture": "#wood",
+              "uv": [
+                0.0,
+                0.0,
+                1.0,
+                0.5
+              ]
+            },
+            "down": {
+              "texture": "#wood",
+              "uv": [
+                0.0,
+                0.0,
+                1.0,
+                0.5
+              ]
+            }
+          },
+          "rotationOrigin": [
+            15.0,
+            14.0,
+            1.0
+          ],
+          "scaleX": 1.0,
+          "scaleY": 1.0,
+          "scaleZ": 1.0,
+          "uv": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "Base leg front top3",
+          "from": [
+            0.0,
+            14.0,
+            0.75
+          ],
+          "to": [
+            1.0,
+            17.0,
+            1.0
+          ],
+          "faces": {
+            "north": {
+              "texture": "#wood",
+              "uv": [
+                0.0,
+                0.0,
+                1.0,
+                3.0
+              ]
+            },
+            "east": {
+              "texture": "#wood",
+              "uv": [
+                0.0,
+                0.0,
+                0.5,
+                3.0
+              ]
+            },
+            "south": {
+              "texture": "#wood",
+              "uv": [
+                0.0,
+                0.0,
+                1.0,
+                3.0
+              ]
+            },
+            "west": {
+              "texture": "#wood",
+              "uv": [
+                0.0,
+                0.0,
+                0.5,
+                3.0
+              ]
+            },
+            "up": {
+              "texture": "#wood",
+              "uv": [
+                0.0,
+                0.0,
+                1.0,
+                0.5
+              ]
+            },
+            "down": {
+              "texture": "#wood",
+              "uv": [
+                0.0,
+                0.0,
+                1.0,
+                0.5
+              ]
+            }
+          },
+          "rotationOrigin": [
+            0.0,
+            14.0,
+            1.0
+          ],
+          "scaleX": 1.0,
+          "scaleY": 1.0,
+          "scaleZ": 1.0,
+          "uv": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "Base leg front top4",
+          "from": [
+            0.0,
+            14.0,
+            0.0
+          ],
+          "to": [
+            1.0,
+            17.0,
+            0.25
+          ],
+          "faces": {
+            "north": {
+              "texture": "#wood",
+              "uv": [
+                0.0,
+                0.0,
+                1.0,
+                3.0
+              ]
+            },
+            "east": {
+              "texture": "#wood",
+              "uv": [
+                0.0,
+                0.0,
+                0.5,
+                3.0
+              ]
+            },
+            "south": {
+              "texture": "#wood",
+              "uv": [
+                0.0,
+                0.0,
+                1.0,
+                3.0
+              ]
+            },
+            "west": {
+              "texture": "#wood",
+              "uv": [
+                0.0,
+                0.0,
+                0.5,
+                3.0
+              ]
+            },
+            "up": {
+              "texture": "#wood",
+              "uv": [
+                0.0,
+                0.0,
+                1.0,
+                0.5
+              ]
+            },
+            "down": {
+              "texture": "#wood",
+              "uv": [
+                0.0,
+                0.0,
+                1.0,
+                0.5
+              ]
+            }
+          },
+          "rotationOrigin": [
+            0.0,
+            14.0,
+            0.0
+          ],
+          "scaleX": 1.0,
+          "scaleY": 1.0,
+          "scaleZ": 1.0,
+          "uv": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "uv": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "base washer",
+      "from": [
+        1.0,
+        4.0,
+        1.0
+      ],
+      "to": [
+        15.0,
+        5.0,
+        17.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wood",
+          "uv": [
+            2.0,
+            1.5,
+            16.0,
+            2.5
+          ]
+        },
+        "east": {
+          "texture": "#wood",
+          "uv": [
+            2.0,
+            2.0,
+            18.0,
+            3.0
+          ]
+        },
+        "south": {
+          "texture": "#wood",
+          "uv": [
+            3.5,
+            1.5,
+            17.5,
+            2.5
+          ]
+        },
+        "west": {
+          "texture": "#wood",
+          "uv": [
+            1.5,
+            2.0,
+            17.5,
+            3.0
+          ]
+        },
+        "up": {
+          "texture": "#wood",
+          "uv": [
+            2.5,
+            3.0,
+            16.5,
+            19.0
+          ]
+        },
+        "down": {
+          "texture": "#wood",
+          "uv": [
+            2.5,
+            3.0,
+            16.5,
+            19.0
+          ]
+        }
+      },
+      "rotationOrigin": [
+        1.0,
+        4.0,
+        1.0
+      ],
+      "rotationX": -10.0,
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "children": [
+        {
+          "name": "base washer wall",
+          "from": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "to": [
+            1.0,
+            5.0,
+            16.0
+          ],
+          "faces": {
+            "north": {
+              "texture": "#wood",
+              "uv": [
+                0.0,
+                0.0,
+                1.0,
+                4.0
+              ]
+            },
+            "east": {
+              "texture": "#wood",
+              "uv": [
+                0.0,
+                2.5,
+                16.0,
+                6.5
+              ]
+            },
+            "south": {
+              "texture": "#wood",
+              "uv": [
+                0.0,
+                0.0,
+                1.0,
+                4.0
+              ]
+            },
+            "west": {
+              "texture": "#wood",
+              "uv": [
+                1.5,
+                5.5,
+                17.5,
+                9.5
+              ]
+            },
+            "up": {
+              "texture": "#wood",
+              "uv": [
+                0.0,
+                0.0,
+                1.0,
+                16.0
+              ]
+            },
+            "down": {
+              "texture": "#wood",
+              "uv": [
+                0.0,
+                0.0,
+                1.0,
+                16.0
+              ]
+            }
+          },
+          "rotationOrigin": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "scaleX": 1.0,
+          "scaleY": 1.0,
+          "scaleZ": 1.0,
+          "uv": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "base washer wall2",
+          "from": [
+            13.0,
+            1.0,
+            0.0
+          ],
+          "to": [
+            14.0,
+            5.0,
+            16.0
+          ],
+          "faces": {
+            "north": {
+              "texture": "#wood",
+              "uv": [
+                0.0,
+                0.0,
+                1.0,
+                4.0
+              ]
+            },
+            "east": {
+              "texture": "#wood",
+              "uv": [
+                1.0,
+                4.5,
+                17.0,
+                8.5
+              ]
+            },
+            "south": {
+              "texture": "#wood",
+              "uv": [
+                0.0,
+                0.0,
+                1.0,
+                4.0
+              ]
+            },
+            "west": {
+              "texture": "#wood",
+              "uv": [
+                1.0,
+                3.0,
+                17.0,
+                7.0
+              ]
+            },
+            "up": {
+              "texture": "#wood",
+              "uv": [
+                0.0,
+                0.0,
+                1.0,
+                16.0
+              ]
+            },
+            "down": {
+              "texture": "#wood",
+              "uv": [
+                0.0,
+                0.0,
+                1.0,
+                16.0
+              ]
+            }
+          },
+          "rotationOrigin": [
+            13.0,
+            1.0,
+            0.0
+          ],
+          "scaleX": 1.0,
+          "scaleY": 1.0,
+          "scaleZ": 1.0,
+          "uv": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "base washer wall3",
+          "from": [
+            1.0,
+            1.0,
+            15.0
+          ],
+          "to": [
+            13.0,
+            5.0,
+            16.0
+          ],
+          "faces": {
+            "north": {
+              "texture": "#wood",
+              "uv": [
+                1.5,
+                1.0,
+                13.5,
+                5.0
+              ]
+            },
+            "east": {
+              "texture": "#wood",
+              "uv": [
+                0.0,
+                0.0,
+                1.0,
+                4.0
+              ]
+            },
+            "south": {
+              "texture": "#wood",
+              "uv": [
+                2.5,
+                1.5,
+                14.5,
+                5.5
+              ]
+            },
+            "west": {
+              "texture": "#wood",
+              "uv": [
+                0.0,
+                0.0,
+                1.0,
+                4.0
+              ]
+            },
+            "up": {
+              "texture": "#wood",
+              "uv": [
+                0.0,
+                0.0,
+                12.0,
+                1.0
+              ]
+            },
+            "down": {
+              "texture": "#wood",
+              "uv": [
+                0.0,
+                0.0,
+                12.0,
+                1.0
+              ]
+            }
+          },
+          "rotationOrigin": [
+            1.0,
+            1.0,
+            15.0
+          ],
+          "scaleX": 1.0,
+          "scaleY": 1.0,
+          "scaleZ": 1.0,
+          "uv": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "base washer wall front",
+          "from": [
+            1.0,
+            1.0,
+            0.0
+          ],
+          "to": [
+            5.0,
+            5.0,
+            1.0
+          ],
+          "faces": {
+            "north": {
+              "texture": "#wood",
+              "uv": [
+                2.5,
+                1.0,
+                6.5,
+                5.0
+              ]
+            },
+            "east": {
+              "texture": "#wood",
+              "uv": [
+                0.0,
+                0.0,
+                1.0,
+                4.0
+              ]
+            },
+            "south": {
+              "texture": "#wood",
+              "uv": [
+                0.5,
+                4.5,
+                4.5,
+                8.5
+              ]
+            },
+            "west": {
+              "texture": "#wood",
+              "uv": [
+                0.0,
+                0.0,
+                1.0,
+                4.0
+              ]
+            },
+            "up": {
+              "texture": "#wood",
+              "uv": [
+                2.0,
+                1.0,
+                6.0,
+                2.0
+              ]
+            },
+            "down": {
+              "texture": "#wood",
+              "uv": [
+                0.0,
+                0.0,
+                4.0,
+                1.0
+              ]
+            }
+          },
+          "rotationOrigin": [
+            1.0,
+            1.0,
+            0.0
+          ],
+          "scaleX": 1.0,
+          "scaleY": 1.0,
+          "scaleZ": 1.0,
+          "children": [
+            {
+              "name": "base washer wall front2",
+              "from": [
+                8.0,
+                0.0,
+                0.0
+              ],
+              "to": [
+                12.0,
+                4.0,
+                1.0
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#wood",
+                  "uv": [
+                    2.0,
+                    1.5,
+                    6.0,
+                    5.5
+                  ]
+                },
+                "east": {
+                  "texture": "#wood",
+                  "uv": [
+                    0.0,
+                    0.0,
+                    1.0,
+                    4.0
+                  ]
+                },
+                "south": {
+                  "texture": "#wood",
+                  "uv": [
+                    0.0,
+                    0.0,
+                    4.0,
+                    4.0
+                  ]
+                },
+                "west": {
+                  "texture": "#wood",
+                  "uv": [
+                    0.0,
+                    0.0,
+                    1.0,
+                    4.0
+                  ]
+                },
+                "up": {
+                  "texture": "#wood",
+                  "uv": [
+                    3.5,
+                    1.5,
+                    7.5,
+                    2.5
+                  ]
+                },
+                "down": {
+                  "texture": "#wood",
+                  "uv": [
+                    0.0,
+                    0.0,
+                    4.0,
+                    1.0
+                  ]
+                }
+              },
+              "rotationOrigin": [
+                8.0,
+                0.0,
+                0.0
+              ],
+              "scaleX": 1.0,
+              "scaleY": 1.0,
+              "scaleZ": 1.0,
+              "uv": [
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "name": "base washer wall front3",
+              "from": [
+                4.0,
+                1.0,
+                0.0
+              ],
+              "to": [
+                8.0,
+                4.0,
+                1.0
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#wood",
+                  "uv": [
+                    1.0,
+                    1.0,
+                    5.0,
+                    4.0
+                  ]
+                },
+                "east": {
+                  "texture": "#wood",
+                  "uv": [
+                    0.0,
+                    0.0,
+                    1.0,
+                    3.0
+                  ]
+                },
+                "south": {
+                  "texture": "#wood",
+                  "uv": [
+                    0.0,
+                    0.0,
+                    4.0,
+                    3.0
+                  ]
+                },
+                "west": {
+                  "texture": "#wood",
+                  "uv": [
+                    0.0,
+                    0.0,
+                    1.0,
+                    3.0
+                  ]
+                },
+                "up": {
+                  "texture": "#wood",
+                  "uv": [
+                    2.5,
+                    1.5,
+                    6.5,
+                    2.5
+                  ]
+                },
+                "down": {
+                  "texture": "#wood",
+                  "uv": [
+                    0.0,
+                    0.0,
+                    4.0,
+                    1.0
+                  ]
+                }
+              },
+              "rotationOrigin": [
+                4.0,
+                1.0,
+                0.0
+              ],
+              "scaleX": 1.0,
+              "scaleY": 1.0,
+              "scaleZ": 1.0,
+              "uv": [
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "uv": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "base washer grid",
+          "from": [
+            1.0,
+            1.0,
+            2.0
+          ],
+          "to": [
+            13.0,
+            1.5,
+            2.5
+          ],
+          "faces": {
+            "north": {
+              "texture": "#metal",
+              "uv": [
+                0.0,
+                0.0,
+                12.0,
+                0.5
+              ]
+            },
+            "east": {
+              "texture": "#metal",
+              "uv": [
+                0.0,
+                0.0,
+                0.5,
+                0.5
+              ]
+            },
+            "south": {
+              "texture": "#metal",
+              "uv": [
+                0.0,
+                0.0,
+                12.0,
+                0.5
+              ]
+            },
+            "west": {
+              "texture": "#metal",
+              "uv": [
+                0.0,
+                0.0,
+                0.5,
+                0.5
+              ]
+            },
+            "up": {
+              "texture": "#metal",
+              "uv": [
+                0.0,
+                0.0,
+                12.0,
+                0.5
+              ]
+            },
+            "down": {
+              "texture": "#metal",
+              "uv": [
+                0.0,
+                0.0,
+                12.0,
+                0.5
+              ]
+            }
+          },
+          "rotationOrigin": [
+            1.0,
+            1.0,
+            2.0
+          ],
+          "scaleX": 1.0,
+          "scaleY": 1.0,
+          "scaleZ": 1.0,
+          "uv": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "base washer grid2",
+          "from": [
+            1.0,
+            1.0,
+            4.0
+          ],
+          "to": [
+            13.0,
+            1.5,
+            4.5
+          ],
+          "faces": {
+            "north": {
+              "texture": "#metal",
+              "uv": [
+                0.0,
+                0.0,
+                12.0,
+                0.5
+              ]
+            },
+            "east": {
+              "texture": "#metal",
+              "uv": [
+                0.0,
+                0.0,
+                0.5,
+                0.5
+              ]
+            },
+            "south": {
+              "texture": "#metal",
+              "uv": [
+                0.0,
+                0.0,
+                12.0,
+                0.5
+              ]
+            },
+            "west": {
+              "texture": "#metal",
+              "uv": [
+                0.0,
+                0.0,
+                0.5,
+                0.5
+              ]
+            },
+            "up": {
+              "texture": "#metal",
+              "uv": [
+                0.0,
+                0.0,
+                12.0,
+                0.5
+              ]
+            },
+            "down": {
+              "texture": "#metal",
+              "uv": [
+                0.0,
+                0.0,
+                12.0,
+                0.5
+              ]
+            }
+          },
+          "rotationOrigin": [
+            1.0,
+            1.0,
+            4.0
+          ],
+          "scaleX": 1.0,
+          "scaleY": 1.0,
+          "scaleZ": 1.0,
+          "uv": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "base washer grid3",
+          "from": [
+            1.0,
+            1.0,
+            6.0
+          ],
+          "to": [
+            13.0,
+            1.5,
+            6.5
+          ],
+          "faces": {
+            "north": {
+              "texture": "#metal",
+              "uv": [
+                0.0,
+                0.0,
+                12.0,
+                0.5
+              ]
+            },
+            "east": {
+              "texture": "#metal",
+              "uv": [
+                0.0,
+                0.0,
+                0.5,
+                0.5
+              ]
+            },
+            "south": {
+              "texture": "#metal",
+              "uv": [
+                0.0,
+                0.0,
+                12.0,
+                0.5
+              ]
+            },
+            "west": {
+              "texture": "#metal",
+              "uv": [
+                0.0,
+                0.0,
+                0.5,
+                0.5
+              ]
+            },
+            "up": {
+              "texture": "#metal",
+              "uv": [
+                0.0,
+                0.0,
+                12.0,
+                0.5
+              ]
+            },
+            "down": {
+              "texture": "#metal",
+              "uv": [
+                0.0,
+                0.0,
+                12.0,
+                0.5
+              ]
+            }
+          },
+          "rotationOrigin": [
+            1.0,
+            1.0,
+            6.0
+          ],
+          "scaleX": 1.0,
+          "scaleY": 1.0,
+          "scaleZ": 1.0,
+          "uv": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "base washer grid4",
+          "from": [
+            1.0,
+            1.0,
+            8.0
+          ],
+          "to": [
+            13.0,
+            1.5,
+            8.5
+          ],
+          "faces": {
+            "north": {
+              "texture": "#metal",
+              "uv": [
+                0.0,
+                0.0,
+                12.0,
+                0.5
+              ]
+            },
+            "east": {
+              "texture": "#metal",
+              "uv": [
+                0.0,
+                0.0,
+                0.5,
+                0.5
+              ]
+            },
+            "south": {
+              "texture": "#metal",
+              "uv": [
+                0.0,
+                0.0,
+                12.0,
+                0.5
+              ]
+            },
+            "west": {
+              "texture": "#metal",
+              "uv": [
+                0.0,
+                0.0,
+                0.5,
+                0.5
+              ]
+            },
+            "up": {
+              "texture": "#metal",
+              "uv": [
+                0.0,
+                0.0,
+                12.0,
+                0.5
+              ]
+            },
+            "down": {
+              "texture": "#metal",
+              "uv": [
+                0.0,
+                0.0,
+                12.0,
+                0.5
+              ]
+            }
+          },
+          "rotationOrigin": [
+            1.0,
+            1.0,
+            8.0
+          ],
+          "scaleX": 1.0,
+          "scaleY": 1.0,
+          "scaleZ": 1.0,
+          "uv": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "base washer grid5",
+          "from": [
+            1.0,
+            1.0,
+            10.0
+          ],
+          "to": [
+            13.0,
+            1.5,
+            10.5
+          ],
+          "faces": {
+            "north": {
+              "texture": "#metal",
+              "uv": [
+                0.0,
+                0.0,
+                12.0,
+                0.5
+              ]
+            },
+            "east": {
+              "texture": "#metal",
+              "uv": [
+                0.0,
+                0.0,
+                0.5,
+                0.5
+              ]
+            },
+            "south": {
+              "texture": "#metal",
+              "uv": [
+                0.0,
+                0.0,
+                12.0,
+                0.5
+              ]
+            },
+            "west": {
+              "texture": "#metal",
+              "uv": [
+                0.0,
+                0.0,
+                0.5,
+                0.5
+              ]
+            },
+            "up": {
+              "texture": "#metal",
+              "uv": [
+                0.0,
+                0.0,
+                12.0,
+                0.5
+              ]
+            },
+            "down": {
+              "texture": "#metal",
+              "uv": [
+                0.0,
+                0.0,
+                12.0,
+                0.5
+              ]
+            }
+          },
+          "rotationOrigin": [
+            1.0,
+            1.0,
+            10.0
+          ],
+          "scaleX": 1.0,
+          "scaleY": 1.0,
+          "scaleZ": 1.0,
+          "uv": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "base washer grid6",
+          "from": [
+            1.0,
+            1.0,
+            12.0
+          ],
+          "to": [
+            13.0,
+            1.5,
+            12.5
+          ],
+          "faces": {
+            "north": {
+              "texture": "#metal",
+              "uv": [
+                0.0,
+                0.0,
+                12.0,
+                0.5
+              ]
+            },
+            "east": {
+              "texture": "#metal",
+              "uv": [
+                0.0,
+                0.0,
+                0.5,
+                0.5
+              ]
+            },
+            "south": {
+              "texture": "#metal",
+              "uv": [
+                0.0,
+                0.0,
+                12.0,
+                0.5
+              ]
+            },
+            "west": {
+              "texture": "#metal",
+              "uv": [
+                0.0,
+                0.0,
+                0.5,
+                0.5
+              ]
+            },
+            "up": {
+              "texture": "#metal",
+              "uv": [
+                0.0,
+                0.0,
+                12.0,
+                0.5
+              ]
+            },
+            "down": {
+              "texture": "#metal",
+              "uv": [
+                0.0,
+                0.0,
+                12.0,
+                0.5
+              ]
+            }
+          },
+          "rotationOrigin": [
+            1.0,
+            1.0,
+            12.0
+          ],
+          "scaleX": 1.0,
+          "scaleY": 1.0,
+          "scaleZ": 1.0,
+          "uv": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "recup water",
+          "from": [
+            5.0,
+            1.1584587097167969,
+            -0.8111589550971985
+          ],
+          "to": [
+            5.100000001490116,
+            2.158458709716797,
+            0.1888410449028015
+          ],
+          "faces": {
+            "north": {
+              "texture": "#metal",
+              "uv": [
+                0.0,
+                0.0,
+                0.5,
+                1.0
+              ]
+            },
+            "east": {
+              "texture": "#metal",
+              "uv": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ]
+            },
+            "south": {
+              "texture": "#metal",
+              "uv": [
+                0.0,
+                0.0,
+                0.5,
+                1.0
+              ]
+            },
+            "west": {
+              "texture": "#metal",
+              "uv": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ]
+            },
+            "up": {
+              "texture": "#metal",
+              "uv": [
+                0.0,
+                0.0,
+                0.5,
+                1.0
+              ]
+            },
+            "down": {
+              "texture": "#metal",
+              "uv": [
+                0.0,
+                0.0,
+                0.5,
+                1.0
+              ]
+            }
+          },
+          "rotationOrigin": [
+            5.0,
+            1.158456802368164,
+            -0.8111591339111328
+          ],
+          "rotationX": 9.999999046325684,
+          "scaleX": 1.0,
+          "scaleY": 1.0,
+          "scaleZ": 1.0,
+          "children": [
+            {
+              "name": "Recup water",
+              "from": [
+                4.0,
+                0.0,
+                0.0
+              ],
+              "to": [
+                3.899999998509884,
+                1.0,
+                1.0
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#metal",
+                  "uv": [
+                    0.0,
+                    0.0,
+                    0.5,
+                    1.0
+                  ]
+                },
+                "east": {
+                  "texture": "#metal",
+                  "uv": [
+                    0.0,
+                    0.0,
+                    1.0,
+                    1.0
+                  ]
+                },
+                "south": {
+                  "texture": "#metal",
+                  "uv": [
+                    0.0,
+                    0.0,
+                    0.5,
+                    1.0
+                  ]
+                },
+                "west": {
+                  "texture": "#metal",
+                  "uv": [
+                    0.0,
+                    0.0,
+                    1.0,
+                    1.0
+                  ]
+                },
+                "up": {
+                  "texture": "#metal",
+                  "uv": [
+                    0.0,
+                    0.0,
+                    0.5,
+                    1.0
+                  ]
+                },
+                "down": {
+                  "texture": "#metal",
+                  "uv": [
+                    0.0,
+                    0.0,
+                    0.5,
+                    1.0
+                  ]
+                }
+              },
+              "rotationOrigin": [
+                4.0,
+                0.0,
+                0.0
+              ],
+              "scaleX": 1.0,
+              "scaleY": 1.0,
+              "scaleZ": 1.0,
+              "uv": [
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "name": "Recup water2",
+              "from": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "to": [
+                4.0,
+                -0.10000000149011612,
+                1.0
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#metal",
+                  "uv": [
+                    0.0,
+                    0.0,
+                    4.0,
+                    0.5
+                  ]
+                },
+                "east": {
+                  "texture": "#metal",
+                  "uv": [
+                    0.0,
+                    0.0,
+                    1.0,
+                    0.5
+                  ]
+                },
+                "south": {
+                  "texture": "#metal",
+                  "uv": [
+                    0.0,
+                    0.0,
+                    4.0,
+                    0.5
+                  ]
+                },
+                "west": {
+                  "texture": "#metal",
+                  "uv": [
+                    0.0,
+                    0.0,
+                    1.0,
+                    0.5
+                  ]
+                },
+                "up": {
+                  "texture": "#metal",
+                  "uv": [
+                    0.0,
+                    0.0,
+                    4.0,
+                    1.0
+                  ]
+                },
+                "down": {
+                  "texture": "#metal",
+                  "uv": [
+                    0.0,
+                    0.0,
+                    4.0,
+                    1.0
+                  ]
+                }
+              },
+              "rotationOrigin": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scaleX": 1.0,
+              "scaleY": 1.0,
+              "scaleZ": 1.0,
+              "uv": [
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "name": "Recup water3",
+              "from": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "to": [
+                4.0,
+                1.1000000014901161,
+                1.0
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#metal",
+                  "uv": [
+                    0.0,
+                    0.0,
+                    4.0,
+                    0.5
+                  ]
+                },
+                "east": {
+                  "texture": "#metal",
+                  "uv": [
+                    0.0,
+                    0.0,
+                    1.0,
+                    0.5
+                  ]
+                },
+                "south": {
+                  "texture": "#metal",
+                  "uv": [
+                    0.0,
+                    0.0,
+                    4.0,
+                    0.5
+                  ]
+                },
+                "west": {
+                  "texture": "#metal",
+                  "uv": [
+                    0.0,
+                    0.0,
+                    1.0,
+                    0.5
+                  ]
+                },
+                "up": {
+                  "texture": "#metal",
+                  "uv": [
+                    0.0,
+                    0.0,
+                    4.0,
+                    1.0
+                  ]
+                },
+                "down": {
+                  "texture": "#metal",
+                  "uv": [
+                    0.0,
+                    0.0,
+                    4.0,
+                    1.0
+                  ]
+                }
+              },
+              "rotationOrigin": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "scaleX": 1.0,
+              "scaleY": 1.0,
+              "scaleZ": 1.0,
+              "uv": [
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "uv": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "uv": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Joins",
+      "from": [
+        0.0,
+        11.0,
+        15.5
+      ],
+      "to": [
+        1.0,
+        11.75,
+        15.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#metal",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            0.5
+          ]
+        },
+        "east": {
+          "texture": "#metal",
+          "uv": [
+            0.0,
+            0.0,
+            0.5,
+            0.5
+          ]
+        },
+        "south": {
+          "texture": "#metal",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            0.5
+          ]
+        },
+        "west": {
+          "texture": "#metal",
+          "uv": [
+            0.0,
+            0.0,
+            0.5,
+            0.5
+          ]
+        },
+        "up": {
+          "texture": "#metal",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            0.5
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            0.5
+          ]
+        }
+      },
+      "rotationOrigin": [
+        0.0,
+        11.0,
+        15.0
+      ],
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "children": [
+        {
+          "name": "Joins2",
+          "from": [
+            15.0,
+            0.0,
+            0.0
+          ],
+          "to": [
+            16.0,
+            0.75,
+            0.25
+          ],
+          "faces": {
+            "north": {
+              "texture": "#metal",
+              "uv": [
+                0.0,
+                0.0,
+                1.0,
+                0.5
+              ]
+            },
+            "east": {
+              "texture": "#metal",
+              "uv": [
+                0.0,
+                0.0,
+                0.5,
+                0.5
+              ]
+            },
+            "south": {
+              "texture": "#metal",
+              "uv": [
+                0.0,
+                0.0,
+                1.0,
+                0.5
+              ]
+            },
+            "west": {
+              "texture": "#metal",
+              "uv": [
+                0.0,
+                0.0,
+                0.5,
+                0.5
+              ]
+            },
+            "up": {
+              "texture": "#metal",
+              "uv": [
+                0.0,
+                0.0,
+                1.0,
+                0.5
+              ]
+            },
+            "down": {
+              "texture": "#metal",
+              "uv": [
+                0.0,
+                0.0,
+                1.0,
+                0.5
+              ]
+            }
+          },
+          "rotationOrigin": [
+            15.0,
+            0.0,
+            0.0
+          ],
+          "scaleX": 1.0,
+          "scaleY": 1.0,
+          "scaleZ": 1.0,
+          "uv": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "uv": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Entr\u00e9e mechanique",
+      "from": [
+        -1.0,
+        6.0,
+        6.0
+      ],
+      "to": [
+        1.0,
+        11.0,
+        11.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wood",
+          "uv": [
+            2.0,
+            2.5,
+            4.0,
+            7.5
+          ]
+        },
+        "east": {
+          "texture": "#wood",
+          "uv": [
+            3.0,
+            2.5,
+            8.0,
+            7.5
+          ]
+        },
+        "south": {
+          "texture": "#wood",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            5.0
+          ]
+        },
+        "west": {
+          "texture": "#wood",
+          "uv": [
+            2.5,
+            2.0,
+            7.5,
+            7.0
+          ]
+        },
+        "up": {
+          "texture": "#wood",
+          "uv": [
+            1.0,
+            1.5,
+            3.0,
+            6.5
+          ]
+        },
+        "down": {
+          "texture": "#wood",
+          "uv": [
+            1.5,
+            0.5,
+            3.5,
+            5.5
+          ]
+        }
+      },
+      "rotationOrigin": [
+        -1.0,
+        6.0,
+        6.0
+      ],
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "children": [
+        {
+          "name": "Shaker join",
+          "from": [
+            1.0,
+            -1.0,
+            2.0
+          ],
+          "to": [
+            1.5,
+            0.0,
+            3.0
+          ],
+          "faces": {
+            "north": {
+              "texture": "#metal",
+              "uv": [
+                0.0,
+                0.0,
+                0.5,
+                1.0
+              ]
+            },
+            "east": {
+              "texture": "#metal",
+              "uv": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ]
+            },
+            "south": {
+              "texture": "#metal",
+              "uv": [
+                0.0,
+                0.0,
+                0.5,
+                1.0
+              ]
+            },
+            "west": {
+              "texture": "#metal",
+              "uv": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ]
+            },
+            "up": {
+              "texture": "#metal",
+              "uv": [
+                0.0,
+                0.0,
+                0.5,
+                1.0
+              ]
+            },
+            "down": {
+              "texture": "#metal",
+              "uv": [
+                0.0,
+                0.0,
+                0.5,
+                1.0
+              ]
+            }
+          },
+          "rotationOrigin": [
+            1.0,
+            -1.0,
+            2.0
+          ],
+          "scaleX": 1.0,
+          "scaleY": 1.0,
+          "scaleZ": 1.0,
+          "children": [
+            {
+              "name": "Shaker bar",
+              "from": [
+                -2.0,
+                -1.0,
+                0.0
+              ],
+              "to": [
+                8.0,
+                0.0,
+                1.0
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#metal",
+                  "uv": [
+                    0.0,
+                    0.0,
+                    10.0,
+                    1.0
+                  ]
+                },
+                "east": {
+                  "texture": "#metal",
+                  "uv": [
+                    0.0,
+                    0.0,
+                    1.0,
+                    1.0
+                  ]
+                },
+                "south": {
+                  "texture": "#metal",
+                  "uv": [
+                    0.0,
+                    0.0,
+                    10.0,
+                    1.0
+                  ]
+                },
+                "west": {
+                  "texture": "#metal",
+                  "uv": [
+                    0.0,
+                    0.0,
+                    1.0,
+                    1.0
+                  ]
+                },
+                "up": {
+                  "texture": "#metal",
+                  "uv": [
+                    0.0,
+                    0.0,
+                    10.0,
+                    1.0
+                  ]
+                },
+                "down": {
+                  "texture": "#metal",
+                  "uv": [
+                    0.0,
+                    0.0,
+                    10.0,
+                    1.0
+                  ]
+                }
+              },
+              "rotationOrigin": [
+                -2.0,
+                -1.0,
+                0.0
+              ],
+              "scaleX": 1.0,
+              "scaleY": 1.0,
+              "scaleZ": 1.0,
+              "children": [],
+              "uv": [
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "name": "Shakerbar mechanisme",
+              "from": [
+                -2.0,
+                0.0,
+                0.0
+              ],
+              "to": [
+                -1.5,
+                1.0,
+                1.0
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#wood",
+                  "uv": [
+                    0.0,
+                    0.0,
+                    0.5,
+                    1.0
+                  ]
+                },
+                "east": {
+                  "texture": "#wood",
+                  "uv": [
+                    0.0,
+                    0.0,
+                    1.0,
+                    1.0
+                  ]
+                },
+                "south": {
+                  "texture": "#wood",
+                  "uv": [
+                    0.0,
+                    0.0,
+                    0.5,
+                    1.0
+                  ]
+                },
+                "west": {
+                  "texture": "#wood",
+                  "uv": [
+                    0.0,
+                    0.0,
+                    1.0,
+                    1.0
+                  ]
+                },
+                "up": {
+                  "texture": "#wood",
+                  "uv": [
+                    0.0,
+                    0.0,
+                    0.5,
+                    1.0
+                  ]
+                },
+                "down": {
+                  "texture": "#wood",
+                  "uv": [
+                    0.0,
+                    0.0,
+                    0.5,
+                    1.0
+                  ]
+                }
+              },
+              "rotationOrigin": [
+                -2.0,
+                0.0,
+                0.0
+              ],
+              "scaleX": 1.0,
+              "scaleY": 1.0,
+              "scaleZ": 1.0,
+              "uv": [
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "uv": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "Soutien",
+          "from": [
+            2.0,
+            2.0,
+            -4.0
+          ],
+          "to": [
+            1.25,
+            3.0,
+            0.0
+          ],
+          "faces": {
+            "north": {
+              "texture": "#wood",
+              "uv": [
+                0.0,
+                0.0,
+                0.5,
+                1.0
+              ]
+            },
+            "east": {
+              "texture": "#wood",
+              "uv": [
+                2.0,
+                2.5,
+                6.0,
+                3.5
+              ]
+            },
+            "south": {
+              "texture": "#wood",
+              "uv": [
+                0.0,
+                0.0,
+                0.5,
+                1.0
+              ]
+            },
+            "west": {
+              "texture": "#wood",
+              "uv": [
+                4.5,
+                2.0,
+                8.5,
+                3.0
+              ]
+            },
+            "up": {
+              "texture": "#wood",
+              "uv": [
+                0.0,
+                0.0,
+                0.5,
+                4.0
+              ]
+            },
+            "down": {
+              "texture": "#wood",
+              "uv": [
+                0.0,
+                0.0,
+                0.5,
+                4.0
+              ]
+            }
+          },
+          "rotationOrigin": [
+            2.0,
+            2.0,
+            -4.0
+          ],
+          "scaleX": 1.0,
+          "scaleY": 1.0,
+          "scaleZ": 1.0,
+          "children": [],
+          "uv": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "Soutien1",
+          "from": [
+            2.0,
+            2.0,
+            5.0
+          ],
+          "to": [
+            1.25,
+            3.0,
+            9.0
+          ],
+          "faces": {
+            "north": {
+              "texture": "#wood",
+              "uv": [
+                0.0,
+                0.0,
+                0.5,
+                1.0
+              ]
+            },
+            "east": {
+              "texture": "#wood",
+              "uv": [
+                2.0,
+                1.0,
+                6.0,
+                2.0
+              ]
+            },
+            "south": {
+              "texture": "#wood",
+              "uv": [
+                0.0,
+                0.0,
+                0.5,
+                1.0
+              ]
+            },
+            "west": {
+              "texture": "#wood",
+              "uv": [
+                5.0,
+                1.5,
+                9.0,
+                2.5
+              ]
+            },
+            "up": {
+              "texture": "#wood",
+              "uv": [
+                0.0,
+                0.0,
+                0.5,
+                4.0
+              ]
+            },
+            "down": {
+              "texture": "#wood",
+              "uv": [
+                0.0,
+                0.0,
+                0.5,
+                4.0
+              ]
+            }
+          },
+          "rotationOrigin": [
+            2.0,
+            2.0,
+            5.0
+          ],
+          "scaleX": 1.0,
+          "scaleY": 1.0,
+          "scaleZ": 1.0,
+          "children": [],
+          "uv": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "uv": [
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "animations": [
+    {
+      "quantityframes": 30,
+      "name": "In use",
+      "code": "anim1",
+      "keyframes": [
+        {
+          "frame": 0,
+          "elements": {
+            "base washer": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 0.0
+            },
+            "Shaker join": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 0.0
+            }
+          }
+        },
+        {
+          "frame": 2,
+          "elements": {
+            "base washer": {
+              "offsetX": 0.0,
+              "offsetY": 0.25,
+              "offsetZ": 0.0
+            },
+            "Shaker join": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 7.0
+            }
+          }
+        },
+        {
+          "frame": 4,
+          "elements": {
+            "base washer": {
+              "offsetX": 0.0,
+              "offsetY": -0.25,
+              "offsetZ": 0.0
+            },
+            "Shaker join": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": -1.5
+            }
+          }
+        },
+        {
+          "frame": 6,
+          "elements": {
+            "base washer": {
+              "offsetX": 0.0,
+              "offsetY": -0.25,
+              "offsetZ": 0.0
+            },
+            "Shaker join": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": -1.3849999904632568
+            }
+          }
+        },
+        {
+          "frame": 8,
+          "elements": {
+            "base washer": {
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "Shaker join": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 0.7300000190734863
+            }
+          }
+        },
+        {
+          "frame": 10,
+          "elements": {
+            "base washer": {
+              "offsetX": 0.0,
+              "offsetY": 0.25,
+              "offsetZ": 0.0
+            },
+            "Shaker join": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 4.664000034332275
+            }
+          }
+        },
+        {
+          "frame": 12,
+          "elements": {
+            "base washer": {
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "Shaker join": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 0.1979999989271164
+            }
+          }
+        },
+        {
+          "frame": 14,
+          "elements": {
+            "base washer": {
+              "offsetX": 0.0,
+              "offsetY": -0.25,
+              "offsetZ": 0.0
+            },
+            "Shaker join": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": -0.8240000009536743
+            }
+          }
+        },
+        {
+          "frame": 16,
+          "elements": {
+            "base washer": {
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "Shaker join": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 0.27900001406669617
+            }
+          }
+        },
+        {
+          "frame": 18,
+          "elements": {
+            "base washer": {
+              "offsetX": 0.0,
+              "offsetY": 0.25,
+              "offsetZ": 0.0
+            },
+            "Shaker join": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 4.238999843597412
+            }
+          }
+        },
+        {
+          "frame": 20,
+          "elements": {
+            "base washer": {
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "Shaker join": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 1.5329999923706055
+            }
+          }
+        },
+        {
+          "frame": 22,
+          "elements": {
+            "base washer": {
+              "offsetX": 0.0,
+              "offsetY": -0.25,
+              "offsetZ": 0.0
+            },
+            "Shaker join": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": -1.7740000486373901
+            }
+          }
+        },
+        {
+          "frame": 24,
+          "elements": {
+            "base washer": {
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "Shaker join": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 1.6690000295639038
+            }
+          }
+        },
+        {
+          "frame": 26,
+          "elements": {
+            "base washer": {
+              "offsetX": 0.0,
+              "offsetY": 0.25,
+              "offsetZ": 0.0
+            },
+            "Shaker join": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 3.11299991607666
+            }
+          }
+        },
+        {
+          "frame": 28,
+          "elements": {
+            "base washer": {
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "Shaker join": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 0.5569999814033508
+            }
+          }
+        },
+        {
+          "frame": 29,
+          "elements": {
+            "base washer": {
+              "offsetX": 0.0,
+              "offsetY": -0.15000000596046448,
+              "offsetZ": 0.0
+            }
+          }
+        }
+      ],
+      "onActivityStopped": "Rewind"
+    }
+  ]
+}

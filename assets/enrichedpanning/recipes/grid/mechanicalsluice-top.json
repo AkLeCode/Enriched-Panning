@@ -1,0 +1,44 @@
+{
+	// N/G share "name": "metal" so both must be the same metal - restricted to iron and up (user request).
+	// P uses its own "name": "wood", restricted to a "sturdy" subset (user-picked, no vanilla precedent
+	// for a beam-hardness list). H (hammer) is a tool, not consumed - matches ANY tagged tool-hammer item,
+	// costs 4 durability.
+	"ingredientPattern": "P_P,PGP,NHN",
+	"width": 3,
+	"height": 3,
+	"ingredients": {
+		"P": {
+			"type": "item",
+			"code": "game:plank-*",
+			"quantity": 4,
+			"name": "wood",
+			"allowedVariants": ["oak", "maple", "kapok", "redwood", "ebony", "walnut", "purpleheart"]
+		},
+		"G": {
+			"type": "item",
+			"code": "enrichedpanning:mesh-screen-*",
+			"quantity": 1,
+			"name": "metal",
+			"allowedVariants": ["iron", "meteoriciron", "steel"]
+		},
+		"N": {
+			"type": "item",
+			"code": "game:metalnailsandstrips-*",
+			"quantity": 2,
+			"name": "metal",
+			"allowedVariants": ["iron", "meteoriciron", "steel"]
+		},
+		"H": {
+			"type": "item",
+			"tags": ["tool-hammer"],
+			"isTool": true,
+			"toolDurabilityCost": 4
+		}
+	},
+	"name": "Mechanical sluice top",
+	"output": {
+		"type": "item",
+		"code": "enrichedpanning:mechanicalsluice-top",
+		"quantity": 1
+	}
+}

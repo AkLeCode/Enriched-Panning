@@ -1,0 +1,46 @@
+{
+	// Grid confirmed by the user directly (screenshot + explicit lang-key list), row-major top-left to
+	// bottom-right: 2x fireclay tile, 1x forge, then planks filling the rest with one metalplate.
+	// T/F are fixed, non-wildcard ingredients on purpose - "les carreaux ... doivent etre forcement eux,
+	// pas de variante" (the fireclay tile must be exactly this one, matching solder-station.json's own
+	// hardcoded "firebrick" texture) - and "forge" only has the one variant to begin with. P/M are wildcards
+	// like the sluice's own recipe: P matched independently per cell (mixed wood species allowed), M named
+	// "metal" so BlockSolderStation.OnCreatedByCrafting can read back which metal was actually used.
+	// allowedVariants on M is the SAME 23-metal list BlockSluice.KnownMetalPlateTypes used to whitelist
+	// before that check was removed as redundant (Révision 46) - kept here as the enforcement point instead,
+	// so OnCreatedByCrafting doesn't need its own whitelist: only a metal with a real copied ingot texture
+	// can ever reach this recipe's craft-created hook in the first place.
+	"ingredientPattern": "TTF,PPP,PMP",
+	"width": 3,
+	"height": 3,
+	"ingredients": {
+		"T": {
+			"type": "item",
+			"code": "game:claytile-fired-plain-fire"
+		},
+		"F": {
+			"type": "block",
+			"code": "game:forge"
+		},
+		"P": {
+			"type": "item",
+			"code": "game:plank-*"
+		},
+		"M": {
+			"type": "item",
+			"code": "game:metalplate-*",
+			"name": "metal",
+			"allowedVariants": [
+				"bismuth", "bismuthbronze", "blackbronze", "brass", "chromium", "copper", "cupronickel",
+				"electrum", "gold", "iron", "lead", "meteoriciron", "molybdochalkos", "nickel", "platinum",
+				"silver", "stainlesssteel", "steel", "tin", "tinbronze", "titanium", "uranium", "zinc"
+			]
+		}
+	},
+	"name": "Solder station",
+	"output": {
+		"type": "block",
+		"code": "enrichedpanning:solder-station-north",
+		"quantity": 1
+	}
+}

@@ -1,0 +1,8 @@
+[
+	{
+		"op": "add",
+		"path": "/tabConfigs/-",
+		"file": "game:config/creativetabs.json",
+		"value": { "code": "enrichedpanning", "listOrder": 0.95 }
+	}
+]

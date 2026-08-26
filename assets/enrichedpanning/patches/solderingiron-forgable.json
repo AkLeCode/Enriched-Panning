@@ -1,0 +1,17 @@
+[
+	{
+		// Reused by BlockEntitySolderStation's own custom renderer (glow-aware mesh) to position and
+		// orient the soldering iron - NOT by ForgeContentsRenderer's own "forgable" fallback anymore (that
+		// attribute was removed here once the custom renderer took over all of the iron's rendering, since
+		// the fallback can't glow the copper head independently of the wooden handle - see
+		// src/BlockEntitySolderStation.cs). Values already visually confirmed by the user (Révisions 10-17).
+		"op": "add",
+		"path": "/attributes/inForgeTransform",
+		"file": "game:itemtypes/tool/solderingiron.json",
+		"value": {
+			"translation": { "x": -0.0625, "y": 0.09375, "z": 0.28125 },
+			"rotation": { "x": 0, "y": 90, "z": 9 },
+			"origin": { "x": 0.5, "y": 0.5, "z": 0.5 }
+		}
+	}
+]

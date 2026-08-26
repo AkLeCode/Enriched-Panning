@@ -1,0 +1,15 @@
+[
+	{
+		// game:itemtypes/resource/solderbar.json declares no storageFlags at all (both its variants,
+		// solderbar-tin/solderbar-silver, fall back to whatever the engine's own default is) - confirmed
+		// missing the Offhand bit (0x100=256, EnumItemStorageFlags, VintagestoryAPI.dll decompiled) the
+		// same way plain ingots are (see solder-ingot-offhand.json's own history in docs/CONTEXT.md,
+		// superseded by this file once the user clarified the actual off-hand item is the solder BAR, not
+		// the raw ingot). Only 2 variants exist on this itemtype and both need the flag, so a plain
+		// top-level storageFlags add is enough here - no "ByType" needed, unlike the ingot case.
+		"op": "add",
+		"path": "/storageFlags",
+		"file": "game:itemtypes/resource/solderbar.json",
+		"value": 261
+	}
+]

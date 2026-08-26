@@ -1,0 +1,30 @@
+{
+	// Same pattern as mesh-screen.json (the iron recipe) - see that file for the full layout rationale.
+	// JsonItemStack has no wildcard/variant matching (Phase 2's own research), so each metal needs its own
+	// recipe file with an identical pattern block.
+	code: "mesh-screen-tinbronze",
+	ingredient: { type: "item", code: "enrichedpanning:bande-tinbronze" },
+	ingredientQuantity: 1,
+	output: { type: "item", code: "enrichedpanning:mesh-screen-tinbronze" },
+	pattern: {
+		slots: [
+			{ x1: -0.78125, y1: 0.80125, z1: 0.09375, x2: -0.03125, y2: 0.83250, z2: 0.15625, rotateYDeg: 90 },
+			{ x1: -0.78125, y1: 0.80125, z1: 0.46875, x2: -0.03125, y2: 0.83250, z2: 0.53125, rotateYDeg: 90 },
+			{ x1: -0.78125, y1: 0.80125, z1: 0.84375, x2: -0.03125, y2: 0.83250, z2: 0.90625, rotateYDeg: 90 },
+			{ x1: -0.8125, y1: 0.80125, z1: 0.125, x2: -0.75, y2: 0.83250, z2: 0.875, rotateYDeg: 0 },
+			{ x1: -0.4375, y1: 0.80125, z1: 0.125, x2: -0.375, y2: 0.83250, z2: 0.875, rotateYDeg: 0 },
+			{ x1: -0.0625, y1: 0.80125, z1: 0.125, x2: 0.0, y2: 0.83250, z2: 0.875, rotateYDeg: 0 }
+		],
+		junctions: [
+			{ x: -0.78125, y: 0.80125, z: 0.125 },
+			{ x: -0.40625, y: 0.80125, z: 0.125 },
+			{ x: -0.03125, y: 0.80125, z: 0.125 },
+			{ x: -0.78125, y: 0.80125, z: 0.5 },
+			{ x: -0.40625, y: 0.80125, z: 0.5 },
+			{ x: -0.03125, y: 0.80125, z: 0.5 },
+			{ x: -0.78125, y: 0.80125, z: 0.875 },
+			{ x: -0.40625, y: 0.80125, z: 0.875 },
+			{ x: -0.03125, y: 0.80125, z: 0.875 }
+		]
+	}
+}

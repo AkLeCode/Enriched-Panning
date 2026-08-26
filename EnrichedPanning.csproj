@@ -7,7 +7,7 @@
 		<Nullable>disable</Nullable>
 		<LangVersion>latest</LangVersion>
 		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
-		<VSGameDir>C:\Users\merci\AppData\Roaming\Vintagestory</VSGameDir>
+		<VSGameDir>C:\Users\merci\AppData\Roaming\com.atlas.app\games\vintage-story\d94b822c-7671-4824-8587-273eba43e643\app</VSGameDir>
 		<OutputPath>bin\</OutputPath>
 		<EnableDefaultCompileItems>false</EnableDefaultCompileItems>
 		<!-- Keep in sync with modinfo.json's "version" - without this, every build got the .NET default
@@ -16,7 +16,7 @@
 		     when an old copy lingers alongside a new one). This alone won't help if the SAME version is
 		     literally present twice (identical assembly either way) - see EnrichedPanningModSystem.Start
 		     for a log line that at least reports which copy/path actually loaded. -->
-		<Version>1.0.21</Version>
+		<Version>1.1.0</Version>
 	</PropertyGroup>
 
 	<ItemGroup>
@@ -55,6 +55,13 @@
 		</Reference>
 		<Reference Include="Newtonsoft.Json">
 			<HintPath>$(VSGameDir)\Lib\Newtonsoft.Json.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+		<!-- Needed for custom GUI drawing (GuiDialogMechanicalSluice's water gauge/progress bar use
+		     Cairo's Context/ImageSurface/LinearGradient directly, same as vanilla's own barrel/quern
+		     dialogs) - not referenced by any prior file in this mod, so never needed until now. -->
+		<Reference Include="cairo-sharp">
+			<HintPath>$(VSGameDir)\Lib\cairo-sharp.dll</HintPath>
 			<Private>false</Private>
 		</Reference>
 	</ItemGroup>

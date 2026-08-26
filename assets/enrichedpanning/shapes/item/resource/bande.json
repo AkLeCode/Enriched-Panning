@@ -1,0 +1,57 @@
+{
+  "editor": {
+    "backdrops": [],
+    "attachments": []
+  },
+  "textureWidth": 16,
+  "textureHeight": 16,
+  "textureSizes": {
+    "metal": [
+      16,
+      16
+    ]
+  },
+  "textures": {
+    "metal": "block/metal/ingot/{metal}"
+  },
+  "elements": [
+    {
+      "name": "bande_body1",
+      "from":[7.30238664150238,1.2104873955249786,1.5062988847494125],
+      "to":[8.30238664150238,1.7104873955249786,13.506298884749413],
+      "faces": {
+        "north": {
+          "texture": "#metal",
+          "uv":[7.0,7.0,8.0,7.5]
+        },
+        "east": {
+          "texture": "#metal",
+          "uv":[2.0,7.0,14.0,7.5]
+        },
+        "south": {
+          "texture": "#metal",
+          "uv":[7.0,7.0,8.0,7.5]
+        },
+        "west": {
+          "texture": "#metal",
+          "uv":[2.0,7.0,14.0,7.5]
+        },
+        "up": {
+          "texture": "#metal",
+          "uv":[7.0,2.0,8.0,14.0]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv":[7.0,2.0,8.0,14.0]
+        }
+      },
+      "rotationOrigin":[2.3023866415023804,-1.7895126044750214,-0.49370111525058746],
+      "rotationX": 4.0,
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "uv":[0.0,0.0]
+    }
+  ],
+  "animations": []
+}
