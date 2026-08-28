@@ -13,5 +13,16 @@
 			"rotation": { "x": 0, "y": 90, "z": 9 },
 			"origin": { "x": 0.5, "y": 0.5, "z": 0.5 }
 		}
+	},
+	{
+		// Without this, InventoryBase.DropSlotIfHot (fires whenever the iron enters the hotbar - confirmed
+		// by decompiling InventoryPlayerHotbar/ServerSystemInventory) force-drops it and deals fire damage
+		// the moment its temperature exceeds GlobalConstants.TooHotToTouchTemperature (250C) - normal for
+		// this item, since BlockEntitySolderStation.MinSolderTemperature (230C) sits right at that edge and
+		// it's meant to be held by its own insulated wooden handle, not gripped with tongs like a bare ingot.
+		"op": "add",
+		"path": "/attributes/allowHotCrafting",
+		"file": "game:itemtypes/tool/solderingiron.json",
+		"value": true
 	}
 ]

@@ -626,7 +626,12 @@ namespace EnrichedPanning
 			{
 				float u = meshData.Uv[i * 2];
 				float v = meshData.Uv[i * 2 + 1];
-				bool isMetal = metalPos != null && metalPos.ContainsUV(u, v);
+				// ContainsUV only compares raw floats, with no idea which atlas PAGE they're in - if the
+				// shared item atlas ever grows past one page, a wood vertex on a different page can land on
+				// the same u/v as the copper texture purely by coincidence and get misclassified as metal.
+				// Cross-check the face's actual atlas texture id against metalPos's own to rule that out.
+				bool sameAtlasPage = metalPos != null && GetFaceTextureId(meshData, i) == metalPos.atlasTextureId;
+				bool isMetal = sameAtlasPage && metalPos.ContainsUV(u, v);
 				glowSub.Values[i] = isMetal ? (byte)0 : (byte)250;
 			}
 			meshData.CustomBytes = glowSub;
@@ -644,6 +649,22 @@ namespace EnrichedPanning
 			meshData.Rotate(new Vec3f(0.5f, 0f, 0.5f), 0f, be.SideRotationDegrees * GameMath.DEG2RAD, 0f);
 
 			meshRef = capi.Render.UploadMultiTextureMesh(meshData);
+		}
+
+		// TextureIndices is per-FACE (VerticesPerFace vertices share one entry), indexing into TextureIds
+		// (the actual GL atlas texture ids) - falls back to the mesh's only texture if per-face data wasn't
+		// populated (single-texture meshes often skip it entirely).
+		static int GetFaceTextureId(MeshData meshData, int vertexIndex)
+		{
+			if (meshData.TextureIndices != null && meshData.TextureIndices.Length > 0)
+			{
+				int faceIndex = vertexIndex / meshData.VerticesPerFace;
+				if (faceIndex < meshData.TextureIndicesCount)
+				{
+					return meshData.TextureIds[meshData.TextureIndices[faceIndex]];
+				}
+			}
+			return meshData.TextureIds.Length > 0 ? meshData.TextureIds[0] : -1;
 		}
 
 		void DisposeMesh()

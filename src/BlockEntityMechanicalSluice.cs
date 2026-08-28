@@ -478,7 +478,13 @@ namespace EnrichedPanning
 					ShouldLoop = true,
 					Position = Pos.ToVec3f().Add(0.5f, 0.5f, 0.5f),
 					DisposeOnFinish = false,
-					Volume = 1f
+					// Range only steepens OpenAL's falloff curve (AL_MAX_DISTANCE is hardcoded to ~9999 by
+					// the engine, confirmed by decompiling LoadedSoundNative - there's no real hard cutoff),
+					// so the earlier Range 16/Volume 0.6 was still clearly audible dozens of blocks out.
+					// Matched to BlockEntityBloomery's own "machine actively working" ambient sound instead
+					// (Range 8/Volume 0.3, decompiled) rather than guessing further.
+					Range = 8f,
+					Volume = 0.5f
 				});
 				operatingSound.Start();
 			}
