@@ -3,7 +3,7 @@ using Vintagestory.API.Common;
 
 namespace EnrichedPanning
 {
-	// Falls back to a fresh default instance if JSON parsing fails, so the mod keeps running with defaults.
+	// A config that fails to parse falls back to defaults instead of breaking the mod.
 	static class ModConfigLoader
 	{
 		public static T LoadOrCreate<T>(ICoreAPI api, string filename, string fallbackDescription) where T : class, new()

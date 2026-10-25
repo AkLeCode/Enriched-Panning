@@ -8,34 +8,54 @@ using Vintagestory.GameContent;
 
 namespace EnrichedPanning
 {
-	public class BlockEntitySluice : BlockEntity
+	// Hand-off slot for hoppers/chutes: accepts one block only while the ledge is free and a screen is fitted, so nothing queues.
+	class ItemSlotSluiceFeed : ItemSlot
 	{
-		// Manual cycle is 3.4s (BlockPan.OnHeldInteractStop); river mode multiplies it by current strength.
+		readonly System.Func<bool> ledgeCanTakeBlock;
+
+		public ItemSlotSluiceFeed(InventoryBase inventory, System.Func<bool> ledgeCanTakeBlock) : base(inventory)
+		{
+			this.ledgeCanTakeBlock = ledgeCanTakeBlock;
+			MaxSlotStackSize = 1;
+		}
+
+		public override bool CanHold(ItemSlot sourceSlot)
+		{
+			return EnrichedPanningOptions.Current.SluiceAcceptHopperFeeding && ledgeCanTakeBlock()
+				&& sourceSlot?.Itemstack?.Block != null && BlockSluice.IsPannableMaterial(sourceSlot.Itemstack.Block);
+		}
+
+		// TryPutInto (shift-click, hoppers) checks CanTakeFrom, not CanHold.
+		public override bool CanTakeFrom(ItemSlot sourceSlot, EnumMergePriority priority = EnumMergePriority.AutoMerge)
+		{
+			return base.CanTakeFrom(sourceSlot, priority) && CanHold(sourceSlot);
+		}
+	}
+
+	public class BlockEntitySluice : BlockEntityContainer
+	{
+		// Vanilla manual panning duration (BlockPan.OnHeldInteractStop).
 		public const float ManualPanningSeconds = 3.4f;
 
 		public const int ChargesPerBlock = 8;
 
-		// Own copy of vanilla's panning sound under our domain; PlaySoundAt takes the path without the file extension.
 		static readonly AssetLocation PanningSoundLocation = new AssetLocation("enrichedpanning:sounds/sluice/wash");
 
-		// Own copies of vanilla's sand/gravel placement sounds; played here since dropping material onto the ledge isn't a real block placement.
 		static readonly AssetLocation SandPlaceSoundLocation = new AssetLocation("enrichedpanning:sounds/sluice/sand-place");
 		static readonly AssetLocation GravelPlaceSoundLocation = new AssetLocation("enrichedpanning:sounds/sluice/gravel-place");
 
-		// Dust spawn area for the unrotated "north" orientation, covering the feed ledge through the riffles, not a single point.
+		// Dust area for the unrotated "north" orientation.
 		static readonly Vec3d DustAreaNativeMin = new Vec3d(0.05, 0.25, -0.4);
 		static readonly Vec3d DustAreaNativeMax = new Vec3d(0.95, 0.4, 0.8);
-		// Rotated corners, resolved once on first use - "side" never changes after placement, so redoing this every tick is wasted work.
 		bool dustAreaResolved;
 		double dustMinX, dustMinZ, dustSizeX, dustSizeZ;
 
-		// North/south are swapped from the naive 0/180 mapping so the model faces the right way; east/west map straight through.
+		// North/south are swapped from the naive 0/180 mapping so the model faces the right way.
 		static readonly Dictionary<string, int> SideAngleDeg = new Dictionary<string, int>
 		{
 			{ "north", 180 }, { "east", 90 }, { "south", 0 }, { "west", 270 }
 		};
 
-		// Falls back to "north" instead of throwing KeyNotFoundException if "side"/block is missing; shared by every rotation call site here.
 		static int GetSideAngleDeg(Block block)
 		{
 			string side = block?.Variant["side"] ?? "north";
@@ -55,11 +75,33 @@ namespace EnrichedPanning
 
 		SimpleParticleProperties dustParticles;
 
+		public readonly SluiceScreenHolder Screen = new SluiceScreenHolder();
+
+		readonly InventoryGeneric inventory;
+		public override InventoryBase Inventory => inventory;
+		public override string InventoryClassName => "sluicefeed";
+
+		public BlockEntitySluice()
+		{
+			// invId must stay null: the real id is set by LateInitialize in base.Initialize.
+			inventory = new InventoryGeneric(1, null, null, (slotId, self) => new ItemSlotSluiceFeed(self, () => LedgeCanTakeBlock));
+			// Without this delegate hoppers/chutes never push into the inventory.
+			inventory.OnGetAutoPushIntoSlot = (atBlockFace, fromSlot) => inventory[0].CanHold(fromSlot) ? inventory[0] : null;
+			inventory.OnGetAutoPullFromSlot = atBlockFace => null;
+			inventory.SlotModified += slotId =>
+			{
+				if (Api != null && Api.Side == EnumAppSide.Server && EnrichedPanningOptions.Current.SluiceAcceptHopperFeeding) PullFromFeedBuffer();
+			};
+		}
+
+		bool LedgeCanTakeBlock => Screen.Has && (storedMaterial == null || storedMaterial.StackSize <= 0);
+
 		public override void Initialize(ICoreAPI api)
 		{
 			base.Initialize(api);
 			LoadPanningDropsTable();
-			RegisterGameTickListener(OnTick, 500);
+			// Not named OnTick: BlockEntityContainer already declares one.
+			RegisterGameTickListener(OnSluiceTick, 500);
 
 			if (Api.Side == EnumAppSide.Client)
 			{
@@ -71,18 +113,22 @@ namespace EnrichedPanning
 		{
 			base.OnBlockPlaced(byItemStack);
 			textureState.ReadFromCraftingStack(byItemStack);
+
+			// Items crafted before swappable screens carry their metal: they come with that screen fitted.
+			string legacyMetal = byItemStack?.Attributes?.GetTreeAttribute("textures")?.GetString("metal");
+			if (legacyMetal != null && Api.Side == EnumAppSide.Server) Screen.SetLegacy(Api.World, legacyMetal);
+
 			MarkDirty(true);
 		}
 
 		void InitDustParticles()
 		{
-			// Same style as the falling sand/gravel dust (FallingBlockParticlesModSystem.dustParticles), but wind-affected and floaty - a mote, not debris.
 			dustParticles = new SimpleParticleProperties(
 				5f, 8f, 0, new Vec3d(), new Vec3d(),
 				new Vec3f(-0.05f, 0f, -0.05f), new Vec3f(0.05f, 0.1f, 0.05f),
 				1.4f, 0f, 0.22f, 0.5f, EnumParticleModel.Quad)
 			{
-				// Low on purpose: at 1f wind would override the water-direction velocity below, scattering dust randomly instead of following the current.
+				// Low on purpose: at 1f wind would scatter the dust instead of letting it follow the current.
 				WindAffectednes = 0.2f,
 				OpacityEvolve = EvolvingNatFloat.create(EnumTransformFunction.LINEAR, -8f),
 				SelfPropelled = false
@@ -91,22 +137,22 @@ namespace EnrichedPanning
 
 		void LoadPanningDropsTable()
 		{
-			Block panBlock = Api.World.GetBlock(new AssetLocation("game", "pan-wooden"));
-			dropsBySourceMat = PanningDropTable.LoadAndResolve(panBlock?.Attributes?["panningDrops"], Api.World, "enrichedpanning-sluice");
+			dropsBySourceMat = PanningDropTable.BuildResolvedTable(Api.World, "enrichedpanning-sluice");
 		}
 
 		public bool TryAddMaterial(ItemSlot fromSlot)
 		{
 			ItemStack incoming = fromSlot.Itemstack;
 			if (incoming?.Block == null) return false;
+			if (!Screen.Has) return false;
 
-			// Only one block fits on the ledge at a time - reject if already occupied, even partially depleted.
+			// One block at a time, even if the current one is partially used.
 			if (storedMaterial != null && storedMaterial.StackSize > 0) return false;
 
 			storedMaterial = incoming.Clone();
 			storedMaterial.StackSize = ChargesPerBlock;
 
-			// Server-only: World.PlaySoundAt already broadcasts to clients, so client-side prediction would double it.
+			// Server-only: PlaySoundAt already broadcasts to clients.
 			if (Api.Side == EnumAppSide.Server)
 			{
 				AssetLocation placeSound = GetMaterialPlaceSound(incoming.Block.Code.Path);
@@ -119,22 +165,22 @@ namespace EnrichedPanning
 			return true;
 		}
 
-		// Matches PanningDropRateConfig.ProfileToTableKey's sand/gravel split; anything else plays no sound rather than guessing.
 		static AssetLocation GetMaterialPlaceSound(string blockCodePath)
 		{
 			if (blockCodePath.StartsWith("sand")) return SandPlaceSoundLocation;
-			if (blockCodePath.StartsWith("gravel")) return GravelPlaceSoundLocation;
+			if (blockCodePath.StartsWith("gravel") || blockCodePath.StartsWith("muddygravel")) return GravelPlaceSoundLocation;
 			return null;
 		}
 
-		void OnTick(float dt)
+		void OnSluiceTick(float dt)
 		{
+			if (Api.Side == EnumAppSide.Server && EnrichedPanningOptions.Current.SluiceAcceptHopperFeeding) PullFromFeedBuffer();
+
 			bool hasMaterial = storedMaterial != null && storedMaterial.StackSize > 0;
 			float? speedMultiplier = hasMaterial ? GetFlowSpeedMultiplier() : null;
 			bool actuallyProcessing = hasMaterial && speedMultiplier.HasValue;
 
-			// Client-only rendering; storedMaterial syncs via the normal BlockEntity tree sync so this check works there too.
-			// State mutation below stays server-authoritative.
+			// Client only renders; all state changes below stay on the server.
 			if (Api.Side == EnumAppSide.Client)
 			{
 				if (actuallyProcessing) SpawnProcessingParticles();
@@ -147,8 +193,7 @@ namespace EnrichedPanning
 				return;
 			}
 
-			// Played at cycle START (accumSeconds still 0), not on completion, for immediate feedback.
-			// Pitch randomized since this repeats every cycle, unlike the single-attempt manual case.
+			// Played at cycle start for immediate feedback.
 			if (accumSeconds == 0)
 			{
 				Api.World.PlaySoundAt(PanningSoundLocation, Pos, 0, null, true, 8f, 0.5f);
@@ -163,13 +208,22 @@ namespace EnrichedPanning
 			}
 		}
 
+		void PullFromFeedBuffer()
+		{
+			if (storedMaterial != null && storedMaterial.StackSize > 0) return;
+
+			ItemSlot feedSlot = inventory[0];
+			if (feedSlot.Empty || feedSlot.Itemstack.Block == null || !BlockSluice.IsPannableMaterial(feedSlot.Itemstack.Block)) return;
+
+			TryAddMaterial(feedSlot);
+		}
+
 		void SpawnProcessingParticles()
 		{
 			if (storedMaterial == null || dustParticles == null) return;
 
 			if (!dustAreaResolved)
 			{
-				// Rotates both diagonal corners and re-derives min/max rather than hand-picking 4 boxes - exact, since 90-degree yaw keeps an axis-aligned box axis-aligned.
 				Vec3d rotatedMin = RotateOffsetForSide(DustAreaNativeMin);
 				Vec3d rotatedMax = RotateOffsetForSide(DustAreaNativeMax);
 				dustMinX = Math.Min(rotatedMin.X, rotatedMax.X);
@@ -184,7 +238,6 @@ namespace EnrichedPanning
 			dustParticles.AddPos.Set(dustSizeX, DustAreaNativeMax.Y - DustAreaNativeMin.Y, dustSizeZ);
 			dustParticles.Color = storedMaterial.Collectible.GetRandomColor((ICoreClientAPI)Api, storedMaterial);
 
-			// Ambient upward drift with symmetric horizontal jitter, not a directional stream - independent of orientation.
 			const float jitter = 0.04f;
 			dustParticles.MinVelocity.Set(-jitter / 2f, 0.02f, -jitter / 2f);
 			dustParticles.AddVelocity.Set(jitter, 0.1f, jitter);
@@ -192,31 +245,37 @@ namespace EnrichedPanning
 			Api.World.SpawnParticles(dustParticles);
 		}
 
-		// "side" variant = direction the intake screen faces; water must flow the opposite way (in through the screen) to be accepted.
+		// "side" = direction the intake screen faces.
 		BlockFacing GetIntakeFacing()
 		{
 			string side = Block?.Variant["side"];
 			return BlockFacing.FromCode(side) ?? BlockFacing.NORTH;
 		}
 
-		// Null if this isn't valid flowing water. Otherwise the speed multiplier for current strength: classic water
-		// (pushVector ~0.0015/axis) uses ClassicWaterSpeedMultiplier, rapid water (~0.004/axis) uses RapidWaterSpeedMultiplier,
-		// split at threshold 0.0025; both multipliers are configurable via PanningSluiceSpeedConfig.
+		// Null if not processing. Classic water (push ~0.0015/axis) and rapid water (~0.004/axis) are split at 0.0025.
 		float? GetFlowSpeedMultiplier()
 		{
-			// Checks the sluice's own tile since placement requires sitting on the stream tip (BlockSluice.CanPlaceBlock); re-checked every tick in case the stream recedes.
+			if (!Screen.Has) return null;
+
+			// Re-checked every tick in case the stream recedes.
+			PanningSluiceSpeedConfig speedConfig = PanningSluiceSpeedConfig.Current ?? new PanningSluiceSpeedConfig();
+
 			if (!BlockSluice.TryGetStraightFlowState(Api.World.BlockAccessor, Pos, GetIntakeFacing(), out float forward, out _))
 			{
+				// Modded water (e.g. Realistic Water) can fail the straight-flow test.
+				if (EnrichedPanningOptions.Current.SluiceAcceptAnyAdjacentWater && BlockSluice.HasWaterContact(Api.World.BlockAccessor, Pos))
+				{
+					return speedConfig.ClassicWaterSpeedMultiplier;
+				}
 				return null;
 			}
 
-			PanningSluiceSpeedConfig speedConfig = PanningSluiceSpeedConfig.Current ?? new PanningSluiceSpeedConfig();
 			return forward > 0.0025f ? speedConfig.RapidWaterSpeedMultiplier : speedConfig.ClassicWaterSpeedMultiplier;
 		}
 
 		bool IsInFlowingWater() => GetFlowSpeedMultiplier().HasValue;
 
-		// Rotates a local offset (authored for "side=north") around the block center by the current variant's angle; flip sign if mirrored vs shape rotateY.
+		// Rotates an offset authored for "side=north" around the block center.
 		Vec3d RotateOffsetForSide(Vec3d nativeOffset)
 		{
 			int angleDeg = GetSideAngleDeg(Block);
@@ -249,15 +308,18 @@ namespace EnrichedPanning
 			Block sourceBlock = Api.World.GetBlock(new AssetLocation(fromBlockCode));
 			string rockVariant = sourceBlock?.Variant["rock"];
 
-			ItemStack resultStack = PanningDropTable.RollDrop(candidates, Api.World, PanningMethod.Sluice, rockVariant, Api.World.Logger);
+			float screenMultiplier = Screen.DropMultiplier;
+			ItemStack resultStack = PanningDropTable.RollDrop(candidates, Api.World, PanningMethod.Sluice, rockVariant, Api.World.Logger, drop => screenMultiplier);
 			if (resultStack != null)
 			{
 				SpawnLootAtOutlet(resultStack);
 			}
+
+			Screen.Wear(Api, Pos, 1);
+			MarkDirty(true);
 		}
 
-		// Spawns loot at GetIntakeFacing() itself (NOT .Opposite) - no inventory/collector chest anymore.
-		// Falls back to the block's own position if the outlet spot is obstructed.
+		// Outlet is the intake-facing side (NOT .Opposite); falls back to the block itself if that spot is obstructed.
 		void SpawnLootAtOutlet(ItemStack stack)
 		{
 			BlockFacing outletFacing = GetIntakeFacing();
@@ -271,11 +333,20 @@ namespace EnrichedPanning
 
 		public override void FromTreeAttributes(ITreeAttribute tree, IWorldAccessor worldForResolving)
 		{
+			// Saves from before the feed slot existed have no "inventory" subtree.
+			if (!tree.HasAttribute("inventory"))
+			{
+				ITreeAttribute emptyInventory = new TreeAttribute();
+				inventory.ToTreeAttributes(emptyInventory);
+				tree["inventory"] = emptyInventory;
+			}
+
 			base.FromTreeAttributes(tree, worldForResolving);
 			storedMaterial = tree.GetItemstack("storedMaterial");
 			storedMaterial?.ResolveBlockOrItem(worldForResolving);
 			accumSeconds = tree.GetDouble("accumSeconds", 0);
 			textureState.FromTreeAttributes(tree);
+			Screen.FromTreeAttributes(tree, worldForResolving, textureState.MetalTexturePath, true);
 		}
 
 		public override void ToTreeAttributes(ITreeAttribute tree)
@@ -284,6 +355,7 @@ namespace EnrichedPanning
 			tree.SetItemstack("storedMaterial", storedMaterial);
 			tree.SetDouble("accumSeconds", accumSeconds);
 			textureState.ToTreeAttributes(tree);
+			Screen.ToTreeAttributes(tree);
 		}
 
 		public override void GetBlockInfo(IPlayer forPlayer, System.Text.StringBuilder dsc)
@@ -293,13 +365,14 @@ namespace EnrichedPanning
 			{
 				dsc.AppendLine(storedMaterial.StackSize + "x " + storedMaterial.GetName());
 			}
-			dsc.AppendLine(IsInFlowingWater() ? "Flowing water detected" : "No flowing water");
+			dsc.AppendLine(Screen.Describe());
+			if (Screen.Has) dsc.AppendLine(IsInFlowingWater() ? "Flowing water detected" : "No flowing water");
 		}
 
 		public override bool OnTesselation(ITerrainMeshPool mesher, ITesselatorAPI tesselator)
 		{
 			ICoreClientAPI capi = (ICoreClientAPI)Api;
-			MeshData sluiceMesh = GenSluiceMesh(capi, tesselator, Block, MetalTexturePath, WoodTexturePath);
+			MeshData sluiceMesh = GenSluiceMesh(capi, tesselator, Block, Screen.TexturePath ?? DefaultMetalTexturePath, WoodTexturePath, !Screen.Has);
 			if (sluiceMesh == null) return false;
 
 			mesher.AddMeshData(sluiceMesh);
@@ -307,17 +380,16 @@ namespace EnrichedPanning
 			return true;
 		}
 
-		// Shared with BlockSluice.OnBeforeRender's GUI/held/dropped icon mesh - same shape+texture logic, different metal/wood paths.
-		public static MeshData GenSluiceMesh(ICoreClientAPI capi, ITesselatorAPI tesselator, Block block, string metalTexturePath, string woodTexturePath)
+		// hideScreen drops the mesh_screen elements (empty chassis, also the item icon).
+		public static MeshData GenSluiceMesh(ICoreClientAPI capi, ITesselatorAPI tesselator, Block block, string metalTexturePath, string woodTexturePath, bool hideScreen)
 		{
 			return TexturedBlockMeshBuilder.GenTexturedBlockMesh(capi, tesselator, block, metalTexturePath, woodTexturePath,
 				"enrichedpanning-sluice-shape", "shapes/block/sluice.json", "sluice",
-				new Vec3f(0.5f, 0.5f, 0.5f), GetSideAngleDeg(block));
+				new Vec3f(0.5f, 0.5f, 0.5f), GetSideAngleDeg(block), hideScreen ? "mesh_screen" : null);
 		}
 
-		// Single pile mesh on feed_ledge_floor, scaled by the ChargesPerBlock fill fraction - not one stacked copy per unit, which banded the texture across overlapping cubes.
-		// floorTopY/maxPileHeight/ledgeZOffset are derived from the shape's authored feed_ledge_floor coordinates.
-		// PERF: mesh rebuilds on every MarkDirty(true) rather than being cached - fine while few sluices are active; revisit if profiling shows otherwise.
+		// One pile scaled by the fill fraction (stacked copies banded the texture). The constants below come from the
+		// shape's feed_ledge_floor; the mesh is rebuilt on every MarkDirty(true), uncached.
 		void AddStoredMaterialLayers(ITerrainMeshPool mesher, ITesselatorAPI tesselator)
 		{
 			if (storedMaterial?.Block == null || storedMaterial.StackSize <= 0) return;
@@ -327,15 +399,14 @@ namespace EnrichedPanning
 
 			const float floorTopY = 3.0f / 16f;
 			const float maxPileHeight = 7 * 0.03f + 0.08f;
-			// X/Z sized to the area feed_ledge_floor leaves open inside its rims, not its full footprint: X:2-14 (0.75 wide), Z:-6.5..0.5 (0.4375 deep).
-			// ledgeZOffset is that interior's center Z (-0.1875) minus 0.5.
+			// Sized to the area inside the ledge rims (X 2-14, Z -6.5..0.5), not its full footprint.
 			const float layerScaleX = 0.75f;
 			const float layerScaleZ = 0.4375f;
 			const float ledgeZOffset = -0.6875f;
 
 			float pileHeight = maxPileHeight * (unitCount / (float)ChargesPerBlock);
 
-			// Crops UV to the same fractions instead of letting Scale stretch the full texture over the shrunk footprint - keeps pixel density instead of squashing it.
+			// Crop the UVs too, otherwise Scale stretches the whole texture over the smaller pile.
 			CropUvToScale(pileMesh, layerScaleX, pileHeight, layerScaleZ);
 			pileMesh.Scale(new Vec3f(0.5f, 0f, 0.5f), layerScaleX, pileHeight, layerScaleZ);
 			pileMesh.Translate(0f, floorTopY, ledgeZOffset);
@@ -345,8 +416,7 @@ namespace EnrichedPanning
 			mesher.AddMeshData(pileMesh);
 		}
 
-		// Crops mesh UVs toward their own center by the same X/Y/Z fractions as the matching Scale call, per face: up/down->X/Z, north/south->X/Y, east/west->Z/Y.
-		// Relies on mesh.XyzFaces (set by TesselateBlock for a plain cube) - only works on cube meshes tesselated that way, not arbitrary shapes.
+		// Crops UVs toward their center per face (up/down X/Z, north/south X/Y, east/west Z/Y); needs mesh.XyzFaces, so cube meshes from TesselateBlock only.
 		internal static void CropUvToScale(MeshData mesh, float scaleX, float scaleY, float scaleZ)
 		{
 			float[] uv = mesh.Uv;

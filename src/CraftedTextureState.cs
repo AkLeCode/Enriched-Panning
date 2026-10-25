@@ -3,8 +3,6 @@ using Vintagestory.API.Datastructures;
 
 namespace EnrichedPanning
 {
-	// Per-instance metal/wood texture paths, set at crafting time (see CraftedTextureStamper) rather than fixed in the blocktype JSON.
-	// Shared by BlockEntitySluice and BlockEntitySolderStation, which only differ in default paths.
 	class CraftedTextureState
 	{
 		readonly string defaultMetalTexturePath;

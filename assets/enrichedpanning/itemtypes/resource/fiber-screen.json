@@ -1,0 +1,38 @@
+{
+	code: "fiber-screen",
+	// Same model as the soldered mesh screens, with the linen tile texture. Durability is counted in panning charges
+	// (8 per sand/gravel block): 512 = 64 blocks, one full stack.
+	shape: { base: "item/resource/mesh-screen" },
+	textures: {
+		"metal": { base: "game:block/cloth/linen/normal1" }
+	},
+	durability: 512,
+	attributes: {
+		handbook: {
+			extraSections: [
+				{ title: "enrichedpanning:handbook-fiber-screen-title", text: "enrichedpanning:handbook-fiber-screen-text" }
+			]
+		}
+	},
+	maxstacksize: 16,
+	storageFlags: 5,
+	creativeinventory: { "general": ["*"], "items": ["*"], "enrichedpanning": ["*"] },
+	guiTransform: {
+		translation: { x: 0, y: 0, z: 0 },
+		rotation: { x: -30, y: -46, z: -180 },
+		origin: { x: 0.58, y: 0.07, z: 0.55 },
+		scale: 2.6
+	},
+	groundTransform: {
+		translation: { x: 0, y: 0, z: 0 },
+		rotation: { x: 0, y: 90, z: 0 },
+		origin: { x: 0.5, y: 0, z: 0.5 },
+		scale: 4
+	},
+	tpHandTransform: {
+		translation: { x: -0.7, y: -0.2, z: -0.6 },
+		rotation: { x: 94, y: 0, z: 0 },
+		origin: { x: 0.5, y: 0.1, z: 0.5 },
+		scale: 0.75
+	}
+}

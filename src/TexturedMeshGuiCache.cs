@@ -4,8 +4,7 @@ using Vintagestory.API.Client;
 
 namespace EnrichedPanning
 {
-	// GUI/hotbar/held/dropped icon mesh cache, keyed by metal/wood texture combo; shared by BlockSluice and BlockSolderStation.
-	// Unbounded by design - real craftable combos number in the hundreds at most, so eviction isn't worth the complexity.
+	// Unbounded on purpose: craftable metal/wood combos number in the hundreds at most.
 	class TexturedMeshGuiCache
 	{
 		Dictionary<string, MultiTextureMeshRef> meshRefsByTextures;
@@ -24,8 +23,7 @@ namespace EnrichedPanning
 			return meshRef;
 		}
 
-		// Holds live GPU mesh refs - each reconnect recreates the owning Block instance and this dictionary,
-		// leaking the old meshes unless disposed here since nothing else references them.
+		// Each reconnect recreates the owning Block and this cache; the GPU meshes leak unless disposed.
 		public void Dispose()
 		{
 			if (meshRefsByTextures == null) return;

@@ -3,9 +3,6 @@ using Vintagestory.API.MathTools;
 
 namespace EnrichedPanning.Soldering
 {
-	// One placeable "bande" position in a solder recipe's grid. Box is in block-normalized coordinates
-	// (0-1 per axis) on whichever surface the station provides - this class has no knowledge of the
-	// solder station itself, per this mod's own stated intent to keep this namespace reusable.
 	public class SolderSlot
 	{
 		public float X1;
@@ -33,9 +30,6 @@ namespace EnrichedPanning.Soldering
 		}
 	}
 
-	// A junction is purely descriptive - Phase 5 (BlockEntitySolderStation.WeldedJunctions/
-	// BlockSolderStation's weld interaction) uses it for the solder-highlight/weld target, kept here
-	// because it is intrinsic to the recipe's own pattern rather than something Phase 5 re-derives.
 	public class SolderJunction
 	{
 		public float X;

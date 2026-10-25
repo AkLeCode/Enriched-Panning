@@ -51,8 +51,6 @@ namespace EnrichedPanning
 				.Compose();
 		}
 
-		// Vertical, texture-filled liquid gauge (rises from bottom) using the water item's in-container
-		// texture, mirroring GuiDialogBarrel.fullnessMeterDraw.
 		void WaterGaugeDraw(Context ctx, ImageSurface surface, ElementBounds bounds)
 		{
 			ItemSlot waterSlot = Inventory[0];
@@ -84,14 +82,11 @@ namespace EnrichedPanning
 			}
 		}
 
-		// Sideways progress arrow (rotated 90 degrees), filling left-to-right with progress.
 		void ProgressBarDraw(Context ctx, ImageSurface surface, ElementBounds bounds)
 		{
 			double fraction = chargeProgress;
 			ctx.Save();
-			// Pivot is InnerWidth/2,InnerHeight/2, but the pre-rotation translate needs W/H swapped since
-			// the icon math below runs in rotated space. W/2,H/2 for both only works when width==height,
-			// else it rotates around the wrong point and pushes the icon past the edge.
+			// Pre-rotation translate needs W/H swapped (icon math runs in rotated space); W/2,H/2 only works when width==height.
 			Matrix rotated = ctx.Matrix;
 			rotated.Translate(bounds.InnerWidth / 2, bounds.InnerHeight / 2);
 			rotated.Rotate(Math.PI / 2);
@@ -105,8 +100,6 @@ namespace EnrichedPanning
 			m.Scale(GuiElement.scaled(0.6), GuiElement.scaled(0.6));
 			ctx.Matrix = m;
 			capi.Gui.Icons.DrawArrowRight(ctx, 2);
-			// Clip/gradient extent matches the arrow icon's fixed internal geometry (rotated/scaled
-			// space), not bounds.InnerWidth.
 			ctx.Rectangle(GuiElement.scaled(5), 0, GuiElement.scaled(125 * fraction), GuiElement.scaled(100));
 			ctx.Clip();
 			LinearGradient gradient = new LinearGradient(0, 0, GuiElement.scaled(200), 0);
@@ -118,8 +111,6 @@ namespace EnrichedPanning
 			ctx.Restore();
 		}
 
-		// Order matches what actually blocks processing (power, then material, then water), so the
-		// reported blocker matches the real cause.
 		string GetPowerStatusText()
 		{
 			PanningMechanicalSluiceSpeedConfig cfg = PanningMechanicalSluiceSpeedConfig.Current ?? new PanningMechanicalSluiceSpeedConfig();
@@ -136,6 +127,11 @@ namespace EnrichedPanning
 			if (Inventory[0].Empty)
 			{
 				return Lang.Get("enrichedpanning:mechanicalsluice-no-water");
+			}
+
+			if (capi.World.BlockAccessor.GetBlockEntity(BlockEntityPosition) is BlockEntityMechanicalSluice sluice && !sluice.Screen.Has)
+			{
+				return Lang.Get("enrichedpanning:mechanicalsluice-no-screen");
 			}
 
 			float t = GameMath.Clamp((trueSpeed - cfg.ActivationThreshold) / (cfg.FullSpeedReference - cfg.ActivationThreshold), 0f, 1f);
@@ -162,9 +158,7 @@ namespace EnrichedPanning
 			SingleComposer.GetRichtext("informationText")?.SetNewText(GetInfoText(), CairoFont.WhiteDetailText());
 		}
 
-		// Called every ~500ms while open, separate from Update() so the ticking progress bar doesn't
-		// force the water gauge to redraw. Also refreshes trueSpeed since Update() only fires on
-		// slot/water syncs, not when the network spins up.
+		// Separate from Update() so the progress bar ticking doesn't redraw the gauge; also refreshes trueSpeed, which Update() misses.
 		public void UpdateProgress(float chargeProgress, float trueSpeed)
 		{
 			this.chargeProgress = chargeProgress;

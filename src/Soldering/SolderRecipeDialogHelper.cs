@@ -9,10 +9,6 @@ using Vintagestory.GameContent;
 
 namespace EnrichedPanning.Soldering
 {
-	// Generic "open a recipe picker for whichever recipes this held item is a valid ingredient of" helper -
-	// knows nothing about the solder station block, only about SolderRecipe. If exactly one recipe
-	// matches, skips the dialog entirely and reports it directly (mirrors how a single matching smithing
-	// recipe on the anvil auto-selects without opening GuiDialogBlockEntityRecipeSelector).
 	public static class SolderRecipeDialogHelper
 	{
 		public static bool TryOpen(ICoreClientAPI capi, BlockPos pos, IWorldAccessor world, List<SolderRecipe> recipes, ItemStack heldStack, string dialogTitleLangCode, Action<SolderRecipe> onRecipeChosen)

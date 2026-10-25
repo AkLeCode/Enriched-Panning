@@ -2,8 +2,7 @@ using Vintagestory.API.Common;
 
 namespace EnrichedPanning
 {
-	// User-editable JSON (alongside PanningSluiceSpeedConfig.Current). Multiplier ramps linearly from
-	// MinMultiplier at ActivationThreshold to MaxMultiplier at FullSpeedReference; null (unpowered) below ActivationThreshold.
+	// Multiplier ramps linearly from MinMultiplier at ActivationThreshold to MaxMultiplier at FullSpeedReference; none below the threshold.
 	public class PanningMechanicalSluiceSpeedConfig
 	{
 		public const string Filename = "EnrichedPanningMechanicalSluiceSpeeds.json";

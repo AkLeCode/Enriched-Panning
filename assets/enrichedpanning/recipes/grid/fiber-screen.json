@@ -1,0 +1,23 @@
+{
+	// Stone-age screen: woven plant fibers on a stick frame. Wears out fast and recovers less than a metal screen
+	// (EnrichedPanningOptions.FiberScreenDropMultiplier); fitted on either sluice like any other screen.
+	"ingredientPattern": "FSF,SFS,FSF",
+	"width": 3,
+	"height": 3,
+	"ingredients": {
+		"F": {
+			"type": "item",
+			"code": "game:flaxfibers"
+		},
+		"S": {
+			"type": "item",
+			"code": "game:stick"
+		}
+	},
+	"name": "Fiber screen",
+	"output": {
+		"type": "item",
+		"code": "enrichedpanning:fiber-screen",
+		"quantity": 1
+	}
+}

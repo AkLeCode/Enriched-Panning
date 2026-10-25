@@ -5,21 +5,18 @@ using Vintagestory.API.Util;
 
 namespace EnrichedPanning
 {
-	// Crafted top piece for the mechanical sluice - held and consumed via right-click to finish an
-	// in-progress assembly (see BlockEntityMechanicalSluice.TryAdvanceAssembly). Never placed itself.
+	// Consumed by right-clicking an in-progress assembly (BlockEntityMechanicalSluice.TryAdvanceAssembly); never placed itself.
 	public class ItemMechanicalSluiceTop : Item
 	{
 		readonly TexturedMeshGuiCache guiMeshCache = new TexturedMeshGuiCache();
 
-		// Metal comes from the mesh-screen ingredient (enrichedpanning:mesh-screen-*), always present in
-		// the top recipe - the attached metal/wood must match the base's own for TryAdvanceAssembly's
-		// equality check to ever succeed.
+		// Metal/wood must match the base's for TryAdvanceAssembly to accept the piece.
 		public override void OnCreatedByCrafting(ItemSlot[] allInputSlots, ItemSlot outputSlot, IRecipeBase byRecipe)
 		{
 			base.OnCreatedByCrafting(allInputSlots, outputSlot, byRecipe);
 
 			ITreeAttribute textures = null;
-			CraftedTextureStamper.TryStampMetal(allInputSlots, outputSlot, "enrichedpanning", "mesh-screen-", ref textures);
+			CraftedTextureStamper.TryStampMetal(allInputSlots, outputSlot, "game", "metalnailsandstrips-", ref textures);
 			CraftedTextureStamper.TryStampWood(allInputSlots, outputSlot, ref textures);
 		}
 
@@ -38,14 +35,12 @@ namespace EnrichedPanning
 			renderinfo.ModelRef = meshRef;
 		}
 
-		// Mirrors TexturedBlockMeshBuilder.GenTexturedBlockMesh, but ITesselatorAPI.GetTextureSource has a
-		// separate Item overload (different signature from the Block one), so this isn't shared with it.
+		// Not shared with TexturedBlockMeshBuilder: GetTextureSource has a separate Item overload.
 		MeshData GenTopMesh(ICoreClientAPI capi, string metalTexturePath, string woodTexturePath)
 		{
 			AssetLocation shapeLoc = new AssetLocation(Code.Domain, "shapes/item/resource/mechanicalsluice-top.json");
-			// Fully qualified: CollectibleObject.Shape (a CompositeShape field) would otherwise hide the Shape type here.
-			Vintagestory.API.Common.Shape shape = ObjectCacheUtil.GetOrCreate(capi, "enrichedpanning-mechanicalsluice-top-shape",
-				() => Vintagestory.API.Common.Shape.TryGet(capi, shapeLoc));
+			// Fully qualified: CollectibleObject.Shape (a field) hides the Shape type. The "Top grid" bars are the screen, not part of this item.
+			Vintagestory.API.Common.Shape shape = TexturedBlockMeshBuilder.LoadShape(capi, "enrichedpanning-mechanicalsluice-top-shape", shapeLoc, "Top grid");
 			if (shape == null) return null;
 
 			ITexPositionSource defaultSource = capi.Tesselator.GetTextureSource(this);

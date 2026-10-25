@@ -1,0 +1,68 @@
+{
+	"vanillaCodes": ["stone-{rocktype}", "nugget-nativecopper", "flint", "clay-blue", "ore-quartz", "nugget-sphalerite", "arrowhead-flint", "arrowhead-copper", "spearhead-flint", "clearquartz", "spearhead-copper", "gear-rusty", "nugget-nativegold", "nugget-cassiterite", "ore-lapislazuli", "metal-parts", "metal-scraps", "clothes-arm-bronze-armlet", "bonyremains-ribcage", "gear-temporal", "tuningcylinder-5", "tuningcylinder-8", "clothes-neck-golden-necklace", "clothes-neck-bronze-gem-necklace", "clothes-arm-silver-chain", "clothes-head-silver-diadem", "clothes-head-gold-coronet"],
+	"common": [
+		{"type": "item", "code": "gear-rusty", "chance": {"avg": 0.005, "var": 0}, "dropModbyStat": "rustyGearDropRate", "manMade": true},
+		{"type": "block", "code": "metal-scraps", "chance": {"avg": 0.003, "var": 0}, "manMade": true},
+		{"type": "block", "code": "metal-parts", "chance": {"avg": 0.002, "var": 0}, "manMade": true},
+		{"type": "item", "code": "gear-temporal", "chance": {"avg": 0.0005, "var": 0}, "manMade": true},
+		{"type": "item", "code": "clothes-arm-bronze-armlet", "chance": {"avg": 0.0008, "var": 0}, "manMade": true},
+		{"type": "item", "code": "clothes-neck-golden-necklace", "chance": {"avg": 0.0001, "var": 0}, "manMade": true},
+		{"type": "item", "code": "clothes-neck-bronze-gem-necklace", "chance": {"avg": 0.0001, "var": 0}, "manMade": true},
+		{"type": "item", "code": "clothes-arm-silver-chain", "chance": {"avg": 0.0001, "var": 0}, "manMade": true},
+		{"type": "item", "code": "clothes-head-silver-diadem", "chance": {"avg": 0.0001, "var": 0}, "manMade": true},
+		{"type": "item", "code": "clothes-head-gold-coronet", "chance": {"avg": 0.0001, "var": 0}, "manMade": true},
+		{"type": "item", "code": "tuningcylinder-5", "chance": {"avg": 0.0002, "var": 0}, "manMade": true},
+		{"type": "item", "code": "tuningcylinder-8", "chance": {"avg": 0.0002, "var": 0}, "manMade": true}
+	],
+	"profiles": {
+		"igneous": {
+			"rocks": ["andesite", "basalt", "granite", "peridotite"],
+			"drops": [
+				{"type": "item", "code": "stone-{rocktype}", "chance": {"avg": 0.45, "var": 0}},
+				{"type": "item", "code": "flint", "chance": {"avg": 0.06, "var": 0}},
+				{"type": "item", "code": "nugget-nativecopper", "chance": {"avg": 0.04, "var": 0}},
+				{"type": "item", "code": "nugget-cassiterite", "chance": {"avg": 0.03, "var": 0}},
+				{"type": "item", "code": "nugget-nativegold", "chance": {"avg": 0.003, "var": 0}},
+				{"type": "item", "code": "nugget-nativesilver", "chance": {"avg": 0.003, "var": 0}}
+			]
+		},
+		"sedimentary": {
+			"rocks": ["bauxite", "chalk", "chert", "claystone", "conglomerate", "limestone", "sandstone", "shale"],
+			"drops": [
+				{"type": "item", "code": "stone-{rocktype}", "chance": {"avg": 0.45, "var": 0}},
+				{"type": "item", "code": "flint", "chance": {"avg": 0.18, "var": 0}},
+				{"type": "item", "code": "nugget-nativecopper", "chance": {"avg": 0.08, "var": 0}},
+				{"type": "item", "code": "nugget-limonite", "chance": {"avg": 0.025, "var": 0}},
+				{"type": "item", "code": "nugget-hematite", "chance": {"avg": 0.025, "var": 0}},
+				{"type": "item", "code": "clay-blue", "chance": {"avg": 0.04, "var": 0}}
+			]
+		},
+		"metamorphic": {
+			"rocks": ["phyllite", "slate"],
+			"drops": [
+				{"type": "item", "code": "stone-{rocktype}", "chance": {"avg": 0.45, "var": 0}},
+				{"type": "item", "code": "flint", "chance": {"avg": 0.06, "var": 0}},
+				{"type": "item", "code": "nugget-nativecopper", "chance": {"avg": 0.06, "var": 0}},
+				{"type": "item", "code": "ore-graphite", "chance": {"avg": 0.04, "var": 0}},
+				{"type": "item", "code": "nugget-nativegold", "chance": {"avg": 0.006, "var": 0}}
+			]
+		},
+		"muddygravel": {
+			"blocks": ["muddygravel"],
+			"drops": [
+				{"type": "item", "code": "flint", "chance": {"avg": 0.1, "var": 0}},
+				{"type": "item", "code": "nugget-nativecopper", "chance": {"avg": 0.02, "var": 0}},
+				{"type": "item", "code": "nugget-nativegold", "chance": {"avg": 0.0015, "var": 0}},
+				{"type": "item", "code": "nugget-nativesilver", "chance": {"avg": 0.0015, "var": 0}},
+				{"type": "item", "code": "clay-blue", "chance": {"avg": 0.03, "var": 0}}
+			]
+		},
+		"fallback": {
+			"drops": [
+				{"type": "item", "code": "stone-{rocktype}", "chance": {"avg": 0.45, "var": 0}},
+				{"type": "item", "code": "flint", "chance": {"avg": 0.1, "var": 0}},
+				{"type": "item", "code": "nugget-nativecopper", "chance": {"avg": 0.06, "var": 0}}
+			]
+		}
+	}
+}

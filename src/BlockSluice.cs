@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
+using Vintagestory.API.Config;
+using Vintagestory.API.Server;
 using Vintagestory.API.Datastructures;
 using Vintagestory.API.MathTools;
 using Vintagestory.API.Util;
@@ -12,30 +14,33 @@ namespace EnrichedPanning
 	{
 		readonly TexturedMeshGuiCache guiMeshCache = new TexturedMeshGuiCache();
 
-		// Cached for GetPlacedBlockInteractionHelp - world.Blocks is fixed once loading finishes, so this only needs scanning once.
 		ItemStack[] cachedPannableStacks;
+		ItemStack[] cachedScreenStacks;
+
+		// Not flagged "pannable" (classed as soil) but accepted anyway; needs a profile in config/pan-profiles.json.
+		static readonly HashSet<string> ExtraPannableCodes = new HashSet<string> { "muddygravel" };
 
 		public static bool IsPannableMaterial(Block block)
 		{
+			if (block.Code != null && block.Code.Domain == "game" && ExtraPannableCodes.Contains(block.Code.Path)) return true;
+
 			JsonObject attributes = block.Attributes;
 			if (attributes == null) return false;
 			if (!attributes.IsTrue("pannable")) return false;
 
-			// Sand/gravel-layered blocks share "pannable: true" across the whole "layer" variant group
-			// ("1".."6" = partial pile, "7" = full block) - only "7" or no "layer" variant counts as complete.
+			// "pannable" is shared by every "layer" variant ("1".."6" partial, "7" full): only a full block counts.
 			string layer = block.Variant["layer"];
 			return layer == null || layer == "7";
 		}
 
-		// Must be placed directly on the stream tip, mesh_screen facing the water source. Matches
-		// BlockEntitySluice.GetFlowSpeedMultiplier's runtime check - see TryGetStraightFlowState below.
 		public override bool CanPlaceBlock(IWorldAccessor world, IPlayer byPlayer, BlockSelection blockSel, ref string failureCode)
 		{
-			// BlockBehaviorHorizontalOrientable has already resolved `this` to the facing-correct variant here, so Variant["side"] is reliable.
+			// The orientable behavior already resolved `this` to the facing variant, so Variant["side"] is reliable here.
 			string side = Variant["side"];
 			BlockFacing intakeFacing = BlockFacing.FromCode(side) ?? BlockFacing.NORTH;
 
-			if (!TryGetStraightFlowState(world.BlockAccessor, blockSel.Position, intakeFacing, out _, out string flowFailureCode))
+			if (!TryGetStraightFlowState(world.BlockAccessor, blockSel.Position, intakeFacing, out _, out string flowFailureCode)
+				&& !(EnrichedPanningOptions.Current.SluiceAcceptAnyAdjacentWater && HasWaterContact(world.BlockAccessor, blockSel.Position)))
 			{
 				failureCode = flowFailureCode;
 				return false;
@@ -44,15 +49,33 @@ namespace EnrichedPanning
 			return base.CanPlaceBlock(world, byPlayer, blockSel, ref failureCode);
 		}
 
-		// True if real flowing water sits at the stream tip (LiquidLevel 1), flowing straight along
-		// requiredFacing - pass the intake facing itself, NOT .Opposite.
+		// Water (still or flowing, any level) on the sluice's tile or one of its four horizontal neighbours.
+		public static bool HasWaterContact(IBlockAccessor blockAccessor, BlockPos pos)
+		{
+			if (IsWater(blockAccessor, pos)) return true;
+			foreach (BlockFacing face in BlockFacing.HORIZONTALS)
+			{
+				if (IsWater(blockAccessor, pos.AddCopy(face))) return true;
+			}
+			return false;
+		}
+
+		static bool IsAcceptedWater(Block fluidBlock) => fluidBlock.LiquidCode == "water" || fluidBlock.LiquidCode == "saltwater";
+
+		static bool IsWater(IBlockAccessor blockAccessor, BlockPos pos)
+		{
+			Block fluidBlock = blockAccessor.GetBlock(pos, BlockLayersAccess.Fluid);
+			return fluidBlock != null && IsAcceptedWater(fluidBlock);
+		}
+
+		// Flowing water at the stream tip (LiquidLevel 1) running straight along requiredFacing - pass the intake facing, NOT .Opposite.
 		public static bool TryGetStraightFlowState(IBlockAccessor blockAccessor, BlockPos pos, BlockFacing requiredFacing, out float forward, out string failureCode)
 		{
 			forward = 0f;
 			failureCode = null;
 
 			Block fluidBlock = blockAccessor.GetBlock(pos, BlockLayersAccess.Fluid);
-			if (!(fluidBlock is IBlockFlowing flowing) || flowing.IsStill || flowing.IsLava || fluidBlock.LiquidCode != "water")
+			if (!(fluidBlock is IBlockFlowing flowing) || flowing.IsStill || flowing.IsLava || !IsAcceptedWater(fluidBlock))
 			{
 				failureCode = "requiresflowingwater";
 				return false;
@@ -76,8 +99,7 @@ namespace EnrichedPanning
 			return true;
 		}
 
-		// Preserves the crafted metal/wood textures on the dropped itemstack - without this, GetDrops
-		// falls back to the blocktype's plain "drops" config and breaking/re-placing resets the look.
+		// Without this the plain "drops" config resets the crafted wood look on break.
 		public override ItemStack[] GetDrops(IWorldAccessor world, BlockPos pos, IPlayer byPlayer, float dropQuantityMultiplier = 1f)
 		{
 			ItemStack[] drops = base.GetDrops(world, pos, byPlayer, dropQuantityMultiplier);
@@ -86,35 +108,30 @@ namespace EnrichedPanning
 			BlockEntitySluice be = world.BlockAccessor.GetBlockEntity(pos) as BlockEntitySluice;
 			if (be == null) return drops;
 
-			CraftedTextureStamper.PreserveOnDrops<BlockSluice>(drops, be.MetalTexturePath, be.WoodTexturePath);
+			CraftedTextureStamper.PreserveOnDrops<BlockSluice>(drops, null, be.WoodTexturePath);
 			return drops;
 		}
 
-		// Stamped here in code, not via the recipe's output.attributes - a static "textures" attribute
-		// there breaks the handbook's recipe-match check.
+		// Stamped in code: a static "textures" attribute in the recipe output breaks the handbook's recipe match.
 		public override void OnCreatedByCrafting(ItemSlot[] allInputSlots, ItemSlot outputSlot, IRecipeBase byRecipe)
 		{
 			base.OnCreatedByCrafting(allInputSlots, outputSlot, byRecipe);
 
 			ITreeAttribute textures = null;
-			// Recipe's "B"/"G" ingredients share a "name": "metal" binding, so this only matches when the
-			// bandes and mesh screen are already the same metal. No whitelist needed - bande.json's allowedVariants already guarantees a real ingot texture.
-			CraftedTextureStamper.TryStampMetal(allInputSlots, outputSlot, "enrichedpanning", "bande-", ref textures);
 			CraftedTextureStamper.TryStampWood(allInputSlots, outputSlot, ref textures);
 		}
 
-		// Without this, the GUI/hotbar/held icon shows the default baked mesh - the crafted metal/wood
-		// is invisible until placed (only BlockEntitySluice.OnTesselation reads those attributes, and only for placed blocks).
+		// Without this the item icon shows the default mesh; only placed blocks read the crafted textures.
 		public override void OnBeforeRender(ICoreClientAPI capi, ItemStack itemstack, EnumItemRenderTarget target, ref ItemRenderInfo renderinfo)
 		{
 			base.OnBeforeRender(capi, itemstack, target, ref renderinfo);
 
 			ITreeAttribute textures = itemstack.Attributes?.GetTreeAttribute("textures");
-			string metalTexturePath = textures?.GetString("metal") ?? BlockEntitySluice.DefaultMetalTexturePath;
+			string metalTexturePath = BlockEntitySluice.DefaultMetalTexturePath;
 			string woodTexturePath = textures?.GetString("wood") ?? BlockEntitySluice.DefaultWoodTexturePath;
 
 			MultiTextureMeshRef meshRef = guiMeshCache.GetOrCreate(capi, metalTexturePath, woodTexturePath,
-				() => BlockEntitySluice.GenSluiceMesh(capi, capi.Tesselator, this, metalTexturePath, woodTexturePath));
+				() => BlockEntitySluice.GenSluiceMesh(capi, capi.Tesselator, this, metalTexturePath, woodTexturePath, true));
 			if (meshRef == null) return;
 
 			renderinfo.ModelRef = meshRef;
@@ -133,7 +150,24 @@ namespace EnrichedPanning
 
 			ItemSlot activeSlot = byPlayer.InventoryManager.ActiveHotbarSlot;
 			ItemStack heldStack = activeSlot?.Itemstack;
+
+			if (SluiceScreenHolder.IsScreen(heldStack))
+			{
+				return be.Screen.TryInstall(world.Api, activeSlot) && Commit(be);
+			}
+			if (heldStack == null && byPlayer.Entity.Controls.ShiftKey && be.Screen.Has)
+			{
+				be.Screen.TakeOut(world.Api, byPlayer, blockSel.Position);
+				return Commit(be);
+			}
+
 			bool holdingPannable = heldStack?.Block != null && IsPannableMaterial(heldStack.Block);
+
+			if (holdingPannable && !be.Screen.Has)
+			{
+				(byPlayer as IServerPlayer)?.SendIngameError("nosluicescreen", Lang.Get("enrichedpanning:sluice-needs-screen"));
+				return true;
+			}
 
 			if (holdingPannable && be.TryAddMaterial(activeSlot))
 			{
@@ -141,6 +175,25 @@ namespace EnrichedPanning
 			}
 
 			return false;
+		}
+
+		static bool Commit(BlockEntitySluice be)
+		{
+			be.MarkDirty(true);
+			return true;
+		}
+
+		public override void OnBlockBroken(IWorldAccessor world, BlockPos pos, IPlayer byPlayer, float dropQuantityMultiplier = 1f)
+		{
+			BlockEntitySluice be = world.BlockAccessor.GetBlockEntity(pos) as BlockEntitySluice;
+			ItemStack screen = be?.Screen.Stack?.Clone();
+
+			base.OnBlockBroken(world, pos, byPlayer, dropQuantityMultiplier);
+
+			if (screen == null || world.Side != EnumAppSide.Server) return;
+			if (byPlayer != null && byPlayer.WorldData.CurrentGameMode == EnumGameMode.Creative) return;
+
+			world.SpawnItemEntity(screen, pos.ToVec3d().Add(0.5, 0.5, 0.5));
 		}
 
 		public override WorldInteraction[] GetPlacedBlockInteractionHelp(IWorldAccessor world, BlockSelection selection, IPlayer forPlayer)
@@ -158,12 +211,27 @@ namespace EnrichedPanning
 				cachedPannableStacks = pannableStacks.ToArray();
 			}
 
+			if (cachedScreenStacks == null)
+			{
+				List<ItemStack> screenStacks = new List<ItemStack>();
+				foreach (Item item in world.Items)
+				{
+					if (item?.Code != null && !item.IsMissing && SluiceScreenHolder.IsScreen(new ItemStack(item))) screenStacks.Add(new ItemStack(item));
+				}
+				cachedScreenStacks = screenStacks.ToArray();
+			}
+
 			WorldInteraction[] interactions = new WorldInteraction[]
 			{
 				new WorldInteraction
 				{
-					// Lang.Get(ActionLangCode) defaults an unprefixed key to the "game" domain (unlike block
-					// name/desc lookups) - needs Code.Domain prefixed explicitly or it misses our lang file.
+					ActionLangCode = Code.Domain + ":blockhelp-sluice-screen",
+					MouseButton = EnumMouseButton.Right,
+					Itemstacks = cachedScreenStacks
+				},
+				new WorldInteraction
+				{
+					// Lang.Get defaults an unprefixed key to the "game" domain, so the domain must be explicit.
 					ActionLangCode = Code.Domain + ":blockhelp-sluice-feed",
 					MouseButton = EnumMouseButton.Right,
 					Itemstacks = cachedPannableStacks

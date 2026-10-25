@@ -2,6 +2,8 @@ using System;
 using System.Text;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
+using Vintagestory.API.Server;
+using Vintagestory.API.Config;
 using Vintagestory.API.Datastructures;
 using Vintagestory.API.MathTools;
 using Vintagestory.GameContent;
@@ -9,8 +11,6 @@ using Vintagestory.GameContent.Mechanics;
 
 namespace EnrichedPanning
 {
-	// Vanilla's handbook lists every liquid item for ILiquidInterface blocks; filter to water-only
-	// to match TryPutLiquid's restriction.
 	class HandbookInfoWaterOnly : CollectibleBehaviorHandbookTextAndExtraInfo
 	{
 		public HandbookInfoWaterOnly(CollectibleObject collObj) : base(collObj) { }
@@ -49,9 +49,15 @@ namespace EnrichedPanning
 			return base.GetBehavior(fromList, type, withInheritance);
 		}
 
-		// Shaft mesh is authored facing west at side=north; rotateYByType rotates it clockwise as side
-		// goes N->E->S->W. So actual facing = side rotated one step CCW (N->W, E->N, S->E, W->S).
-		public static BlockFacing GetGearFacing(Block block) => (BlockFacing.FromCode(block.Variant["side"]) ?? BlockFacing.NORTH).GetCCW();
+		// Connector faces were found by in-game testing; no single rule fits shaft mesh and rotation.
+		public static BlockFacing GetGearFacing(Block block)
+		{
+			BlockFacing side = BlockFacing.FromCode(block.Variant["side"]) ?? BlockFacing.NORTH;
+			if (side == BlockFacing.NORTH) return BlockFacing.WEST;
+			if (side == BlockFacing.SOUTH) return BlockFacing.EAST;
+			if (side == BlockFacing.EAST) return BlockFacing.SOUTH;
+			return BlockFacing.NORTH;
+		}
 
 		BlockFacing GearFacing => GetGearFacing(this);
 
@@ -72,10 +78,7 @@ namespace EnrichedPanning
 			be?.GetBehavior<BEBehaviorMPConsumer>()?.tryConnect(face);
 		}
 
-		// BlockContainer.OnBlockBroken picks up exactly one itemstack via OnPickBlock, then removes the
-		// block - any fat already applied but not yet fused into a complete machine would otherwise just
-		// vanish, so spawn it back loose alongside the base item. A finished machine drops its fused top
-		// piece back too (the fat that fused it stays consumed, unlike the pre-fusion case).
+		// OnBlockBroken picks up one stack via OnPickBlock, so applied-but-unfused fat is respawned loose; a finished machine returns bare base plus top piece.
 		public override void OnBlockBroken(IWorldAccessor world, BlockPos pos, IPlayer byPlayer, float dropQuantityMultiplier = 1f)
 		{
 			BlockEntityMechanicalSluice be = world.BlockAccessor.GetBlockEntity(pos) as BlockEntityMechanicalSluice;
@@ -84,27 +87,31 @@ namespace EnrichedPanning
 			bool wasComplete = be != null && be.IsComplete;
 			string metalTexturePath = be?.MetalTexturePath;
 			string woodTexturePath = be?.WoodTexturePath;
+			ItemStack screen = be?.Screen.Stack?.Clone();
 
 			base.OnBlockBroken(world, pos, byPlayer, dropQuantityMultiplier);
 
 			if (world.Side != EnumAppSide.Server || (byPlayer != null && byPlayer.WorldData.CurrentGameMode == EnumGameMode.Creative)) return;
 
-			if (wasIncomplete && greaseApplied > 0)
-			{
-				ItemStack fatStack = new ItemStack(world.GetItem(BlockEntityMechanicalSluice.FatCode), greaseApplied);
-				world.SpawnItemEntity(fatStack, pos.ToVec3d().Add(0.5, 0.5, 0.5));
-			}
+			if (screen != null) world.SpawnItemEntity(screen, pos.ToVec3d().Add(0.5, 0.5, 0.5));
 
 			if (wasComplete)
 			{
 				Item topItem = world.GetItem(new AssetLocation("enrichedpanning", "mechanicalsluice-top"));
-				if (topItem == null) return;
+				if (topItem != null)
+				{
+					ItemStack topStack = new ItemStack(topItem, 1);
+					ITreeAttribute textures = topStack.Attributes.GetOrAddTreeAttribute("textures");
+					textures.SetString("metal", metalTexturePath ?? BlockEntityMechanicalSluice.DefaultMetalTexturePath);
+					textures.SetString("wood", woodTexturePath ?? BlockEntityMechanicalSluice.DefaultWoodTexturePath);
+					world.SpawnItemEntity(topStack, pos.ToVec3d().Add(0.5, 0.5, 0.5));
+				}
+			}
 
-				ItemStack topStack = new ItemStack(topItem, 1);
-				ITreeAttribute textures = topStack.Attributes.GetOrAddTreeAttribute("textures");
-				textures.SetString("metal", metalTexturePath ?? BlockEntityMechanicalSluice.DefaultMetalTexturePath);
-				textures.SetString("wood", woodTexturePath ?? BlockEntityMechanicalSluice.DefaultWoodTexturePath);
-				world.SpawnItemEntity(topStack, pos.ToVec3d().Add(0.5, 0.5, 0.5));
+			if (wasIncomplete && greaseApplied > 0)
+			{
+				ItemStack fatStack = new ItemStack(world.GetItem(BlockEntityMechanicalSluice.FatCode), greaseApplied);
+				world.SpawnItemEntity(fatStack, pos.ToVec3d().Add(0.5, 0.5, 0.5));
 			}
 		}
 
@@ -120,14 +127,29 @@ namespace EnrichedPanning
 			return BlockEntityMechanicalSluice.IsWaterStack(liquidStack) ? base.TryPutLiquid(containerStack, liquidStack, desiredLitres) : 0;
 		}
 
-		// Falls through to opening the GUI when nothing liquid-related happened, instead of vanilla's
-		// no-op default.
 		public override bool OnBlockInteractStart(IWorldAccessor world, IPlayer byPlayer, BlockSelection blockSel)
 		{
 			BlockEntityMechanicalSluice be = world.BlockAccessor.GetBlockEntity(blockSel.Position) as BlockEntityMechanicalSluice;
 			if (be != null && !be.IsComplete)
 			{
 				return be.TryAdvanceAssembly(byPlayer);
+			}
+
+			if (be != null)
+			{
+				ItemSlot activeSlot = byPlayer.InventoryManager.ActiveHotbarSlot;
+				if (SluiceScreenHolder.IsScreen(activeSlot?.Itemstack))
+				{
+					if (be.Screen.TryInstall(world.Api, activeSlot, allowFiber: false)) { be.MarkDirty(true); return true; }
+					if (!be.Screen.Has) (byPlayer as IServerPlayer)?.SendIngameError("nofiberscreen", Lang.Get("enrichedpanning:mechanicalsluice-no-fiber"));
+					return true;
+				}
+				else if (activeSlot?.Itemstack == null && byPlayer.Entity.Controls.ShiftKey && be.Screen.Has)
+				{
+					be.Screen.TakeOut(world.Api, byPlayer, blockSel.Position);
+					be.MarkDirty(true);
+					return true;
+				}
 			}
 
 			if (base.OnBlockInteractStart(world, byPlayer, blockSel))
@@ -141,9 +163,7 @@ namespace EnrichedPanning
 			return be != null && be.OnPlayerRightClick(byPlayer, blockSel);
 		}
 
-		// While assembly isn't finished, show only the item currently needed (grease or the top piece)
-		// via the engine's own crosshair interaction hint - same mechanism vanilla uses for multi-stage
-		// builds (e.g. rollers) - instead of the liquid-transfer hints, which don't apply yet.
+		// Incomplete machine shows only the currently needed item as the crosshair hint.
 		public override WorldInteraction[] GetPlacedBlockInteractionHelp(IWorldAccessor world, BlockSelection selection, IPlayer forPlayer)
 		{
 			BlockEntityMechanicalSluice be = world.BlockAccessor.GetBlockEntity(selection.Position) as BlockEntityMechanicalSluice;
@@ -187,8 +207,6 @@ namespace EnrichedPanning
 			return string.IsNullOrEmpty(baseInfo) ? dsc.ToString() : baseInfo + "\n" + dsc;
 		}
 
-		// Fallback for break paths that call GetDrops directly (e.g. explosions); normal player breaks
-		// use OnPickBlock below instead.
 		public override ItemStack[] GetDrops(IWorldAccessor world, BlockPos pos, IPlayer byPlayer, float dropQuantityMultiplier = 1f)
 		{
 			ItemStack[] drops = base.GetDrops(world, pos, byPlayer, dropQuantityMultiplier);
@@ -224,7 +242,6 @@ namespace EnrichedPanning
 			return stack;
 		}
 
-		// Metal comes from the bande ingredient (enrichedpanning:bande-*), always present in the base recipe.
 		public override void OnCreatedByCrafting(ItemSlot[] allInputSlots, ItemSlot outputSlot, IRecipeBase byRecipe)
 		{
 			base.OnCreatedByCrafting(allInputSlots, outputSlot, byRecipe);
@@ -234,8 +251,6 @@ namespace EnrichedPanning
 			CraftedTextureStamper.TryStampWood(allInputSlots, outputSlot, ref textures);
 		}
 
-		// Builds the GUI/hotbar/held/dropped icon mesh; the in-world mesh comes from
-		// BlockEntityMechanicalSluice's animUtil rendering instead.
 		static MeshData GenMechanicalSluiceMesh(ICoreClientAPI capi, ITesselatorAPI tesselator, Block block, string metalTexturePath, string woodTexturePath)
 		{
 			return TexturedBlockMeshBuilder.GenTexturedBlockMesh(capi, tesselator, block, metalTexturePath, woodTexturePath,
@@ -243,8 +258,6 @@ namespace EnrichedPanning
 				new Vec3f(0.5f, 0.5f, 0.5f), block.Shape?.rotateY ?? 0f);
 		}
 
-		// Without this override, the icon shows the block's default baked mesh instead of the crafted
-		// textures - same as BlockSluice.OnBeforeRender.
 		public override void OnBeforeRender(ICoreClientAPI capi, ItemStack itemstack, EnumItemRenderTarget target, ref ItemRenderInfo renderinfo)
 		{
 			base.OnBeforeRender(capi, itemstack, target, ref renderinfo);

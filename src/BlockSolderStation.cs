@@ -9,18 +9,12 @@ using Vintagestory.GameContent;
 
 namespace EnrichedPanning
 {
-	// BlockEntityForge.OnPlayerInteract rejects game:solderingiron and isn't virtual, so interception
-	// happens in the virtual BlockForge.OnBlockInteractStart instead.
-	//
-	// Implements IMultiBlockInteract so the secondary cell's interactions route through
-	// MBOnBlockInteractStart. Torch ignition has no such forwarding, so firebox shift-click is
-	// restricted to the controller cell to match.
+	// BlockEntityForge.OnPlayerInteract rejects the soldering iron and isn't virtual, so interception happens in BlockForge.OnBlockInteractStart.
+	// Firebox shift-click is limited to the controller cell: IMultiBlockInteract forwarding doesn't cover torch ignition.
 	public class BlockSolderStation : BlockForge, IMultiBlockInteract
 	{
 		public static readonly AssetLocation SolderingIronCode = new AssetLocation("game", "solderingiron");
-		// Number of welds a single solder bar lasts before being consumed.
 		public const int SolderChargesPerBar = 4;
-		// The consumable fed into a joint to weld it, not the raw ingot.
 		public static readonly AssetLocation[] SolderBarCodes = new AssetLocation[]
 		{
 			new AssetLocation("game", "solderbar-tin"),
@@ -29,19 +23,16 @@ namespace EnrichedPanning
 
 		readonly TexturedMeshGuiCache guiMeshCache = new TexturedMeshGuiCache();
 
-		// Stamps crafted metal/wood textures onto the itemstack itself, not via output.attributes, which
-		// would break the handbook's "Created by" lookup - same as BlockSluice.OnCreatedByCrafting.
+		// Stamped on the itemstack, not output.attributes, which would break the handbook's "Created by" lookup.
 		public override void OnCreatedByCrafting(ItemSlot[] allInputSlots, ItemSlot outputSlot, IRecipeBase byRecipe)
 		{
 			base.OnCreatedByCrafting(allInputSlots, outputSlot, byRecipe);
 
 			ITreeAttribute textures = null;
-			// Metal appears once in the recipe grid, so whichever metalplate-* is found is the one used.
 			CraftedTextureStamper.TryStampMetal(allInputSlots, outputSlot, "game", "metalplate-", ref textures);
 			CraftedTextureStamper.TryStampWood(allInputSlots, outputSlot, ref textures);
 		}
 
-		// Preserves the crafted metal/wood textures on the dropped itemstack - same as BlockSluice.GetDrops.
 		public override ItemStack[] GetDrops(IWorldAccessor world, BlockPos pos, IPlayer byPlayer, float dropQuantityMultiplier = 1f)
 		{
 			ItemStack[] drops = base.GetDrops(world, pos, byPlayer, dropQuantityMultiplier);
@@ -54,8 +45,7 @@ namespace EnrichedPanning
 			return drops;
 		}
 
-		// Without this, GUI/hotbar/held/dropped icons show the default mesh instead of the crafted
-		// metal/wood - only placed blocks read those attributes otherwise. Same as BlockSluice.OnBeforeRender.
+		// Without this, GUI/hotbar/held/dropped icons show the default mesh; only placed blocks read the texture attributes.
 		public override void OnBeforeRender(ICoreClientAPI capi, ItemStack itemstack, EnumItemRenderTarget target, ref ItemRenderInfo renderinfo)
 		{
 			base.OnBeforeRender(capi, itemstack, target, ref renderinfo);
@@ -71,15 +61,13 @@ namespace EnrichedPanning
 			renderinfo.ModelRef = meshRef;
 		}
 
-		// Holds live GPU mesh refs - same leak concern/fix as BlockSluice.OnUnloaded.
 		public override void OnUnloaded(ICoreAPI api)
 		{
 			base.OnUnloaded(api);
 			guiMeshCache.Dispose();
 		}
 
-		// BlockEntityForge.renderer is protected with no public accessor, and only the (bypassed) vanilla
-		// OnPlayerInteract path triggers a mesh regen - reflection is the only way to force one here.
+		// BlockEntityForge.renderer is protected and only the bypassed vanilla OnPlayerInteract regens it; reflection is the only way to force one.
 		static void RegenForgeRenderer(BlockEntityForge forge)
 		{
 			(BlockEntitySolderStation.ForgeRendererField?.GetValue(forge) as ForgeContentsRenderer)?.SetContents(forge.WorkItemStack, forge.FuelLevel, forge.IsBurning, true, 0f);
@@ -97,8 +85,6 @@ namespace EnrichedPanning
 			return targetBlock.DoPlaceBlock(world, byPlayer, blockSel, itemstack);
 		}
 
-		// Computed once and cached - the box-raising logic below depends only on the static blocktype
-		// JSON, never on pos, so it doesn't need recomputing on every GetSelectionBoxes call.
 		Cuboidf[] cachedAdjustedBaseBoxes;
 
 		public override Cuboidf[] GetSelectionBoxes(IBlockAccessor blockAccessor, BlockPos pos)
@@ -111,9 +97,7 @@ namespace EnrichedPanning
 
 			Cuboidf[] baseBoxes = base.GetSelectionBoxes(blockAccessor, pos);
 
-			// Worktop/firebox boxes are a rough bounding box overlapping the shelf below, not real geometry.
-			// Hit-testing picks the closest box surface, so Y1 must clear the shelf by a real gap (not
-			// just touch it), or a downward click lands on the box instead of the shelf.
+			// Worktop/firebox boxes overlap the shelf below; Y1 must clear it by a real gap or downward clicks hit the box instead of the shelf.
 			const float raisedY1 = 0.6f;
 			const float raisedY2 = 0.9f;
 			bool needsAdjustedCopy = false;
@@ -153,8 +137,6 @@ namespace EnrichedPanning
 
 		public override bool OnBlockInteractStart(IWorldAccessor world, IPlayer byPlayer, BlockSelection blockSel)
 		{
-			// Indices 0/1 are the static worktop/firebox boxes; anything beyond that is one of
-			// BlockEntitySolderStation's dynamic boxes (GetGridSelectionBoxes).
 			Cuboidf[] staticBoxes = base.GetSelectionBoxes(world.BlockAccessor, blockSel.Position);
 			if (blockSel.SelectionBoxIndex >= staticBoxes.Length)
 			{
@@ -171,8 +153,6 @@ namespace EnrichedPanning
 			return base.OnBlockInteractStart(world, byPlayer, blockSel);
 		}
 
-		// Exactly one of GridSelectionBoxSlotIndices (grid still filling) / GridSelectionBoxJunctionIndices
-		// (grid complete) is non-null at a time.
 		bool HandleDynamicBoxClick(IWorldAccessor world, IPlayer byPlayer, BlockSelection blockSel, int staticBoxCount)
 		{
 			int localIndex = blockSel.SelectionBoxIndex - staticBoxCount;
@@ -196,8 +176,7 @@ namespace EnrichedPanning
 				return true;
 			}
 
-			// Display cell boxes are always appended last by GetGridSelectionBoxes, after any grid
-			// slot/junction boxes - subtract the grid section's length to get their local index.
+			// Display cell boxes come after the grid boxes; subtract the grid section length for the local index.
 			int gridDynamicCount = slotMapping?.Length ?? junctionMapping?.Length ?? 0;
 			int displayLocalIndex = localIndex - gridDynamicCount;
 			int[] displayMapping = gridBe?.GridSelectionBoxDisplayIndices;
@@ -228,8 +207,6 @@ namespace EnrichedPanning
 					gridBe.MarkDirty(true);
 					PlayInteractionSound(world, blockSel.Position, byPlayer, "game:sounds/block/ingot", 0.6f);
 				}
-				// Without this message, a wrong/empty hand looks like a placement bug - only the recipe's
-				// exact metal matches (no wildcard), easy to trip.
 				else if (api is ICoreClientAPI capi)
 				{
 					string expected = activeRecipe.Ingredient?.ResolvedItemstack?.GetName() ?? "?";
@@ -239,8 +216,6 @@ namespace EnrichedPanning
 			}
 			else
 			{
-				// Removal is unconditional - slots stop being clickable at all once the grid is complete
-				// (GetGridSelectionBoxes switches to junction boxes), so nothing here can already be welded.
 				TryGiveOrDrop(world, byPlayer, blockSel.Position, existing);
 				gridBe.GridSlotContents[slotIndex] = null;
 				gridBe.MarkDirty(true);
@@ -248,13 +223,8 @@ namespace EnrichedPanning
 			}
 		}
 
-		// Plain right-click, unlike other interactions here: iron in main hand, solder bar in offhand,
-		// single click welds.
 		void HandleJunctionWeld(IWorldAccessor world, IPlayer byPlayer, BlockSelection blockSel, BlockEntitySolderStation gridBe, SolderRecipe activeRecipe, int junctionIndex)
 		{
-			// Requires iron hot enough (MinSolderTemperature, capped at MaxSolderIronTemperature by the
-			// block entity's tick) in the main hand, plus a solder bar in the offhand
-			// (EntityAgent.LeftHandItemSlot).
 			ItemStack mainStack = byPlayer.InventoryManager.ActiveHotbarSlot?.Itemstack;
 			bool ironHotEnough = mainStack != null && mainStack.Collectible.Code.Equals(SolderingIronCode)
 				&& mainStack.Collectible.GetTemperature(world, mainStack) >= BlockEntitySolderStation.MinSolderTemperature;
@@ -268,9 +238,7 @@ namespace EnrichedPanning
 			if (gridBe.WeldedJunctions == null) gridBe.WeldedJunctions = new bool[activeRecipe.Pattern.Junctions.Length];
 			gridBe.WeldedJunctions[junctionIndex] = true;
 
-			// Plain int attribute, not durability/DamageItem: solderbar stacks (64), and vanilla only
-			// combines durability with stacking for maxstacksize-1 tools. One "charges left" counter
-			// per slot; at 0, a bar unit is popped and the counter resets.
+			// Int attribute, not durability: solderbar stacks to 64 and vanilla combines durability only with maxstacksize-1 tools.
 			int charges = offhandStack.Attributes.GetInt("solderCharges", SolderChargesPerBar) - 1;
 			if (charges <= 0)
 			{
@@ -284,11 +252,8 @@ namespace EnrichedPanning
 			offhandSlot.MarkDirty();
 			PlayInteractionSound(world, blockSel.Position, byPlayer, "game:sounds/block/ingot", 0.8f);
 
-			// One-off SimpleParticleProperties per weld, not cached like BlockEntityAnvil's sparks - fine
-			// since this fires on a discrete click, not per-frame.
 			SolderJunction weldedJunction = activeRecipe.Pattern.Junctions[junctionIndex];
-			// weldedJunction is a fixed "north" local coordinate - rotated to the block's real facing
-			// before use, like the selection boxes (see BlockEntitySolderStation.RotateForSide).
+			// weldedJunction is in fixed "north" coordinates; rotate to the block's facing before use.
 			Vec3f rotatedJunction = gridBe.RotatePointForSide(weldedJunction.X, weldedJunction.Y, weldedJunction.Z);
 			Vec3d sparkPos = new Vec3d(blockSel.Position.X + rotatedJunction.X, blockSel.Position.Y + rotatedJunction.Y, blockSel.Position.Z + rotatedJunction.Z);
 			SimpleParticleProperties weldSparks = new SimpleParticleProperties(
@@ -312,8 +277,6 @@ namespace EnrichedPanning
 			gridBe.MarkDirty(true);
 		}
 
-		// Plain click, matching BlockDisplayCase's gesture - not shift+click. Any item is accepted (no
-		// "displaycaseable" check like the vanilla vitrine); this is a practical stash, not a curio display.
 		void HandleDisplayCellClick(IWorldAccessor world, IPlayer byPlayer, BlockSelection blockSel, BlockEntitySolderStation gridBe, int displayIndex)
 		{
 			ItemStack existing = gridBe.DisplaySlotContents[displayIndex];
@@ -326,8 +289,6 @@ namespace EnrichedPanning
 					ItemStack placed = heldSlot.TakeOut(1);
 					heldSlot.MarkDirty();
 					gridBe.DisplaySlotContents[displayIndex] = placed;
-					// Snap to face the player, same base technique as BlockEntityDisplayCase (Atan2, rounded
-					// to the nearest 90°) - without its extra per-slot jitter.
 					BlockPos pos = blockSel.Position;
 					double dy = byPlayer.Entity.Pos.X - (pos.X + blockSel.HitPosition.X);
 					double dx = byPlayer.Entity.Pos.Z - (pos.Z + blockSel.HitPosition.Z);
@@ -347,9 +308,7 @@ namespace EnrichedPanning
 			}
 		}
 
-		// Always swallow worktop shift-clicks - this zone is exclusively the recipe dialog. Falling
-		// through would let vanilla's OnPlayerInteract accept ingots/workitems into the firebox's
-		// WorkItemSlot regardless of which half was clicked.
+		// Always swallow: falling through lets vanilla accept ingots into the firebox's WorkItemSlot.
 		bool HandleWorktopShiftClick(IWorldAccessor world, IPlayer byPlayer, BlockSelection blockSel)
 		{
 			ItemSlot heldSlot = byPlayer.InventoryManager.ActiveHotbarSlot;
@@ -361,15 +320,12 @@ namespace EnrichedPanning
 				{
 					if (recipe.Pattern != null)
 					{
-						// Persist the grid selection server-side via BlockEntitySolderStation.OnReceivedClientPacket.
 						capi.Network.SendBlockEntityPacket(blockSel.Position, 1, Encoding.UTF8.GetBytes(recipe.Code.ToShortString()));
 					}
 					capi.ShowChatMessage(Lang.Get("enrichedpanning:solder-recipe-chosen", recipe.Output.ResolvedItemstack.GetName()));
 				});
 				if (!opened)
 				{
-					// Without this, a non-matching item and a click that never reached this branch look
-					// identical (both silent).
 					capi.ShowChatMessage(Lang.Get("enrichedpanning:solder-no-recipe-matches", heldStack.GetName()));
 				}
 			}
@@ -391,8 +347,7 @@ namespace EnrichedPanning
 					{
 						if (!heldStack.Collectible.Code.Equals(SolderingIronCode))
 						{
-							// Not fuel or the soldering iron: swallow so it never reaches
-							// BlockEntityForge.OnPlayerInteract's ingot/workitem branch.
+							// Swallow so it never reaches BlockEntityForge's ingot/workitem branch.
 							return true;
 						}
 
@@ -409,9 +364,7 @@ namespace EnrichedPanning
 			return base.OnBlockInteractStart(world, byPlayer, blockSel);
 		}
 
-		// Base help array is cached under a key shared with vanilla's own forge ("forgeBlockInteractions"),
-		// so it must be cloned before swapping in the soldering iron's addworkitem/takeworkitem entries,
-		// or vanilla's tooltip gets corrupted too. Cached again here since the swap is a pure function.
+		// Base array is cached under vanilla's shared forge key; clone before swapping entries or vanilla's tooltip is corrupted.
 		WorldInteraction[] cachedPlacedBlockHelp;
 
 		public override WorldInteraction[] GetPlacedBlockInteractionHelp(IWorldAccessor world, BlockSelection selection, IPlayer forPlayer)
@@ -448,16 +401,11 @@ namespace EnrichedPanning
 		{
 			if (byPlayer.Entity.Controls.ShiftKey && blockSel.SelectionBoxIndex == 1)
 			{
-				// Firebox shift+click only works from the controller cell - swallow it here instead of
-				// forwarding. Worktop/grid-slot clicks aren't restricted: the worktop's footprint already
-				// extends into the secondary cell, so those still need to reach OnBlockInteractStart.
+				// Firebox shift-click works only from the controller cell; worktop/slot clicks must still be forwarded since the worktop extends into the secondary cell.
 				return true;
 			}
 			return OnBlockInteractStart(world, byPlayer, blockSel.AddPosCopy(offset));
 		}
-
-		// Everything else below just reproduces BlockMultiblock's default forwarding; only
-		// OnBlockInteractStart above behaves differently for the secondary cell.
 
 		public bool MBDoPartialSelection(IWorldAccessor world, BlockPos pos, Vec3i offset)
 		{

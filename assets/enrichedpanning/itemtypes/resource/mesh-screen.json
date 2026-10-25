@@ -31,6 +31,17 @@
 			]
 		}
 	},
+	// Wear in panning charges (8 per sand/gravel block) while fitted on a sluice: 1440 = 180 blocks. Fiber screens: 512.
+	durabilityByType: {
+		"*-tinbronze": 1440,
+		"*-bismuthbronze": 1680,
+		"*-blackbronze": 1920,
+		"*-iron": 2400,
+		"*-meteoriciron": 2880,
+		"*-steel": 4200,
+		"*-stainlesssteel": 6000,
+		"*-electrum": 2100
+	},
 	maxstacksize: 16,
 	storageFlags: 5,
 	creativeinventory: { "general": ["*"], "items": ["*"], "enrichedpanning": ["*"] },
@@ -40,7 +51,7 @@
 		translation: { x: 0, y: 0, z: 0 },
 		rotation: { x: -30, y: -46, z: -180 },
 		origin: { x: 0.58, y: 0.07, z: 0.55 },
-		scale: 3.55
+		scale: 2.6
 	},
 	groundTransform: {
 		translation: { x: 0, y: 0, z: 0 },

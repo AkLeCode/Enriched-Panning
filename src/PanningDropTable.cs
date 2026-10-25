@@ -6,17 +6,16 @@ using Vintagestory.GameContent;
 
 namespace EnrichedPanning
 {
-	// Shared drop-table pipeline for BlockHandPan and BlockEntitySluice; caller-specific bits (source attribute, log tag, multipliers, win handling) are passed in as params/callbacks.
 	static class PanningDropTable
 	{
-		public static Dictionary<string, PanningDrop[]> LoadAndResolve(JsonObject attr, IWorldAccessor world, string resolveTag)
+		// Chances stay unmultiplied: RollDrop applies the per-method multiplier.
+		public static Dictionary<string, PanningDrop[]> BuildResolvedTable(IWorldAccessor world, string resolveTag)
 		{
-			if (attr == null || !attr.Exists) return null;
+			Newtonsoft.Json.Linq.JObject json = PanningTableComposer.BuildTable(world, null);
+			if (json == null) return null;
 
-			Dictionary<string, PanningDrop[]> table = attr.AsObject<Dictionary<string, PanningDrop[]>>();
+			Dictionary<string, PanningDrop[]> table = json.ToObject<Dictionary<string, PanningDrop[]>>();
 			if (table == null) return null;
-
-			PanningDropRateConfig.Current?.ApplyTo(table, world.Logger);
 
 			if (!world.Config.GetAsBool("loreContent", true))
 			{
@@ -40,7 +39,7 @@ namespace EnrichedPanning
 			return table;
 		}
 
-		// Last wildcard match wins if multiple keys match (patterns are expected not to overlap).
+		// Last wildcard match wins, like vanilla.
 		public static PanningDrop[] FindCandidates(Dictionary<string, PanningDrop[]> table, string blockCode)
 		{
 			PanningDrop[] candidates = null;
@@ -51,7 +50,7 @@ namespace EnrichedPanning
 			return candidates;
 		}
 
-		// Shuffles candidates, rolls each in turn, returns the first winning stack (cloned) or null; extraMultiplierFn applies an optional per-drop bonus on top of the category multiplier.
+		// Returns the first winning drop (cloned) or null; extraMultiplierFn scales chances on top of the method multiplier.
 		public static ItemStack RollDrop(PanningDrop[] candidates, IWorldAccessor world, PanningMethod method, string rockVariant, ILogger errorLogger, System.Func<PanningDrop, float> extraMultiplierFn = null)
 		{
 			candidates.Shuffle(world.Rand);

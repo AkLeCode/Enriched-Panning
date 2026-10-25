@@ -10,8 +10,7 @@ namespace EnrichedPanning
 		MechanicalSluice
 	}
 
-	// Categorizes the shared panningDrops table (pan-loot-by-rockgroup.json) by how each panning
-	// method should modulate its odds; the table's base values are never edited, only multiplied at roll time.
+	// Per-method odds multipliers; the table's base values are never edited.
 	public static class PanningLootCategories
 	{
 		static readonly HashSet<string> BigJunkPaths = new HashSet<string>
@@ -21,12 +20,11 @@ namespace EnrichedPanning
 
 		static readonly HashSet<string> MineralPaths = new HashSet<string>
 		{
-			"nugget-nativecopper", "nugget-cassiterite", "nugget-nativegold",
+			"nugget-nativecopper", "nugget-cassiterite", "nugget-nativegold", "nugget-nativesilver",
 			"nugget-limonite", "nugget-hematite", "clay-blue", "ore-graphite"
 		};
 
-		// "stone-{rocktype}" is matched as the literal JSON key - the {rocktype} placeholder is only
-		// substituted later, in PanningDropTable.RollDrop, after this lookup already ran.
+		// Matched literally: {rocktype} is only substituted later, in RollDrop.
 		static readonly HashSet<string> StoneAndFlintPaths = new HashSet<string>
 		{
 			"stone-{rocktype}", "flint"

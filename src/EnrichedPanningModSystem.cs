@@ -11,7 +11,7 @@ namespace EnrichedPanning
 		{
 			base.Start(api);
 
-			// Logs which assembly copy/version actually loaded, for diagnosing stale-duplicate-mod conflicts.
+			// Helps diagnose stale duplicate copies of the mod.
 			Assembly assembly = Assembly.GetExecutingAssembly();
 			api.Logger.Notification("[enrichedpanning] Loaded assembly version {0} from {1}", assembly.GetName().Version, assembly.Location);
 
@@ -27,21 +27,26 @@ namespace EnrichedPanning
 			api.RegisterBlockEntityBehaviorClass("MPConsumerNoRender", typeof(MPConsumerNoRender));
 			api.RegisterItemClass("ItemMechanicalSluiceTop", typeof(ItemMechanicalSluiceTop));
 
-			// The "textures" itemstack attribute (metal/wood paths from crafting, see BlockSluice.OnCreatedByCrafting)
-			// would break ItemStack.Satisfies/Equals against a generic sluice, so ignore it like vanilla ignores renderVariant.
+			// Crafted texture paths would otherwise stop stacks from matching a generic sluice.
 			if (!GlobalConstants.IgnoredStackAttributes.Contains("textures"))
 			{
 				GlobalConstants.IgnoredStackAttributes = GlobalConstants.IgnoredStackAttributes.Append("textures").ToArray();
 			}
 
-			// Ready before BlockHandPan.OnLoaded/BlockEntitySluice.Initialize use it; both sides load a copy but only the server rolls drops.
+			// Configs must be loaded before blocks load and block entities initialize.
 			PanningDropRateConfig.Current = PanningDropRateConfig.LoadOrCreate(api);
 
-			// Ready before BlockEntitySluice.OnTick calls GetFlowSpeedMultiplier, same as above.
 			PanningSluiceSpeedConfig.Current = PanningSluiceSpeedConfig.LoadOrCreate(api);
 
-			// Ready before BlockEntityMechanicalSluice.OnProcessingTick calls GetSpeedMultiplier, same as above.
 			PanningMechanicalSluiceSpeedConfig.Current = PanningMechanicalSluiceSpeedConfig.LoadOrCreate(api);
+
+			EnrichedPanningOptions.Current = EnrichedPanningOptions.LoadOrCreate(api);
+		}
+
+		public override void Dispose()
+		{
+			base.Dispose();
+			PanningTableComposer.Reset();
 		}
 	}
 }

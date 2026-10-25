@@ -16,7 +16,7 @@
 		     when an old copy lingers alongside a new one). This alone won't help if the SAME version is
 		     literally present twice (identical assembly either way) - see EnrichedPanningModSystem.Start
 		     for a log line that at least reports which copy/path actually loaded. -->
-		<Version>1.1.1</Version>
+		<Version>1.2.0</Version>
 	</PropertyGroup>
 
 	<ItemGroup>

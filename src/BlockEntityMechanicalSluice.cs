@@ -10,17 +10,8 @@ using Vintagestory.GameContent.Mechanics;
 
 namespace EnrichedPanning
 {
-	// BEBehaviorMPConsumer.Initialize sets Shape = properties["mechPartShape"].AsObject(Block.Shape) -
-	// an explicit JSON `null` still falls back to the block's OWN full shape, never actually null.
-	// MechNetworkRenderer.AddDevice (confirmed by decompiling VSSurvivalMod.dll) registers a SECOND,
-	// non-animated render pass of whatever Shape ends up being, every frame - for a big machine block
-	// like this one (as opposed to a small spinning shaft/gear nub, which is what this fallback is
-	// actually meant for) that draws a static duplicate on top of our own AnimationUtil-driven animated
-	// mesh, masking the bounce animation entirely. AddDevice's own `if (device.Shape == null) return;`
-	// guard is the intended way to opt out - Shape's setter (on BEBehaviorMPBase) already correctly
-	// handles unregistering from the old shape and (harmlessly no-op, since AddDevice bails on null)
-	// "re-registering" with the new one, so setting it to null right after base.Initialize cleanly
-	// removes this device from that redundant pass.
+	// Initialize falls back to the block's full shape when mechPartShape is null, and MechNetworkRenderer
+	// then draws it as a static duplicate over our animated mesh. Nulling Shape opts out (AddDevice skips null).
 	class MPConsumerNoRender : BEBehaviorMPConsumer
 	{
 		public MPConsumerNoRender(BlockEntity blockentity) : base(blockentity) { }
@@ -32,9 +23,6 @@ namespace EnrichedPanning
 		}
 	}
 
-	// A slot that only accepts pannable sand/gravel/sandwavy materials (mirrors BlockSluice's own
-	// pannable check) and caps how many "blocks" can be loaded at once, instead of vanilla's usual
-	// 999999 default.
 	class ItemSlotMechanicalSluiceInput : ItemSlot
 	{
 		public ItemSlotMechanicalSluiceInput(InventoryBase inventory) : base(inventory)
@@ -47,21 +35,13 @@ namespace EnrichedPanning
 			return sourceSlot?.Itemstack?.Block != null && BlockSluice.IsPannableMaterial(sourceSlot.Itemstack.Block);
 		}
 
-		// ItemSlot.TryPutInto (the path shift-click/quick-move transfers use) checks CanTakeFrom, NOT
-		// CanHold - CanHold only gets consulted by manual drag/click placement (ActivateSlotLeftClick/
-		// RightClick, TryFlipWith). Without this override, shift-clicking ANY item from the player's
-		// inventory bypassed the pannable-material restriction entirely, since the base CanTakeFrom only
-		// checks generic storage-type flags, nothing pannable-specific.
+		// TryPutInto (shift-click) checks CanTakeFrom, not CanHold, so both must be restricted.
 		public override bool CanTakeFrom(ItemSlot sourceSlot, EnumMergePriority priority = EnumMergePriority.AutoMerge)
 		{
 			return base.CanTakeFrom(sourceSlot, priority) && CanHold(sourceSlot);
 		}
 	}
 
-	// Vanilla's own ItemSlotLiquidOnly.CanHold only checks BlockLiquidContainerBase.GetContainableProps
-	// != null - true for EVERY liquid-container-compatible item registered in the game (saltwater,
-	// boiling water, lime water, milk, every fruit juice, etc.), not specifically water. Restricted here
-	// to plain water only, since that's the only liquid this reservoir is meant to accept.
 	class ItemSlotMechanicalSluiceWater : ItemSlotLiquidOnly
 	{
 		public ItemSlotMechanicalSluiceWater(InventoryBase inventory, float capacityLitres) : base(inventory, capacityLitres) { }
@@ -71,9 +51,7 @@ namespace EnrichedPanning
 			return BlockEntityMechanicalSluice.IsWaterStack(sourceSlot?.Itemstack) && base.CanHold(sourceSlot);
 		}
 
-		// Same shift-click bypass as ItemSlotMechanicalSluiceInput above (TryPutInto checks CanTakeFrom,
-		// not CanHold) - without this override, shift-clicking any liquid straight from the hotbar/
-		// inventory would skip the water-only restriction entirely.
+		// Shift-click goes through CanTakeFrom, not CanHold.
 		public override bool CanTakeFrom(ItemSlot sourceSlot, EnumMergePriority priority = EnumMergePriority.AutoMerge)
 		{
 			return base.CanTakeFrom(sourceSlot, priority) && CanHold(sourceSlot);
@@ -94,11 +72,7 @@ namespace EnrichedPanning
 
 		static readonly AssetLocation WaterPortionCode = new AssetLocation("game", "waterportion");
 
-		// The only liquid this reservoir is meant to hold - not saltwater/boiling water/lime water/any
-		// other WaterTightContainableProps-compatible liquid the base game or another mod registers.
-		// Shared by ItemSlotMechanicalSluiceWater (blocks GUI drag/shift-click of non-water) and
-		// BlockMechanicalSluice.TryPutLiquid (blocks the right-click-with-a-bucket fill path, which
-		// writes into the slot directly and never consults ItemSlot.CanHold at all).
+		// Also used by BlockMechanicalSluice.TryPutLiquid: bucket fill writes the slot directly and never consults CanHold.
 		public static bool IsWaterStack(ItemStack stack) => stack?.Collectible?.Code?.Equals(WaterPortionCode) == true;
 
 		const int WaterSlotIndex = 0;
@@ -119,20 +93,10 @@ namespace EnrichedPanning
 
 		AnimationUtil animUtil;
 
-		// Client-side only - looping ambient sound while actively processing, started/stopped in lockstep
-		// with the roller animation (see UpdateAnimationState/UpdateSoundState, both driven by the same
-		// actuallyProcessing flag in OnProcessingTick).
 		ILoadedSound operatingSound;
 
-		// Client-side only - sand/gravel debris falling from the top tray (where AddInputMaterialPile's
-		// pile sits) down toward the lower tub, spawned while actively processing. Same style as
-		// BlockEntitySluice.InitDustParticles but gravity-affected/falling instead of floaty, since this
-		// represents material actually dropping through the mechanism rather than a lingering dust mote.
 		SimpleParticleProperties processingParticles;
 
-		// Client-side only - water droplets dripping out of "Recup water2" (the water-recovery spout on
-		// the shape, near local X:5, Y:1.2, Z:0 of 16 units - just past the block's own front face),
-		// spawned while actively processing alongside the falling sand/gravel debris.
 		SimpleParticleProperties waterDripParticles;
 
 		Dictionary<string, PanningDrop[]> dropsBySourceMat;
@@ -144,9 +108,6 @@ namespace EnrichedPanning
 		double accumSeconds;
 		double waterUnitCarry;
 
-		// Client-side only - mirrors "how far into the current process" for a smoothly-ticking progress
-		// readout without any extra network traffic. Resets whenever the synced input slot's stock
-		// changes (meaning a fresh process just started, or the previous one just completed).
 		int lastSyncedInputStock = -1;
 		double clientProgressSeconds;
 
@@ -164,30 +125,18 @@ namespace EnrichedPanning
 
 		public bool IsComplete => assemblyStage == MechanicalSluiceAssemblyStage.Complete;
 		public MechanicalSluiceAssemblyStage AssemblyStage => assemblyStage;
+
+		public readonly SluiceScreenHolder Screen = new SluiceScreenHolder();
 		public int GreaseApplied => greaseApplied;
 
 		public BlockEntityMechanicalSluice()
 		{
-			// invId MUST be null here, not InventoryClassName - InventoryBase(string inventoryID, ...)
-			// does inventoryID.Split('-', 2) and unconditionally reads array[1], assuming the id is
-			// always "className-instanceId" (with a hyphen). "mechanicalsluice" has none, so array has
-			// only 1 element and array[1] throws IndexOutOfRangeException - crashed on every placement.
-			// Passing null skips that parsing entirely (guarded by `if (inventoryID != null)`), matching
-			// vanilla's own BlockEntityQuern(){ inventory = new InventoryQuern(null, null); } pattern -
-			// BlockEntityOpenableContainer.Initialize (base class, called from our own Initialize override
-			// below) replaces it with the real "InventoryClassName-Pos"-based id (which DOES have a
-			// hyphen) via Inventory.LateInitialize once Api/Pos are available.
+			// invId must stay null: InventoryBase splits the id on '-' and reads array[1], which throws for an id without a hyphen.
+			// Initialize replaces it with the real id via LateInitialize.
 			inventory = new InventoryGeneric(TotalSlotCount, null, null, NewSlot);
-			// Only ever used to refresh the client-side pile/water meshes (see AddInputMaterialPile/
-			// AddWaterMesh) whenever the input or water slot's stock changes - both when the player loads
-			// more material/water and when ProcessBlock/ConsumeWaterForOnePass consume from them. No
-			// server-side consumption logic hangs off this anymore (that all lives in the tick-driven
-			// ProcessBlock/ConsumeWaterForOnePass pair instead).
 			inventory.SlotModified += OnInputOrWaterSlotModifiedForMesh;
 		}
 
-		// Set for the duration of ProcessBlock's own batch loop (see there) so its own repeated
-		// water/input slot mutations don't each trigger a redundant full BlockEntity resync.
 		bool suppressSlotMeshDirty;
 
 		void OnInputOrWaterSlotModifiedForMesh(int slotId)
@@ -208,28 +157,16 @@ namespace EnrichedPanning
 			base.Initialize(api);
 			mpc = GetBehavior<BEBehaviorMPConsumer>();
 			LoadPanningDropsTable();
-			// Named OnProcessingTick, not OnTick - BlockEntityContainer (two levels up) already declares
-			// its own `protected virtual void OnTick(float dt)` (registered by ITS OWN Initialize at a
-			// 10-second interval, for perishable/transition simulation on stored items) - reusing that
-			// exact name here without `override` would silently hide it (CS0114) rather than replace it,
-			// leaving two independent tick listeners registered. A distinct name sidesteps the whole
-			// question and keeps the inherited perishable-tick behavior intact alongside ours.
+			// Not named OnTick: BlockEntityContainer already declares OnTick, and reusing the name would hide it (CS0114).
 			RegisterGameTickListener(OnProcessingTick, 500);
 
 			if (api.Side == EnumAppSide.Client)
 			{
-				// Only true here on a reload from an existing save (FromTreeAttributes already ran, ahead
-				// of Initialize, for that case) - a fresh placement's real stage is set by OnBlockPlaced,
-				// which runs AFTER Initialize and has its own equivalent call for this.
+				// Reload only; fresh placement sets the stage in OnBlockPlaced, which runs after Initialize.
 				if (assemblyStage == MechanicalSluiceAssemblyStage.Complete) InitCompleteClientVisuals();
 			}
 		}
 
-		// Faster than the main 500ms OnProcessingTick, purely so the water drip looks like a steady
-		// trickle instead of a visibly pulsing burst every half second - reads clientIsProcessing (kept
-		// up to date by OnProcessingTick) rather than recomputing it. Shared by every call site that can
-		// first observe a Complete machine (Initialize, OnBlockPlaced, CompleteAssembly,
-		// FromTreeAttributes) so none of them can forget a piece of this setup.
 		void InitCompleteClientVisuals()
 		{
 			InitAnimation((ICoreClientAPI)Api);
@@ -246,12 +183,7 @@ namespace EnrichedPanning
 
 		void InitProcessingParticles()
 		{
-			// WithTerrainCollision only stops particles against REAL world collision (the block's own
-			// solid "down" face at world Y=0, or actual ground/blocks below/outside it) - "base washer"
-			// is purely visual geometry from animUtil, not collision geometry, so particles fell straight
-			// through it and kept going until they hit real terrain outside the model entirely. Shortening
-			// LifeLength (with a fade via OpacityEvolve so they don't just vanish mid-air) keeps their fall
-			// roughly contained to the pile-to-tub distance instead, in lieu of real mid-air collision.
+			// WithTerrainCollision ignores animUtil geometry, so short life + fade keeps particles from falling through the model.
 			processingParticles = new SimpleParticleProperties(
 				6f, 12f, 0, new Vec3d(), new Vec3d(),
 				new Vec3f(-0.02f, -0.03f, -0.02f), new Vec3f(0.02f, -0.015f, 0.02f),
@@ -272,27 +204,24 @@ namespace EnrichedPanning
 			};
 		}
 
+		const string ScreenElementPrefix = "Top grid";
+
+		string renderedScreenTexture;
+
 		void InitAnimation(ICoreClientAPI capi)
 		{
 			AssetLocation shapeLoc = new AssetLocation(Block.Code.Domain, "shapes/block/mechanical-sluice.json");
-			Shape shape = ObjectCacheUtil.GetOrCreate(capi, "enrichedpanning-mechanicalsluice-shape", () => Shape.TryGet(capi, shapeLoc));
+			Shape shape = TexturedBlockMeshBuilder.LoadShape(capi, "enrichedpanning-mechanicalsluice-shape", shapeLoc, Screen.Has ? null : ScreenElementPrefix);
 			if (shape == null) return;
+			renderedScreenTexture = Screen.TexturePath;
 
 			ITexPositionSource defaultSource = capi.Tesselator.GetTextureSource(Block, 0, false);
-			MetalWoodTextureSource texSource = new MetalWoodTextureSource(defaultSource, capi.BlockTextureAtlas, MetalTexturePath, WoodTexturePath, Block.Code.Domain);
+			MetalWoodTextureSource texSource = new MetalWoodTextureSource(defaultSource, capi.BlockTextureAtlas, MetalTexturePath, WoodTexturePath, Block.Code.Domain, Screen.TexturePath);
 
 			animUtil = new AnimationUtil(Api, Pos.ToVec3d());
 			animUtil.InitializeShapeAndAnimator("enrichedpanning-mechanicalsluice", shape, texSource, null, out MeshData _);
 			animUtil.renderer.rotationDeg = new Vec3f(0, GetYRotationDeg(), 0);
-			// AnimatableRenderer.mainThreadInit sets ShouldRender = (activeAnimationsByAnimCode.Count > 0)
-			// exactly once, at construction time - before OnProcessingTick ever gets a chance to call
-			// StartAnimation. StartAnimation/StopAnimation only ever touch that dictionary; nothing in
-			// AnimationUtil ever revisits ShouldRender afterward (OnAnimationsStateChange, the one hook
-			// that could, is an empty no-op in the base class). Without this, the mesh's ShouldRender
-			// stays false forever - the animator ticks joints correctly, but AnimatableRenderer.OnRenderFrame
-			// bails out on its very first line and the whole shape (rollers included) never draws, whether
-			// idle or "animating". Forcing it true here makes the shape always render; only the animation
-			// channel started/stopped in UpdateAnimationState below decides whether the rollers move.
+			// AnimatableRenderer sets ShouldRender once at construction from the active-animation count, so force it true or the shape never draws.
 			animUtil.renderer.ShouldRender = true;
 		}
 
@@ -301,9 +230,6 @@ namespace EnrichedPanning
 			return Block.Shape?.rotateY ?? 0f;
 		}
 
-		// Rotates a local offset (authored for the unrotated rotateY=0 orientation) around the block's
-		// center by GetYRotationDeg() - same convention as BlockEntitySluice.RotateOffsetForSide, just
-		// sourced from the block's own baked shape rotation instead of a per-variant side lookup.
 		Vec3d RotateOffsetForYRotation(Vec3d nativeOffset)
 		{
 			double rad = GetYRotationDeg() * GameMath.DEG2RAD;
@@ -326,24 +252,14 @@ namespace EnrichedPanning
 
 			MarkDirty(true);
 
-			// Initialize already ran (and saw the pre-placement AwaitingGrease default, since this method
-			// is what sets the real stage) - re-placing an already-Complete picked-up machine needs its
-			// own catch-up here, same reason FromTreeAttributes/CompleteAssembly each need theirs.
+			// Initialize saw the pre-placement default stage; an already-Complete picked-up machine needs this catch-up.
 			if (Api?.Side == EnumAppSide.Client && assemblyStage == MechanicalSluiceAssemblyStage.Complete)
 			{
 				InitCompleteClientVisuals();
 			}
 
-			// BEBehaviorMPBase.WasPlaced (which proactively scans for an existing neighbor network) is
-			// only ever triggered by the mechanical-power SOURCE block's own placement (angled gear,
-			// water wheel, toggle, etc - all extend BlockMPBase and call this from their own
-			// Initialize/OnBlockPlaced). BlockMechanicalSluice can't extend BlockMPBase (single
-			// inheritance conflict with BlockLiquidContainerBase, see BlockMechanicalSluice's own header
-			// comment), so nothing ever proactively looks for an already-existing adjacent network when
-			// OUR block is placed - only a gear placed AFTER the sluice would ever self-discover it.
-			// Confirmed via decompiling BEBehaviorMPBase.tryConnect that it's a public, safely callable
-			// method regardless of which side initiates it - call it ourselves toward our own connector
-			// face to cover the (very common) "power source already exists" case too.
+			// BEBehaviorMPBase.WasPlaced only runs for power-source blocks; this block can't extend BlockMPBase,
+			// so connect to an existing adjacent network ourselves.
 			if (assemblyStage == MechanicalSluiceAssemblyStage.Complete && Api?.Side == EnumAppSide.Server)
 			{
 				mpc?.tryConnect(BlockMechanicalSluice.GetGearFacing(Block));
@@ -352,12 +268,9 @@ namespace EnrichedPanning
 
 		void LoadPanningDropsTable()
 		{
-			Block panBlock = Api.World.GetBlock(new AssetLocation("game", "pan-wooden"));
-			dropsBySourceMat = PanningDropTable.LoadAndResolve(panBlock?.Attributes?["panningDrops"], Api.World, "enrichedpanning-mechanicalsluice");
+			dropsBySourceMat = PanningDropTable.BuildResolvedTable(Api.World, "enrichedpanning-mechanicalsluice");
 		}
 
-		// Returns null if the network isn't turning fast enough to activate (or there's no network at
-		// all), otherwise the 1.0-1.75 processing speed multiplier for the network's current TrueSpeed.
 		float? GetSpeedMultiplier()
 		{
 			float trueSpeed = mpc?.TrueSpeed ?? 0f;
@@ -382,15 +295,12 @@ namespace EnrichedPanning
 			int inputStock = inventory[InputSlotIndex].Itemstack?.StackSize ?? 0;
 			bool hasMaterial = inputStock > 0;
 			bool hasWater = inventory[WaterSlotIndex].Itemstack != null && inventory[WaterSlotIndex].Itemstack.StackSize > 0;
-			float? speedMultiplier = (hasMaterial && hasWater) ? GetSpeedMultiplier() : null;
+			float? speedMultiplier = (hasMaterial && hasWater && Screen.Has) ? GetSpeedMultiplier() : null;
 			bool actuallyProcessing = speedMultiplier.HasValue;
 
 			if (Api.Side == EnumAppSide.Client)
 			{
-				// Only a DECREASE means a batch actually completed and a new one started (ProcessBlock's
-				// TakeOut(1) at the end of a batch) - a player topping the slot up mid-batch also changes
-				// inputStock but must NOT reset progress, since the server's own accumSeconds (the real
-				// completion timer) is untouched by that.
+				// Only a decrease means a batch completed; topping up mid-batch must not reset progress.
 				if (inputStock < lastSyncedInputStock)
 				{
 					clientProgressSeconds = 0;
@@ -401,10 +311,6 @@ namespace EnrichedPanning
 				if (actuallyProcessing)
 				{
 					clientProgressSeconds += dt;
-					// One process now covers a whole block (ChargesPerBlock drops at once) instead of a
-					// single drop - the per-drop time is unchanged, so the process itself just takes
-					// ChargesPerBlock times as long, keeping the same overall per-block throughput as
-					// before while dropping the whole per-charge counter/sync machinery.
 					float clientCycleSeconds = BlockEntitySluice.ManualPanningSeconds * ChargesPerBlock / speedMultiplier.Value;
 					progressFraction = GameMath.Clamp((float)(clientProgressSeconds / clientCycleSeconds), 0f, 1f);
 				}
@@ -478,11 +384,7 @@ namespace EnrichedPanning
 					ShouldLoop = true,
 					Position = Pos.ToVec3f().Add(0.5f, 0.5f, 0.5f),
 					DisposeOnFinish = false,
-					// Range only steepens OpenAL's falloff curve (AL_MAX_DISTANCE is hardcoded to ~9999 by
-					// the engine, confirmed by decompiling LoadedSoundNative - there's no real hard cutoff),
-					// so the earlier Range 16/Volume 0.6 was still clearly audible dozens of blocks out.
-					// Matched to BlockEntityBloomery's own "machine actively working" ambient sound instead
-					// (Range 8/Volume 0.3, decompiled) rather than guessing further.
+					// Matches BlockEntityBloomery's ambient machine sound; OpenAL's max distance is effectively unbounded, so Range only steepens falloff.
 					Range = 8f,
 					Volume = 0.5f
 				});
@@ -496,14 +398,7 @@ namespace EnrichedPanning
 			}
 		}
 
-		// Produces all ChargesPerBlock drops for whatever's CURRENTLY in the input slot, then consumes
-		// exactly 1 unit of it - same moment BlockEntityQuern.grindInput() takes its own input, at
-		// completion, not upfront. The material stays visible/available in the slot for the WHOLE
-		// process, right up until the loot actually appears, instead of vanishing the instant a process
-		// starts (that "committed but invisible" model looked like a bug: an empty slot with a process
-		// still visibly running, since a single unit represents a whole ChargesPerBlock-long batch). No
-		// material-matching/mixing rules - whatever's in the slot when the batch completes is what gets
-		// used and consumed, judged purely on its own Block.Code.
+		// Consumes 1 unit at completion (like BlockEntityQuern.grindInput) so the material stays visible for the whole process.
 		void ProcessBlock()
 		{
 			if (dropsBySourceMat == null) return;
@@ -524,22 +419,22 @@ namespace EnrichedPanning
 
 			string rockVariant = stack.Block.Variant["rock"];
 
-			// Suppressed for the duration of the batch - ConsumeWaterForOnePass's own waterSlot.MarkDirty()
-			// call (once per charge) would otherwise cascade through OnInputOrWaterSlotModifiedForMesh into
-			// a full BlockEntity.MarkDirty(true) up to ChargesPerBlock times for what is really one logical
-			// state change. The single explicit MarkDirty(true) below covers the whole batch instead.
+			// Suppressed so per-charge water MarkDirty calls don't each trigger a full BlockEntity resync; one MarkDirty follows the batch.
+			float screenMultiplier = Screen.DropMultiplier;
 			suppressSlotMeshDirty = true;
 			try
 			{
 				for (int i = 0; i < ChargesPerBlock; i++)
 				{
 					ConsumeWaterForOnePass();
-					ItemStack resultStack = PanningDropTable.RollDrop(candidates, Api.World, PanningMethod.MechanicalSluice, rockVariant, Api.World.Logger);
+					ItemStack resultStack = PanningDropTable.RollDrop(candidates, Api.World, PanningMethod.MechanicalSluice, rockVariant, Api.World.Logger, drop => screenMultiplier);
 					if (resultStack != null) TryPutInOutput(resultStack);
 				}
 
 				inputSlot.TakeOut(1);
 				inputSlot.MarkDirty();
+
+				Screen.Wear(Api, Pos, ChargesPerBlock);
 			}
 			finally
 			{
@@ -588,8 +483,6 @@ namespace EnrichedPanning
 				}
 			}
 
-			// All output slots full and none could absorb the stack - drop it on the ground rather
-			// than silently discarding the loot.
 			if (stack != null && stack.StackSize > 0)
 			{
 				Api.World.SpawnItemEntity(stack, Pos.ToVec3d().Add(0.5, 0.5, 0.5));
@@ -603,9 +496,6 @@ namespace EnrichedPanning
 				toggleInventoryDialogClient(byPlayer, () =>
 				{
 					clientDialog = new GuiDialogMechanicalSluice(DialogTitle, Inventory, Pos, (ICoreClientAPI)Api);
-					// Push current state immediately - otherwise the just-opened dialog shows stale
-					// zeros until the next FromTreeAttributes sync happens to arrive (matches vanilla's
-					// own GuiDialogBlockEntityQuern.Update-right-after-construction pattern).
 					clientDialog.Update(GetWaterLitres(), ReservoirCapacityLitres, mpc?.TrueSpeed ?? 0f);
 					clientDialog.UpdateProgress(0f, mpc?.TrueSpeed ?? 0f);
 					return clientDialog;
@@ -614,9 +504,7 @@ namespace EnrichedPanning
 			return true;
 		}
 
-		// Handles right-clicking an in-progress assembly with grease (game:fat-rendered) or the matching top
-		// piece. Always returns true (interaction consumed) even when the held item doesn't advance
-		// anything, so an incomplete machine never falls through to the liquid/GUI logic below it.
+		// Always returns true so an incomplete machine never falls through to the liquid/GUI logic.
 		public bool TryAdvanceAssembly(IPlayer byPlayer)
 		{
 			ItemSlot heldSlot = byPlayer.InventoryManager.ActiveHotbarSlot;
@@ -667,14 +555,11 @@ namespace EnrichedPanning
 			}
 		}
 
-		// Preserves a finished machine's Complete state across pickup/replace. An incomplete assembly's
-		// grease is refunded as loose items instead (see BlockMechanicalSluice.OnBlockBroken) rather than
-		// preserved here too - stamping a nonzero greaseApplied AND spawning loose fat would let a player
-		// double-dip the same fat. Read back in OnBlockPlaced.
+		// Grease on an unfinished assembly is refunded as loose items (BlockMechanicalSluice.OnBlockBroken); stamping it too would allow double-dipping.
 		public void StampAssemblyProgress(ItemStack stack)
 		{
 			ITreeAttribute progress = stack.Attributes.GetOrAddTreeAttribute("assemblyProgress");
-			progress.SetInt("assemblyStage", (int)(IsComplete ? MechanicalSluiceAssemblyStage.Complete : MechanicalSluiceAssemblyStage.AwaitingGrease));
+			progress.SetInt("assemblyStage", (int)MechanicalSluiceAssemblyStage.AwaitingGrease);
 			progress.SetInt("greaseApplied", 0);
 		}
 
@@ -686,14 +571,19 @@ namespace EnrichedPanning
 			waterUnitCarry = tree.GetDouble("waterUnitCarry", 0);
 
 			MechanicalSluiceAssemblyStage previousStage = assemblyStage;
-			// A missing key means this block predates the assembly-stage concept (placed under
-			// 1.1.0-rc1..rc10, which shipped fully functional) - default to Complete, not AwaitingGrease,
-			// or every already-working sluice reverts to an unfinished base on next load.
+			// Saves without this key predate assembly stages; default to Complete so existing sluices keep working.
 			assemblyStage = (MechanicalSluiceAssemblyStage)tree.GetInt("assemblyStage", (int)MechanicalSluiceAssemblyStage.Complete);
 			greaseApplied = tree.GetInt("greaseApplied", 0);
+			Screen.FromTreeAttributes(tree, worldForResolving, textureState.MetalTexturePath, assemblyStage == MechanicalSluiceAssemblyStage.Complete);
 
-			// Initialize's client-side setup runs only once, at load - if the block wasn't Complete then,
-			// this catches finishing via a network sync instead.
+			if (Api?.Side == EnumAppSide.Client && animUtil != null && assemblyStage == MechanicalSluiceAssemblyStage.Complete
+				&& Screen.TexturePath != renderedScreenTexture)
+			{
+				animUtil.Dispose();
+				animUtil = null;
+				InitAnimation((ICoreClientAPI)Api);
+			}
+
 			if (Api?.Side == EnumAppSide.Client && previousStage != MechanicalSluiceAssemblyStage.Complete
 				&& assemblyStage == MechanicalSluiceAssemblyStage.Complete)
 			{
@@ -714,6 +604,7 @@ namespace EnrichedPanning
 			tree.SetDouble("waterUnitCarry", waterUnitCarry);
 			tree.SetInt("assemblyStage", (int)assemblyStage);
 			tree.SetInt("greaseApplied", greaseApplied);
+			Screen.ToTreeAttributes(tree);
 		}
 
 		public float GetWaterLitres()
@@ -750,14 +641,7 @@ namespace EnrichedPanning
 			}
 		}
 
-		// Returning true skips the default chunk-baked mesh for this block (matches BEBehaviorMPConsumer's
-		// own OnTesselation override, same reason) - we render everything ourselves via animUtil instead,
-		// a separate per-frame IRenderer wholly independent of terrain tesselation. This override REPLACES
-		// BlockEntity.OnTesselation entirely rather than calling base/aggregating behaviors, so it was
-		// returning false unconditionally - the default full-block shape (same shapes/block/mechanical-
-		// sluice.json file animUtil already draws) kept getting baked into the static chunk mesh the whole
-		// time, invisible only because animUtil's own mesh wasn't rendering yet (see the ShouldRender fix
-		// above) - once that started rendering too, both copies showed at once, causing the clipping.
+		// Returning true skips the default chunk-baked mesh; animUtil renders the shape, and baking it too would show a clipping duplicate.
 		public override bool OnTesselation(ITerrainMeshPool mesher, ITesselatorAPI tesselator)
 		{
 			if (!IsComplete)
@@ -771,8 +655,6 @@ namespace EnrichedPanning
 			return true;
 		}
 
-		// Static (non-animated) mesh for the base while assembly isn't finished - the animated combined
-		// shape (via animUtil) only exists once CompleteAssembly runs.
 		void AddBaseOnlyMesh(ITerrainMeshPool mesher, ITesselatorAPI tesselator)
 		{
 			ICoreClientAPI capi = (ICoreClientAPI)Api;
@@ -784,18 +666,7 @@ namespace EnrichedPanning
 			mesher.AddMeshData(mesh);
 		}
 
-		// Shows the reservoir's water level as a mesh sitting in the lower tub ("base washer" in the
-		// shape), height scaling with GetWaterLitres()/ReservoirCapacityLitres. Placement is a first
-		// guess (block-space fractions, not yet verified against a screenshot) - expect a round of visual
-		// correction the same way AddInputMaterialPile needed several before landing right.
-		//
-		// Water is a "liquid" drawtype block, not a normal solid one - TesselateBlock on the actual
-		// water-still-7 block (tried first) produced nothing visible, since liquid rendering goes through
-		// its own chunk render pass/mesh format, not standard block tesselation. Vanilla's own
-		// BlockBarrel.getContentMesh (confirmed by decompiling VSSurvivalMod.dll) renders contained
-		// liquids differently: tesselate a plain generic cube SHAPE (game:shapes/block/basic/cube.json)
-		// using a ContainerTextureSource wrapping the liquid itemstack's own WaterTightContainableProps
-		// texture - same technique used here instead.
+		// Liquid blocks don't tesselate normally; like BlockBarrel, tesselate a generic cube shape with the liquid's container texture.
 		void AddWaterMesh(ITerrainMeshPool mesher, ITesselatorAPI tesselator)
 		{
 			ItemStack waterStack = inventory[WaterSlotIndex].Itemstack;
@@ -809,11 +680,7 @@ namespace EnrichedPanning
 			if (tex == null) return;
 
 			ICoreClientAPI capi = (ICoreClientAPI)Api;
-			// Own copy of the vanilla generic cube shape (game:shapes/block/basic/cube.json) with
-			// "renderPass": 4 (EnumChunkRenderPass.Liquid) added to its element - confirmed via decompiling
-			// how BlockBarrel's own liquidcontents.json shape marks its liquid-adjacent geometry. Without
-			// this, the tesselated mesh defaults to the opaque pass regardless of the water texture's own
-			// alpha, rendering as a solid opaque color instead of translucent liquid.
+			// Own cube shape copy with renderPass 4 (Liquid); otherwise the mesh renders opaque.
 			AssetLocation cubeShapeLoc = new AssetLocation(Block.Code.Domain, "shapes/block/liquidcube.json");
 			Shape cubeShape = ObjectCacheUtil.GetOrCreate(capi, "enrichedpanning-mechanicalsluice-liquidcube", () => Shape.TryGet(capi, cubeShapeLoc));
 			if (cubeShape == null) return;
@@ -827,22 +694,13 @@ namespace EnrichedPanning
 			const float tubFloorY = 0.32f;
 			const float maxRiseY = 0.2f;
 			const float tubCenterX = 0.5f;
-			// Fixed thin layer that RISES/DROPS with fill level, instead of a block that GROWS/SHRINKS in
-			// height - the whole point of this approach (over scaling a tilted box) is a genuinely level
-			// water surface: no tilt applied here at all (unlike the pile, which does inherit the tray's
-			// tilt) - only the block's own placed N/E/S/W facing rotates it.
 			const float layerHeight = 0.1f;
 
 			float waterY = tubFloorY + maxRiseY * fraction;
-			// The tub's walls aren't a straight-sided box (they angle in toward the bottom), so a
-			// constant-footprint slab pokes out past them once it's low enough - shrink length (Z, not
-			// width) alongside the drop, so it stays visually contained even near empty.
+			// Tub walls angle inward, so shrink length (Z) with the drop to stay inside them.
 			float lengthFactor = 0.6f + 0.4f * fraction;
 			float effectiveScaleZ = tubScaleZ * lengthFactor;
-			// Shrink from the BACK edge only, keeping the front edge glued in place - the front (lower Z)
-			// is the visible/interacted-with face, so that's the one that should never appear to recede.
-			// frontZ matches "base washer wall front"'s own interior face (raw Z:0..1 of 16 units, so the
-			// inward-facing side sits at Z=1) rather than a guessed constant.
+			// Shrink from the back edge only; the front face (Z=1 interior) is the visible one and must not recede.
 			const float frontZ = 1f / 16f;
 			float effectiveCenterZ = frontZ + effectiveScaleZ / 2f;
 
@@ -853,16 +711,8 @@ namespace EnrichedPanning
 			mesher.AddMeshData(waterMesh);
 		}
 
-		// Shows the currently-loaded sand/gravel as a pile sitting in the open top tray (visible with its
-		// diagonal riffle bars in a screenshot of the actual in-game model). Placement here is calibrated
-		// directly against that screenshot (block-space fractions, eyeballed proportions), NOT derived
-		// from the shape file's own nested/rotated element coordinates - three attempts at resolving
-		// "Top grid"/"Top Sluice4"'s exact tilted position via the shape's rotationOrigin/rotationX chain
-		// all landed near the bottom of the block instead of in the visibly-top tray, so that approach is
-		// abandoned in favor of tuning against what's actually rendered. Expect another round of visual
-		// correction against a fresh screenshot.
-		// Shared with SpawnProcessingParticles below, so the falling debris originates from the same spot
-		// the visible pile actually sits, instead of an independently-tuned position drifting out of sync.
+		// Placement is eyeballed against a screenshot, not derived from the shape's rotated elements.
+		// Shared with SpawnProcessingParticles so debris starts where the pile sits.
 		const float PileFloorY = 0.93f;
 		const float PileCenterX = 0.5f;
 		const float PileCenterZ = 0.45f;
@@ -887,9 +737,6 @@ namespace EnrichedPanning
 			mesher.AddMeshData(pileMesh);
 		}
 
-		// Falling sand/gravel debris spawned from the same spot AddInputMaterialPile's pile sits (see the
-		// shared Pile* constants above), drifting down toward the lower tub while actively processing -
-		// gravity-affected and terrain-colliding, unlike BlockEntitySluice's own floaty ambient dust.
 		void SpawnProcessingParticles()
 		{
 			Block sourceBlock = inventory[InputSlotIndex].Itemstack?.Block;
@@ -906,8 +753,6 @@ namespace EnrichedPanning
 			Api.World.SpawnParticles(processingParticles);
 		}
 
-		// Calibrated against a screenshot with the crosshair placed directly on the visible spout - more
-		// centered and higher up than the shape's own raw "Recup water2" coordinates suggested.
 		const float DripSpoutX = 0.45f + 1f / 16f;
 		const float DripSpoutY = 0.19f;
 		const float DripSpoutZ = 0.5f / 16f;
@@ -919,10 +764,7 @@ namespace EnrichedPanning
 			float yRot = GetYRotationDeg();
 			Vec3d rotatedSpout = RotateOffsetForYRotation(new Vec3d(DripSpoutX, DripSpoutY, DripSpoutZ));
 
-			// Spawn along a LINE matching the spout's real width (3.5 of 16 units), not a single point -
-			// the spout is a bar, not a nozzle. GetYRotationDeg() is always a multiple of 90 degrees, so
-			// at 90/270 the "long" axis simply swaps from world X to world Z instead of needing a full
-			// rotated-rectangle computation.
+			// At 90/270 degrees the spout's long axis swaps from world X to Z.
 			const double lineHalf = 3.5 / 16.0 / 2.0;
 			const double thinHalf = 0.02;
 			bool swapped = System.Math.Abs(yRot % 180f) > 45f;
@@ -953,6 +795,7 @@ namespace EnrichedPanning
 			string materialInfo = inputStack?.Block != null ? " (" + inputStack.Block.Code.ToShortString() + ")" : "";
 			dsc.AppendLine(inputStock > 0 ? inputStock + " blocks queued, " + ChargesPerBlock + " drops/block" + materialInfo : "No material loaded");
 			dsc.AppendLine(GetWaterLitres().ToString("0.0") + " / " + ReservoirCapacityLitres + " L water");
+			dsc.AppendLine(Screen.Describe());
 			if (mpc == null)
 			{
 				dsc.AppendLine("No mechanical power behavior attached (this is a bug, report it)");
